@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Photogrammetry, Cut & Fill, Stockpile Volumetrics — Houston | Corvus Labs</title>
+    <meta name="description" content="Centimeter-accurate 2D orthomosaics, cut/fill analysis, stockpile volumes, and milestone progress tracking for construction, earthwork, and civil engineering. Greater Houston & SE Texas.">
+    <meta name="keywords" content="drone photogrammetry Houston, cut and fill drone survey, stockpile volume measurement drone, drone earthwork survey, construction progress mapping, Civil 3D drone mapping, aerial survey Texas, GeoTIFF drone mapping">
+    <link rel="canonical" href="https://corvuslabs.org/photogrammetry">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://corvuslabs.org/photogrammetry">
+    <meta property="og:title" content="Drone Photogrammetry, Cut & Fill & Stockpile Volumetrics — Houston & SE Texas | Corvus Labs">
+    <meta property="og:description" content="Centimeter-accurate 2D orthomosaics, cut/fill analysis, stockpile volumes, and construction milestone tracking. Deliverable-ready GeoTIFF, LAS, and CAD files for Civil 3D.">
+    <meta property="og:image" content="https://corvuslabs.org/assets/img/corvus-og-card.png">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://corvuslabs.org/#organization",
+      "name": "Corvus Labs LLC",
+      "telephone": "+1-281-799-3259",
+      "email": "curtis@corvuslabs.org",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Spring",
+        "addressRegion": "TX",
+        "postalCode": "77379",
+        "addressCountry": "US"
+      },
+      "logo": "https://corvuslabs.org/favicon.png",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+1-281-799-3259",
+          "email": "curtis@corvuslabs.org",
+          "areaServed": "US-TX"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+1-281-799-3259",
+          "email": "clchandler@corvuslabs.org",
+          "areaServed": "US-TX"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Aerial Drone Photogrammetry, Earthwork & Volumetrics",
+      "provider": {
+        "@id": "https://corvuslabs.org/#organization"
+      },
+      "serviceType": "Aerial Photogrammetry",
+      "description": "Centimeter-accurate 2D orthomosaics, 3D point clouds, cut/fill elevation analysis, stockpile volumetrics, and construction progress documentation across Greater Houston and Southeast Texas."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a drone orthomosaic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An orthomosaic is a geometrically corrected, high-resolution aerial map stitched together from hundreds of overlapping drone photos. Unlike a regular aerial photo, an orthomosaic has a consistent scale across the entire image and can be used for accurate measurements, import into CAD/GIS software, and comparison over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you calculate cut/fill volumes against our civil engineer's grading plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. By importing your project's design surface (LandXML, CAD, or DXF) or comparing successive drone flights, we calculate net cut/fill volumes with color-coded elevation difference maps, verifying subcontractor quantities down to the cubic yard."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What file formats do you deliver for Civil 3D and AutoCAD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We export production-ready georeferenced GeoTIFFs for CAD raster overlays, classified LAS/LAZ point clouds, LandXML surface files, and 1-foot or 2-foot topographic contours in .DXF and .DWG formats."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What accuracy can I expect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ground sample distance (GSD) of 1–2 cm/pixel is achievable at typical flight altitudes. With ground control points (GCPs), horizontal accuracy reaches 1–2 cm RMS and vertical accuracy 2–3 cm RMS. Without GCPs, expect 5–10 cm horizontal accuracy using RTK/PPK GNSS."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/assets/css/pages/photogrammetry.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="photogrammetry">
+<header>
+    <a href="/" class="logo" aria-label="Corvus Labs Home">
+        <img src="/assets/img/corvus-mark-dark.png" alt="Corvus Labs emblem" class="logo-mark" width="52" height="34">
+        <span class="logo-text">CORVUS LABS</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/lidar" class="nav-link">LiDAR</a>
+        <a href="/thermal" class="nav-link">Thermal</a>
+        <a href="/photogrammetry" class="nav-link active">Photogrammetry</a>
+        <a href="/inspection" class="nav-link">Inspection</a>
+        <a href="/multispectral" class="nav-link">Multispectral</a>
+        <a href="/video" class="nav-link">Video</a>
+        <div class="nav-divider"></div>
+        <a href="tel:2817993259" class="nav-phone-btn" title="Call or Text">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            (281) 799-3259
+        </a>
+        <a href="mailto:curtis@corvuslabs.org?cc=clchandler@corvuslabs.org&amp;subject=Corvus%20Labs%20Photogrammetry%20Quote" class="nav-email-btn" title="Email Curtis &amp; Cody">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email
+        </a>
+        <a href="#contact" class="nav-btn">Get a Quote</a>
+    </nav>
+    <div class="header-mobile-actions">
+        <a href="tel:2817993259" class="header-mobile-call-btn" aria-label="Call (281) 799-3259">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>Call</span>
+        </a>
+        <a href="mailto:curtis@corvuslabs.org?cc=clchandler@corvuslabs.org&amp;subject=Corvus%20Labs%20Photogrammetry%20Quote" class="header-mobile-email-btn" aria-label="Email Corvus Labs">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            <span>Email</span>
+        </a>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<div class="mobile-nav-drawer" id="mobileNavDrawer">
+<a href="/" class="nav-link">Home</a>
+    <a href="/lidar" class="nav-link">LiDAR Surveys</a>
+    <a href="/thermal" class="nav-link">Thermal Inspection</a>
+    <a href="/photogrammetry" class="nav-link active">Photogrammetry</a>
+    <a href="/inspection" class="nav-link">Aerial Inspection</a>
+    <a href="/multispectral" class="nav-link">Multispectral / Ag</a>
+    <a href="/video" class="nav-link">Videography &amp; FPV</a>
+    <div class="drawer-contact-block">
+        <a href="tel:2817993259" class="nav-link drawer-contact-link" style="color:var(--accent, var(--accent-green, #00ff88));">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>(281) 799-3259</span>
+        </a>
+        <a href="mailto:curtis@corvuslabs.org?subject=Corvus%20Labs%20Photogrammetry%20Quote" class="nav-link drawer-contact-link" style="color:var(--accent-blue, var(--accent, #00e5ff));">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            <span>curtis@corvuslabs.org</span>
+        </a>
+        <a href="mailto:clchandler@corvuslabs.org?subject=Corvus%20Labs%20Photogrammetry%20Quote" class="nav-link drawer-contact-link" style="color:var(--accent-blue, var(--accent, #00e5ff));">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            <span>clchandler@corvuslabs.org</span>
+        </a>
+    </div>
+    <a href="#contact" class="nav-btn">Get a Quote</a>
+</div>
+
+<section class="hero">
+    <img src="/assets/img/drone_hero_image.png" alt="Drone photogrammetry cut and fill stockpile volumetrics Houston Texas" class="hero-bg" fetchpriority="high">
+    <div class="hero-overlay"></div>
+    <div class="hero-container">
+        <div class="badge">Aerial Photogrammetry &bull; Construction &amp; Earthwork &bull; Greater Houston</div>
+        <h1>Centimeter-Accurate <span>Aerial Mapping</span> &amp; Earthwork Volumetrics</h1>
+        <p class="hero-sub">High-resolution 2D orthomosaics, cut/fill difference maps, stockpile volumes, and milestone progress tracking — deliverable-ready in GeoTIFF, LAS/LAZ, and DXF for Civil 3D, AutoCAD, and GIS.</p>
+        <div class="cta-group">
+            <a href="#contact" class="btn-primary">Request a Project Quote</a>
+            <a href="#services" class="btn-secondary">See Deliverables</a>
+        </div>
+    </div>
+</section>
+
+<div class="metrics-bar">
+    <div class="metrics-inner">
+        <div class="metric"><div class="metric-val">1–2 cm</div><div class="metric-label">Ground Sample Distance</div></div>
+        <div class="metric"><div class="metric-val">±2 cm</div><div class="metric-label">Horizontal Accuracy (with GCPs)</div></div>
+        <div class="metric"><div class="metric-val">Civil 3D</div><div class="metric-label">Direct CAD / DXF / GeoTIFF Export</div></div>
+        <div class="metric"><div class="metric-val">24–48 hr</div><div class="metric-label">Turnaround on Volumes &amp; Orthos</div></div>
+    </div>
+</div>
+
+<section id="services">
+    <div class="section-inner">
+        <div class="section-header">
+            <h2>Core Photogrammetry Deliverables</h2>
+            <p>Production-ready geospatial files formatted to drop directly into your engineering and GIS workflows.</p>
+        </div>
+        <div class="grid-2">
+            <div class="service-card">
+                <div class="card-icon">🗺️</div>
+                <h3>2D Georeferenced Orthomosaics</h3>
+                <p>A geometrically corrected, high-resolution aerial map stitched from hundreds of overlapping photos — providing uniform scale and accurate measurements across the entire site.</p>
+                <ul>
+                    <li>GeoTIFF format, georeferenced (WGS84 / TX State Plane)</li>
+                    <li>Resolution: 1–2.5 cm/pixel GSD at standard flight altitude</li>
+                    <li>Import directly into AutoCAD, Civil 3D, ArcGIS, QGIS, or Google Earth</li>
+                    <li>Ideal for site documentation, boundary overlays, and plan verification</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">🧊</div>
+                <h3>3D Point Clouds &amp; Textured Meshes</h3>
+                <p>High-density photogrammetric point cloud reconstruction and photorealistic 3D mesh models for site visualization, BIM integration, and structural analysis.</p>
+                <ul>
+                    <li>LAS / LAZ point clouds, classified on request</li>
+                    <li>OBJ or FBX 3D textured mesh models</li>
+                    <li>Compatible with Revit, Civil 3D, InfraWorks, and Navisworks</li>
+                    <li>Ideal for as-built documentation and digital twin modeling</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">⛰️</div>
+                <h3>Digital Surface &amp; Terrain Models (DSM / DTM)</h3>
+                <p>High-precision elevation rasters and contour polylines modeling graded surfaces, pads, detention ponds, and open-site topography.</p>
+                <ul>
+                    <li>32-bit floating-point GeoTIFF elevation grids</li>
+                    <li>1-foot and 2-foot elevation contours exported in .DXF, .DWG, and .SHP</li>
+                    <li>Slope and drainage gradient visualization</li>
+                    <li>RTK/PPK GNSS and Ground Control Point (GCP) calibration</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">💻</div>
+                <h3>Civil 3D &amp; CAD-Ready Plan Overlays</h3>
+                <p>We deliver in your engineering department's active coordinate system — eliminating file conversion bottlenecks and datum mismatches.</p>
+                <ul>
+                    <li>Texas State Plane coordinate georeferencing (NAD83 / NAVD88)</li>
+                    <li>LandXML surface exports for immediate grading comparison</li>
+                    <li>Tile-split or compressed ECW/GeoTIFF options for fast CAD performance</li>
+                    <li>Comprehensive accuracy and calibration report included</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Construction & Earthwork Dedicated Section -->
+<section style="border-top:1px solid var(--border-color);background:radial-gradient(ellipse at 50% 50%,rgba(16,185,129,0.06) 0%,transparent 70%);">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="badge" style="margin-bottom:12px;">Civil Engineering &amp; Commercial Construction</div>
+            <h2>Earthwork Volumetrics &amp; Progress Tracking</h2>
+            <p>Built for general contractors, civil developers, and earthwork estimators who need objective geospatial proof before signing off on subcontractor pay applications.</p>
+        </div>
+        <div class="grid-2">
+            <div class="service-card" style="border-color:rgba(16,185,129,0.3);">
+                <div class="card-icon">📊</div>
+                <h3>Cut/Fill Elevation Difference Maps</h3>
+                <p>Quantify earthwork progress by comparing your active site against design grade (LandXML or CAD) or prior flights, with color-coded heatmaps showing exact elevation deltas.</p>
+                <ul>
+                    <li>Net cut, fill, and balance calculations in cubic yards</li>
+                    <li>Verify earthwork subcontractor quantities prior to invoice approval</li>
+                    <li>Export cross-sections and contour deltas for Civil 3D</li>
+                    <li>Fast 24–48 hour turnaround from flight to report</li>
+                </ul>
+            </div>
+            <div class="service-card" style="border-color:rgba(16,185,129,0.3);">
+                <div class="card-icon">🏔️</div>
+                <h3>Stockpile Volumetrics (Cubic Yards &amp; Tons)</h3>
+                <p>Rapid, high-accuracy volume calculation for aggregates, topsoil, crushed stone, and sand — eliminating hazardous manual pile climbing and rough wheel estimates.</p>
+                <ul>
+                    <li>Custom base-plane modeling for sloped yards and containment bins</li>
+                    <li>Material density factors applied to convert volume to tonnage</li>
+                    <li>Formal PDF inventory certification reports for accounting &amp; audits</li>
+                    <li>Repeat measurements to track material depletion over time</li>
+                </ul>
+            </div>
+            <div class="service-card" style="border-color:rgba(16,185,129,0.3);">
+                <div class="card-icon">📅</div>
+                <h3>Scheduled Construction Progress Retainers</h3>
+                <p>Weekly, bi-weekly, or milestone-based automated flight missions documenting every stage of construction from mass grading and utility trenching to slab pours and dry-in.</p>
+                <ul>
+                    <li>Repeatable RTK flight paths for pixel-accurate time-lapse comparison</li>
+                    <li>Transparent visual proof for lenders, investors, and remote owners</li>
+                    <li>Permanent georeferenced record of underground utilities before backfill</li>
+                    <li>Discounted per-flight rates on recurring project schedules</li>
+                </ul>
+            </div>
+            <div class="service-card" style="border-color:rgba(16,185,129,0.3);">
+                <div class="card-icon">🛡️</div>
+                <h3>Pay-App Verification &amp; Dispute Documentation</h3>
+                <p>Protect your project budget and schedule with timestamped, measurable aerial evidence of site conditions and work-in-place at every billing cycle.</p>
+                <ul>
+                    <li>Objective third-party documentation of site readiness and quantities</li>
+                    <li>Pre-mobilization and post-demobilization condition records</li>
+                    <li>Annotated PDF executive summaries for project managers</li>
+                    <li>Cloud-hosted shareable links for project stakeholders</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="equipment-section">
+    <div class="section-inner">
+        <div class="section-header">
+            <h2>Equipment & Accuracy</h2>
+            <p>4/3 CMOS optics and professional processing for survey-grade results.</p>
+        </div>
+        <div class="equipment-grid">
+            <div class="equipment-card">
+                <h3>DJI Zenmuse L3 — Photogrammetry Camera</h3>
+                <div class="spec-row"><span class="spec-label">Sensor</span><span class="spec-val">4/3 CMOS, 20 MP</span></div>
+                <div class="spec-row"><span class="spec-label">Lens</span><span class="spec-val">24mm equiv, f/2.8–f/11</span></div>
+                <div class="spec-row"><span class="spec-label">GSD at 100m AGL</span><span class="spec-val">~2.5 cm/pixel</span></div>
+                <div class="spec-row"><span class="spec-label">Overlap</span><span class="spec-val">80% front / 70% side (typical)</span></div>
+                <div class="spec-row"><span class="spec-label">GNSS</span><span class="spec-val">RTK / PPK capable</span></div>
+                <div class="spec-row"><span class="spec-label">IMU</span><span class="spec-val">Dual IMU, anti-vibration mount</span></div>
+            </div>
+            <div class="equipment-card">
+                <h3>Deliverables & Formats</h3>
+                <div class="spec-row"><span class="spec-label">Orthomosaic</span><span class="spec-val">GeoTIFF (georeferenced)</span></div>
+                <div class="spec-row"><span class="spec-label">DSM / DTM</span><span class="spec-val">GeoTIFF raster</span></div>
+                <div class="spec-row"><span class="spec-label">Point Cloud</span><span class="spec-val">LAS / LAZ</span></div>
+                <div class="spec-row"><span class="spec-label">3D Mesh</span><span class="spec-val">OBJ / FBX (on request)</span></div>
+                <div class="spec-row"><span class="spec-label">Contours</span><span class="spec-val">DXF / SHP (on request)</span></div>
+                <div class="spec-row"><span class="spec-label">Accuracy Report</span><span class="spec-val">Included with every project</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="border-top:1px solid var(--border-color);">
+    <div class="section-inner">
+        <div class="section-header"><h2>Industries We Serve</h2></div>
+        <div class="use-cases-grid">
+            <div class="use-case-chip"><div class="uc-icon">🏗️</div><h4>Construction</h4><p>Progress documentation and earthwork verification</p></div>
+            <div class="use-case-chip"><div class="uc-icon">🏘️</div><h4>Land Development</h4><p>Grading plans and site layout</p></div>
+            <div class="use-case-chip"><div class="uc-icon">⚙️</div><h4>Engineering Firms</h4><p>As-built surveys and quantity takeoffs</p></div>
+            <div class="use-case-chip"><div class="uc-icon">🏛️</div><h4>Municipalities</h4><p>Infrastructure mapping and asset management</p></div>
+            <div class="use-case-chip"><div class="uc-icon">⛏️</div><h4>Mining & Aggregates</h4><p>Stockpile volumes and pit progress</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="coverage-section">
+    <div class="section-inner">
+        <div class="coverage-inner">
+            <img src="/assets/img/southeast_texas_service_area.svg" alt="Drone photogrammetry service area Houston Southeast Texas" loading="lazy" decoding="async">
+            <div class="coverage-text">
+                <h2>Service Area</h2>
+                <p>Based in Spring, TX — no mobilization fee for sites within 100 miles of Houston.</p>
+                <p>Travel available for East Texas projects. Contact us for a travel quote.</p>
+                <div class="coverage-cities">
+                    <span class="city-chip">Houston</span><span class="city-chip">Spring</span><span class="city-chip">The Woodlands</span><span class="city-chip">Conroe</span><span class="city-chip">Katy</span><span class="city-chip">Sugar Land</span><span class="city-chip">Beaumont</span><span class="city-chip">Lufkin</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="faq-section">
+    <div class="section-inner">
+        <div class="section-header"><h2>Photogrammetry FAQ</h2></div>
+        <div class="faq-list">
+            <details class="faq-item"><summary class="faq-question">What is a drone orthomosaic?<span class="faq-icon">+</span></summary><div class="faq-answer">An orthomosaic is a geometrically corrected, high-resolution aerial map stitched from hundreds of overlapping drone photos. Unlike a regular aerial photo, an orthomosaic has a consistent scale across the entire image and can be used for accurate measurements, import into CAD/GIS software, and time-lapse comparison.</div></details>
+            <details class="faq-item"><summary class="faq-question">Can you calculate cut/fill volumes against our civil engineer's grading plan?<span class="faq-icon">+</span></summary><div class="faq-answer">Yes. By importing your project's design surface (LandXML, CAD, or DXF) or comparing successive drone flights, we calculate net cut/fill volumes with color-coded elevation difference maps, verifying subcontractor quantities down to the cubic yard before you approve invoices.</div></details>
+            <details class="faq-item"><summary class="faq-question">What file formats do you deliver for Civil 3D and AutoCAD?<span class="faq-icon">+</span></summary><div class="faq-answer">We export production-ready georeferenced GeoTIFFs for CAD raster overlays, classified LAS/LAZ point clouds, LandXML surface files, and 1-foot or 2-foot topographic contours in .DXF and .DWG formats referenced to Texas State Plane coordinates.</div></details>
+            <details class="faq-item"><summary class="faq-question">What accuracy can I expect?<span class="faq-icon">+</span></summary><div class="faq-answer">Ground sample distance (GSD) of 1–2 cm/pixel is achievable at typical flight altitudes. With ground control points (GCPs), horizontal accuracy reaches 1–3 cm RMS. Without GCPs, expect 5–10 cm horizontal accuracy using the onboard RTK/PPK GNSS. We provide a full accuracy report with every deliverable.</div></details>
+            <details class="faq-item"><summary class="faq-question">How is photogrammetry different from LiDAR?<span class="faq-icon">+</span></summary><div class="faq-answer">Photogrammetry uses overlapping photographs and computer vision to reconstruct 3D geometry. It produces very high-resolution visual output (orthomosaics, textured 3D meshes) and is excellent in open areas. LiDAR uses laser pulses and is superior in vegetated areas where the laser can penetrate tree canopy to reach the bare earth. For construction sites, graded land, and hard surfaces, photogrammetry is often the better value. For forested terrain, topographic surveys, or flood plain modeling, LiDAR is preferred.</div></details>
+            <details class="faq-item"><summary class="faq-question">Can you repeat flights for construction progress tracking?<span class="faq-icon">+</span></summary><div class="faq-answer">Yes — and this is one of the most valuable applications. We fly consistent flight paths so each deliverable is directly comparable to previous flights. Progress reports are delivered showing exactly what changed between visits. Weekly, bi-weekly, and milestone-based schedules are all available.</div></details>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <div class="section-inner">
+        <div class="contact-inner">
+            <div class="contact-info">
+                <h2>Request a Mapping Quote</h2>
+                <p>Tell us about your site and we'll respond within 2–4 business hours with a custom quote. Accepts boundary files (KMZ, KML, SHP, DXF).</p>
+                <div class="contact-direct">
+                    <a href="tel:2817993259" class="direct-btn" id="photo-phone-cta"><div class="direct-btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg></div><div class="direct-btn-text"><span>Call or text</span><strong>(281) 799-3259</strong></div></a>
+                    <a href="mailto:curtis@corvuslabs.org?subject=Photogrammetry%20Quote" class="direct-btn" id="photo-email-cta"><div class="direct-btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="direct-btn-text"><span>Email Curtis Densmore</span><strong>curtis@corvuslabs.org</strong></div></a>
+                <a href="mailto:clchandler@corvuslabs.org?subject=Corvus%20Labs%20Photogrammetry%20Quote" class="direct-btn" id="photogrammetry-email-cody-cta">
+                    <div class="direct-btn-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <div class="direct-btn-text">
+                        <span>Email Cody Chandler</span>
+                        <strong>clchandler@corvuslabs.org</strong>
+                    </div>
+                </a>
+                </div>
+            </div>
+            <div class="form-card">
+                <h3>Mapping Project Inquiry</h3>
+                <p>We'll follow up with a custom quote within 2–4 business hours.</p>
+                <form id="photo-quote-form" action="#contact" method="post" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="on" data-corvus-form="quote" data-source="photogrammetry">
+                    <input type="hidden" name="formID" value="">
+                    <input type="hidden" name="submitSource" value="photogrammetry">
+                    <input type="hidden" name="uploadServerUrl" value="https://upload.jotform.com/upload">
+                    <div class="form-row">
+                        <div class="form-group"><label for="p_name">Name *</label><input type="text" id="p_name" name="q8_name" data-field-key="name" placeholder="Your name" required></div>
+                        <div class="form-group"><label for="p_contact">Phone or Email *</label><input type="text" id="p_contact" name="q12_phoneNumber" data-field-key="contact" placeholder="Whichever you prefer" required></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="p_type">Deliverable Needed</label>
+                        <select id="p_type" name="q13_serviceType" data-field-key="serviceType">
+                            <option value="Photogrammetry — Cut/Fill & Stockpiles">Cut/Fill &amp; Stockpile Volumetrics</option>
+                            <option value="Photogrammetry — Construction Progress">Construction Milestone Progress Retainer</option>
+                            <option value="Photogrammetry — 2D Orthomosaic">2D Orthomosaic / CAD Plan Overlay</option>
+                            <option value="Photogrammetry — 3D Model / Point Cloud">3D Point Cloud / Mesh Model</option>
+                            <option value="Photogrammetry — Not Sure">Not Sure — Need a Recommendation</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label for="p_location">Site Location</label><input type="text" id="p_location" name="q4_projectLocation" data-field-key="location" placeholder="Address or city, TX"></div>
+                    <div class="form-group"><label for="p_acres">Approximate Area</label><input type="text" id="p_acres" name="q5_numberOf" data-field-key="acreage" placeholder="e.g. 50 acres, 10,000 sq ft"></div>
+                    <div class="form-group"><label for="p_details">Project Details</label><textarea id="p_details" name="q14_projectDetails" data-field-key="projectDetails" placeholder="Timeline, required software formats, accuracy requirements…"></textarea></div>
+                    <button type="submit" class="form-submit" id="photo-form-submit">Send Inquiry</button>
+                    <p class="form-note">Typical response: 2–4 business hours.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand"><a href="/" class="footer-logo-lockup" aria-label="Corvus Labs Home">
+                <img src="/assets/img/corvus-mark-dark.png" alt="Corvus Labs emblem" width="46" height="30">
+                <span>CORVUS LABS</span>
+            </a><p>Professional commercial drone services in Greater Houston and Southeast Texas. FAA Part 107 certified. Based in Spring, TX.</p><p style="margin-top:10px;"><a href="tel:2817993259" style="color:var(--accent);text-decoration:none;">(281) 799-3259</a><br><a href="mailto:curtis@corvuslabs.org" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;">curtis@corvuslabs.org</a><br><a href="mailto:clchandler@corvuslabs.org?subject=Corvus%20Labs%20Photogrammetry%20Quote" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;">clchandler@corvuslabs.org</a></p></div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="/lidar">Aerial LiDAR</a></li><li><a href="/thermal">Thermal Inspection</a></li><li><a href="/photogrammetry">Photogrammetry</a></li><li><a href="/inspection">Aerial Inspection</a></li><li><a href="/multispectral">Multispectral / Ag</a></li><li><a href="/video">Videography & FPV</a></li></ul></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="/">Home</a></li><li><a href="#services">Deliverables</a></li><li><a href="#contact">Get a Quote</a></li><li><a href="tel:2817993259">(281) 799-3259</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div>&copy; 2026 Corvus Labs LLC. All rights reserved.</div><div>Spring, TX &bull; Aerial Photogrammetry &bull; FAA Part 107</div></div>
+</footer>
+
+<script src="/assets/js/forms-config.js"></script>
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

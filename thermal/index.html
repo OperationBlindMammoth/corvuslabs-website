@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Thermal Inspection — Houston & SE Texas | Corvus Labs</title>
+    <meta name="description" content="Radiometric thermal drone inspection for rooftop moisture, solar hot spots, and electrical IR surveys. Greater Houston & SE Texas. FAA Part 107.">
+    <meta name="keywords" content="drone thermal inspection Houston, radiometric thermal drone Texas, roof moisture inspection drone, solar panel inspection drone, thermal imaging drone, aerial thermal inspection SE Texas">
+    <link rel="canonical" href="https://corvuslabs.org/thermal">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://corvuslabs.org/thermal">
+    <meta property="og:title" content="Radiometric Thermal Inspection Drone — Houston & SE Texas | Corvus Labs">
+    <meta property="og:description" content="Find hidden moisture, electrical faults, and solar hot-spots before they cost you. Professional radiometric thermal drone inspection across Greater Houston and Southeast Texas.">
+    <meta property="og:image" content="https://corvuslabs.org/assets/img/corvus-og-card.png">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://corvuslabs.org/#organization",
+      "name": "Corvus Labs LLC",
+      "url": "https://corvuslabs.org/thermal",
+      "telephone": "+1-281-799-3259",
+      "email": "curtis@corvuslabs.org",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Spring",
+        "addressRegion": "TX",
+        "postalCode": "77379",
+        "addressCountry": "US"
+      },
+      "logo": "https://corvuslabs.org/favicon.png",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+1-281-799-3259",
+          "email": "curtis@corvuslabs.org",
+          "areaServed": "US-TX"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+1-281-799-3259",
+          "email": "clchandler@corvuslabs.org",
+          "areaServed": "US-TX"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Radiometric Thermal Drone Inspection",
+      "provider": {
+        "@id": "https://corvuslabs.org/#organization"
+      },
+      "serviceType": "Thermal Inspection",
+      "description": "Drone-based radiometric thermal inspection for rooftops, solar panels, electrical infrastructure, and HVAC systems across Greater Houston and Southeast Texas.",
+      "areaServed": [
+        "Houston, TX",
+        "Spring, TX",
+        "The Woodlands, TX",
+        "Southeast Texas"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is radiometric thermal imaging?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Radiometric thermal imaging captures the actual temperature of every pixel in the image, not just a color representation. This allows us to measure precise temperature differentials between areas, identify exact hot-spot temperatures on solar panels, and document specific temperature ranges in roof moisture anomalies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should a thermal inspection be done?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rooftop moisture surveys are most accurate within 1–2 hours after sunset, when the roof has cooled but wet areas retain heat. Solar panel inspections are best performed under peak irradiance (10am–2pm). Electrical and HVAC surveys can be performed any time the equipment is under load."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What deliverables will I receive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You receive: radiometric JPEG/RJPEG images with embedded temperature data, a georeferenced thermal orthomosaic (GeoTIFF), annotated PDF report identifying all anomalies with GPS coordinates, and raw image files. Optional: temperature data export for integration with asset management systems."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you inspect a commercial rooftop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Flat commercial rooftops are an ideal application for drone thermal inspection. We can survey large rooftops quickly and safely, identifying moisture infiltration beneath membrane roofing that would be invisible to visual inspection. This is often used by insurance adjusters, property managers, and roofing contractors."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/assets/css/pages/thermal.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="thermal">
+
+<header>
+    <a href="/" class="logo" aria-label="Corvus Labs Home">
+        <img src="/assets/img/corvus-mark-dark.png" alt="Corvus Labs emblem" class="logo-mark" width="52" height="34">
+        <span class="logo-text">CORVUS LABS</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/lidar" class="nav-link">LiDAR</a>
+        <a href="/thermal" class="nav-link active">Thermal</a>
+        <a href="/photogrammetry" class="nav-link">Photogrammetry</a>
+        <a href="/inspection" class="nav-link">Inspection</a>
+        <a href="/multispectral" class="nav-link">Multispectral</a>
+        <a href="/video" class="nav-link">Video</a>
+        <div class="nav-divider"></div>
+        <a href="tel:2817993259" class="nav-phone-btn" title="Call or Text">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            (281) 799-3259
+        </a>
+        <a href="mailto:curtis@corvuslabs.org?cc=clchandler@corvuslabs.org&amp;subject=Corvus%20Labs%20Thermal%20Inspection%20Quote" class="nav-email-btn" title="Email Curtis &amp; Cody">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email
+        </a>
+        <a href="#contact" class="nav-btn">Get a Quote</a>
+    </nav>
+    <div class="header-mobile-actions">
+        <a href="tel:2817993259" class="header-mobile-call-btn" aria-label="Call (281) 799-3259">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>Call</span>
+        </a>
+        <a href="mailto:curtis@corvuslabs.org?cc=clchandler@corvuslabs.org&amp;subject=Corvus%20Labs%20Thermal%20Inspection%20Quote" class="header-mobile-email-btn" aria-label="Email Corvus Labs">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            <span>Email</span>
+        </a>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<div class="mobile-nav-drawer" id="mobileNavDrawer">
+<a href="/" class="nav-link">Home</a>
+    <a href="/lidar" class="nav-link">LiDAR Surveys</a>
+    <a href="/thermal" class="nav-link active">Thermal Inspection</a>
+    <a href="/photogrammetry" class="nav-link">Photogrammetry</a>
+    <a href="/inspection" class="nav-link">Aerial Inspection</a>
+    <a href="/multispectral" class="nav-link">Multispectral / Ag</a>
+    <a href="/video" class="nav-link">Videography &amp; FPV</a>
+    <div class="drawer-contact-block">
+        <a href="tel:2817993259" class="nav-link drawer-contact-link" style="color:var(--accent, var(--accent-green, #00ff88));">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>(281) 799-3259</span>
+        </a>
+        <a href="mailto:curtis@corvuslabs.org?subject=Corvus%20Labs%20Thermal%20Inspection%20Quote" class="nav-link drawer-contact-link" style="color:var(--accent-blue, var(--accent, #00e5ff));">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            <span>curtis@corvuslabs.org</span>
+        </a>
+        <a href="mailto:clchandler@corvuslabs.org?subject=Corvus%20Labs%20Thermal%20Inspection%20Quote" class="nav-link drawer-contact-link" style="color:var(--accent-blue, var(--accent, #00e5ff));">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            <span>clchandler@corvuslabs.org</span>
+        </a>
+    </div>
+    <a href="#contact" class="nav-btn">Get a Quote</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <img src="/assets/img/drone_hero_image.png" alt="Thermal inspection drone Houston Texas" class="hero-bg" fetchpriority="high">
+    <div class="hero-overlay"></div>
+    <div class="hero-container">
+        <div class="badge">Radiometric Thermal &bull; Greater Houston &amp; SE Texas</div>
+        <h1>Find What's Hiding with <span>Thermal Inspection</span></h1>
+        <p class="hero-sub">Detect moisture, electrical faults, and panel hot-spots before they become expensive problems. Professional radiometric drone thermal imaging — deliverable-ready reports included.</p>
+        <div class="cta-group">
+            <a href="#contact" class="btn-primary">Request Thermal Inspection</a>
+            <a href="#services" class="btn-secondary">See Applications</a>
+        </div>
+    </div>
+</section>
+
+<!-- METRICS BAR -->
+<div class="metrics-bar">
+    <div class="metrics-inner">
+        <div class="metric"><div class="metric-val">&lt;50 mK</div><div class="metric-label">Thermal Sensitivity (NETD)</div></div>
+        <div class="metric"><div class="metric-val">30 fps</div><div class="metric-label">Thermal Frame Rate</div></div>
+        <div class="metric"><div class="metric-val">640×512</div><div class="metric-label">Thermal Resolution</div></div>
+        <div class="metric"><div class="metric-val">PDF</div><div class="metric-label">Annotated Report Included</div></div>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="section-inner">
+        <div class="section-header">
+            <h2>Thermal Inspection Applications</h2>
+            <p>Radiometric data paired with GPS location for every anomaly — not just pictures, but actionable reports.</p>
+        </div>
+        <div class="grid-2">
+            <div class="service-card">
+                <div class="card-icon">🏢</div>
+                <h3>Commercial Rooftop Moisture Survey</h3>
+                <p>Detect subsurface moisture trapped beneath membrane roofing systems before it spreads — without invasive probing or scaffolding.</p>
+                <ul>
+                    <li>Flat TPO, EPDM, and modified bitumen roofs</li>
+                    <li>Best flown 1–2 hours after sunset for maximum contrast</li>
+                    <li>GPS-annotated anomaly map delivered as PDF + GeoTIFF</li>
+                    <li>Used by insurance adjusters, property managers, roofers</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">☀️</div>
+                <h3>Solar Panel Hot-Spot Analysis</h3>
+                <p>Identify underperforming cells, bypass diode failures, and soiling patterns across large solar arrays quickly and safely from the air.</p>
+                <ul>
+                    <li>Individual cell-level temperature differentials</li>
+                    <li>Best flown under peak irradiance (10am–2pm)</li>
+                    <li>Numbered anomaly report with exact panel locations</li>
+                    <li>Compatible with IEC 62446-3 inspection standards</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">⚡</div>
+                <h3>Electrical Infrastructure Survey</h3>
+                <p>Locate overloaded breakers, failing connections, and heat-generating faults in switchgear, transformers, and distribution systems.</p>
+                <ul>
+                    <li>Must be inspected under normal operating load</li>
+                    <li>Identifies hot connections before failure or fire risk</li>
+                    <li>Report includes severity classification (NETA standards)</li>
+                    <li>Suitable for substations, distribution panels, MV equipment</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">🌡️</div>
+                <h3>HVAC & Building Envelope</h3>
+                <p>Detect air leakage, insulation gaps, and HVAC inefficiency in commercial buildings — reducing energy costs and diagnosing comfort complaints.</p>
+                <ul>
+                    <li>Interior and exterior thermal scans</li>
+                    <li>Identify infiltration points and thermal bridges</li>
+                    <li>Support for ASHRAE 211 energy audits</li>
+                    <li>Before/after comparison reports available</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="equipment-section">
+    <div class="section-inner">
+        <div class="section-header">
+            <h2>Radiometric Thermal Equipment</h2>
+            <p>Enterprise-grade sensors that capture real temperatures, not just color maps.</p>
+        </div>
+        <div class="equipment-grid">
+            <div class="equipment-card">
+                <h3>DJI Zenmuse H20T — Thermal Camera</h3>
+                <div class="spec-row"><span class="spec-label">Thermal Resolution</span><span class="spec-val">640 × 512 px</span></div>
+                <div class="spec-row"><span class="spec-label">Temp Accuracy</span><span class="spec-val">±2°C or ±2%</span></div>
+                <div class="spec-row"><span class="spec-label">Temp Range</span><span class="spec-val">−20°C to 550°C</span></div>
+                <div class="spec-row"><span class="spec-label">Frame Rate</span><span class="spec-val">30 fps</span></div>
+                <div class="spec-row"><span class="spec-label">FOV</span><span class="spec-val">40.6° × 32.9°</span></div>
+                <div class="spec-row"><span class="spec-label">Output Format</span><span class="spec-val">Radiometric JPEG / RJPEG</span></div>
+            </div>
+            <div class="equipment-card">
+                <h3>Deliverables Included</h3>
+                <div class="spec-row"><span class="spec-label">Raw Imagery</span><span class="spec-val">Full radiometric JPEGs</span></div>
+                <div class="spec-row"><span class="spec-label">Thermal Orthomosaic</span><span class="spec-val">GeoTIFF, georeferenced</span></div>
+                <div class="spec-row"><span class="spec-label">Anomaly Report</span><span class="spec-val">Annotated PDF with GPS coords</span></div>
+                <div class="spec-row"><span class="spec-label">Temp Data Export</span><span class="spec-val">CSV per anomaly</span></div>
+                <div class="spec-row"><span class="spec-label">Turnaround</span><span class="spec-val">24–48 hrs post-flight</span></div>
+                <div class="spec-row"><span class="spec-label">Delivery Method</span><span class="spec-val">Secure cloud download</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- USE CASES -->
+<section style="border-top: 1px solid var(--border-color);">
+    <div class="section-inner">
+        <div class="section-header">
+            <h2>Industries We Serve</h2>
+        </div>
+        <div class="use-cases-grid">
+            <div class="use-case-chip"><div class="uc-icon">🏗️</div><h4>Commercial Real Estate</h4><p>Pre-purchase roof condition assessments</p></div>
+            <div class="use-case-chip"><div class="uc-icon">🌞</div><h4>Solar Energy</h4><p>O&M inspection of PV arrays</p></div>
+            <div class="use-case-chip"><div class="uc-icon">🏭</div><h4>Industrial Facilities</h4><p>Electrical and process equipment</p></div>
+            <div class="use-case-chip"><div class="uc-icon">🏛️</div><h4>Municipalities</h4><p>Public building energy audits</p></div>
+            <div class="use-case-chip"><div class="uc-icon">⚖️</div><h4>Insurance</h4><p>Claim assessment and documentation</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- COVERAGE -->
+<section class="coverage-section">
+    <div class="section-inner">
+        <div class="coverage-inner">
+            <img src="/assets/img/southeast_texas_service_area.svg" alt="Thermal inspection drone service area Houston Southeast Texas" loading="lazy" decoding="async">
+            <div class="coverage-text">
+                <h2>Service Area</h2>
+                <p>Based in Spring, TX — no mobilization fee for sites within 100 miles of Houston.</p>
+                <p>Travel quotes available for sites in the greater East Texas region.</p>
+                <div class="coverage-cities">
+                    <span class="city-chip">Houston</span>
+                    <span class="city-chip">Spring</span>
+                    <span class="city-chip">The Woodlands</span>
+                    <span class="city-chip">Conroe</span>
+                    <span class="city-chip">Katy</span>
+                    <span class="city-chip">Sugar Land</span>
+                    <span class="city-chip">Beaumont</span>
+                    <span class="city-chip">Lufkin</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <div class="section-inner">
+        <div class="section-header">
+            <h2>Thermal Inspection FAQ</h2>
+        </div>
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary class="faq-question">What is radiometric thermal imaging?<span class="faq-icon">+</span></summary>
+                <div class="faq-answer">Radiometric thermal imaging captures the actual temperature of every pixel in the image, not just a color representation. This allows us to measure precise temperature differentials, identify exact hot-spot temperatures on solar panels, and document temperature ranges of roof moisture anomalies — all with GPS coordinates.</div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-question">When should a thermal inspection be flown?<span class="faq-icon">+</span></summary>
+                <div class="faq-answer">Rooftop moisture surveys are most accurate within 1–2 hours after sunset, when the roof has cooled but wet areas retain heat. Solar panel inspections are best performed under peak solar irradiance (10am–2pm). Electrical and HVAC surveys can be performed any time equipment is under normal operating load.</div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-question">What deliverables will I receive?<span class="faq-icon">+</span></summary>
+                <div class="faq-answer">You receive: full radiometric JPEG images with embedded temperature data, a georeferenced thermal orthomosaic (GeoTIFF), an annotated PDF report identifying all anomalies with GPS coordinates and temperature values, and a CSV temperature export. Delivery via secure cloud link within 24–48 hours of the flight.</div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-question">Can you inspect a large commercial rooftop?<span class="faq-icon">+</span></summary>
+                <div class="faq-answer">Yes. Flat commercial rooftops are an ideal application for drone thermal inspection. We can survey large rooftops quickly and safely, identifying subsurface moisture beneath TPO, EPDM, or modified bitumen membrane roofing that would be completely invisible to visual inspection. Commonly used by insurance adjusters, property managers, and roofing contractors.</div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-question">Do you need FAA clearance to fly thermal inspections?<span class="faq-icon">+</span></summary>
+                <div class="faq-answer">All commercial drone flights are conducted by an FAA Part 107 Certified Commercial Remote Pilot. Airspace authorization (LAANC) is obtained automatically for controlled airspace near airports. Most commercial and industrial sites fall within FAA Class G or E airspace and require no additional authorization.</div>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+    <div class="section-inner">
+        <div class="contact-inner">
+            <div class="contact-info">
+                <h2>Request a Thermal Inspection</h2>
+                <p>Describe your property and we'll respond with a custom quote within 2–4 business hours.</p>
+                <div class="contact-direct">
+                    <a href="tel:2817993259" class="direct-btn" id="thermal-phone-cta">
+                        <div class="direct-btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg></div>
+                        <div class="direct-btn-text"><span>Call or text</span><strong>(281) 799-3259</strong></div>
+                    </a>
+                    <a href="mailto:curtis@corvuslabs.org?subject=Thermal%20Inspection%20Quote" class="direct-btn" id="thermal-email-cta">
+                        <div class="direct-btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                        <div class="direct-btn-text"><span>Email Curtis Densmore</span><strong>curtis@corvuslabs.org</strong></div>
+                    </a>
+                <a href="mailto:clchandler@corvuslabs.org?subject=Corvus%20Labs%20Thermal%20Inspection%20Quote" class="direct-btn" id="thermal-email-cody-cta">
+                    <div class="direct-btn-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <div class="direct-btn-text">
+                        <span>Email Cody Chandler</span>
+                        <strong>clchandler@corvuslabs.org</strong>
+                    </div>
+                </a>
+                </div>
+            </div>
+            <div class="form-card">
+                <h3>Thermal Inspection Quote</h3>
+                <p>Tell us about your property — we'll get back to you within 2–4 hours.</p>
+                <form id="thermal-quote-form" action="#contact" method="post" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="on" data-corvus-form="quote" data-source="thermal">
+                    <input type="hidden" name="formID" value="">
+                    <input type="hidden" name="submitSource" value="thermal">
+                    <input type="hidden" name="uploadServerUrl" value="https://upload.jotform.com/upload">
+                    <div class="form-row">
+                        <div class="form-group"><label for="t_name">Name *</label><input type="text" id="t_name" name="q8_name" data-field-key="name" placeholder="Your name" required></div>
+                        <div class="form-group"><label for="t_contact">Phone or Email *</label><input type="text" id="t_contact" name="q12_phoneNumber" data-field-key="contact" placeholder="Whichever you prefer" required></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="t_type">Inspection Type</label>
+                        <select id="t_type" name="q13_serviceType" data-field-key="serviceType">
+                            <option value="Thermal Inspection — Rooftop Moisture">Rooftop Moisture Survey</option>
+                            <option value="Thermal Inspection — Solar Panels">Solar Panel Hot-Spot Analysis</option>
+                            <option value="Thermal Inspection — Electrical">Electrical Infrastructure</option>
+                            <option value="Thermal Inspection — HVAC / Building">HVAC / Building Envelope</option>
+                            <option value="Thermal Inspection — Other">Other / Not Sure</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label for="t_location">Property Location</label><input type="text" id="t_location" name="q4_projectLocation" data-field-key="location" placeholder="Address or city, TX"></div>
+                    <div class="form-group"><label for="t_details">Property Description</label><textarea id="t_details" name="q14_projectDetails" data-field-key="projectDetails" placeholder="Approx sq footage, roof type, what you're trying to find…"></textarea></div>
+                    <button type="submit" class="form-submit" id="thermal-form-submit">Send Inquiry</button>
+                    <p class="form-note">Typical response: 2–4 business hours.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="/" class="footer-logo-lockup" aria-label="Corvus Labs Home">
+                <img src="/assets/img/corvus-mark-dark.png" alt="Corvus Labs emblem" width="46" height="30">
+                <span>CORVUS LABS</span>
+            </a>
+            <p>Professional commercial drone services in Greater Houston and Southeast Texas. FAA Part 107 certified. Based in Spring, TX.</p>
+            <p style="margin-top:10px;"><a href="tel:2817993259" style="color:var(--accent);text-decoration:none;">(281) 799-3259</a><br><a href="mailto:curtis@corvuslabs.org" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;">curtis@corvuslabs.org</a><br><a href="mailto:clchandler@corvuslabs.org?subject=Corvus%20Labs%20Thermal%20Inspection%20Quote" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;">clchandler@corvuslabs.org</a></p>
+        </div>
+        <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+                <li><a href="/lidar">Aerial LiDAR</a></li>
+                <li><a href="/thermal">Thermal Inspection</a></li>
+                <li><a href="/photogrammetry">Photogrammetry</a></li>
+                <li><a href="/inspection">Aerial Inspection</a></li>
+                <li><a href="/multispectral">Multispectral / Ag</a></li>
+                <li><a href="/video">Videography & FPV</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="#services">Applications</a></li>
+                <li><a href="#contact">Get a Quote</a></li>
+                <li><a href="tel:2817993259">(281) 799-3259</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div>&copy; 2026 Corvus Labs LLC. All rights reserved.</div>
+        <div>Spring, TX &bull; Thermal Inspection &bull; FAA Part 107</div>
+    </div>
+</footer>
+
+<script src="/assets/js/forms-config.js"></script>
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+/* ==========================================================================
+   Corvus Labs LLC — Unified Brand, Header, Footer, Responsive & Form Styles
+   Loaded after each page's layout CSS to enforce consistent branding and
+   prevent subpage header overflow across all desktop/tablet/mobile widths.
+   ========================================================================== */
+
+@font-face {
+    font-family: 'Nasalization';
+    src: url('/assets/fonts/nasalization-webfont.woff') format('woff'),
+         url('/assets/fonts/nasalization.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --corvus-amber: #f59e0b;
+    --corvus-amber-dim: rgba(245, 158, 11, 0.14);
+    --corvus-amber-border: rgba(245, 158, 11, 0.35);
+    --corvus-silver: #eef4fb;
+}
+
+/* ── UNIFIED HEADER & LOGO LOCKUP ── */
+header {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 13px 4% !important;
+    z-index: 1000;
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: rgba(11, 15, 25, 0.88) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+header .logo {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+    color: var(--corvus-silver) !important;
+    flex-shrink: 0;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+header .logo .logo-mark {
+    height: 34px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.16));
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+header .logo:hover .logo-mark {
+    transform: translateY(-1px);
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.35));
+}
+
+header .logo .logo-text {
+    font-family: 'Nasalization', 'Montserrat', sans-serif;
+    font-size: 1.24rem;
+    font-weight: 400;
+    letter-spacing: 1.8px;
+    color: var(--corvus-silver);
+    text-transform: uppercase;
+}
+
+header .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    flex-wrap: nowrap;
+}
+
+header .nav-link {
+    color: var(--text-muted, #a0aec0);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 6px 9px;
+    border-radius: 6px;
+    transition: color 0.2s ease, background 0.2s ease;
+    white-space: nowrap;
+}
+
+header .nav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+header .nav-link.active {
+    color: var(--accent, var(--accent-green, #00ff88)) !important;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+header .nav-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.12);
+    margin: 0 4px;
+    flex-shrink: 0;
+}
+
+header .nav-phone-btn,
+header .nav-email-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+header .nav-btn {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Intermediate compact desktop breakpoint — fixes horizontal clipping on 1081px–1300px */
+@media (max-width: 1320px) and (min-width: 1081px) {
+    header {
+        padding: 12px 2.2% !important;
+        gap: 10px;
+    }
+    header .logo {
+        gap: 8px;
+    }
+    header .logo .logo-mark {
+        height: 28px;
+    }
+    header .logo .logo-text {
+        font-size: 1.02rem;
+        letter-spacing: 1.2px;
+    }
+    header .nav-links {
+        gap: 2px;
+    }
+    header .nav-link {
+        font-size: 0.76rem;
+        padding: 5px 6px;
+    }
+    header .nav-phone-btn,
+    header .nav-email-btn {
+        font-size: 0.75rem;
+        padding: 6px 9px;
+        gap: 4px;
+    }
+    header .nav-btn {
+        font-size: 0.75rem;
+        padding: 7px 13px;
+    }
+}
+
+@media (max-width: 1080px) {
+    header {
+        padding: 12px 4.5% !important;
+    }
+    header .nav-links {
+        display: none !important;
+    }
+    header .header-mobile-actions {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+    }
+    header .mobile-nav-toggle {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+    }
+    header .mobile-nav-toggle span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #ffffff;
+        border-radius: 2px;
+        transition: all 0.25s ease;
+    }
+    .mobile-nav-drawer {
+        top: 59px !important;
+    }
+}
+
+.mobile-nav-drawer .nav-link.active {
+    color: var(--accent, var(--accent-green, #00ff88)) !important;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    header .logo .logo-mark {
+        height: 26px;
+    }
+    header .logo .logo-text {
+        font-size: 0.92rem;
+        letter-spacing: 1px;
+    }
+}
+
+/* ── MOBILE DRAWER ENHANCEMENTS ── */
+.mobile-nav-drawer .drawer-contact-block {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 8px 0 4px;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mobile-nav-drawer .drawer-contact-link {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.88rem !important;
+    border-bottom: none !important;
+    padding: 7px 0 !important;
+}
+
+/* ── DUAL-EMAIL CONTACT LAYOUT POLISH ── */
+.direct-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+}
+
+.direct-btn-text strong,
+.dc-val {
+    word-break: break-word;
+}
+
+/* ── FOOTER BRAND LOCKUP ── */
+.footer-logo-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 6px;
+}
+
+.footer-logo-lockup img {
+    height: 30px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.14));
+}
+
+.footer-logo-lockup span {
+    font-family: 'Nasalization', 'Montserrat', sans-serif;
+    font-size: 1.12rem;
+    letter-spacing: 1.5px;
+    color: var(--corvus-silver);
+    text-transform: uppercase;
+}
+
+.footer-emails {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 10px;
+}
+
+.footer-emails a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s ease;
+}
+
+.footer-emails a.footer-phone-link {
+    color: var(--accent, var(--accent-green, #00ff88));
+    font-weight: 600;
+}
+
+.footer-emails a.footer-mail-link {
+    color: var(--text-muted, #a0aec0);
+}
+
+.footer-emails a.footer-mail-link:hover {
+    color: #ffffff;
+}
+
+/* ── SUBTLE CORVUS AMBER ACCENT TOUCH ── */
+.corvus-eye-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--corvus-amber);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* ── JOTFORM PLACEHOLDER & FALLBACK UI ── */
+.corvus-form-notice {
+    margin-top: 16px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.09);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #f8fafc;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    display: none;
+}
+
+.corvus-form-notice.visible {
+    display: block;
+}
+
+.corvus-form-notice h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    color: #fbbf24;
+    margin-bottom: 6px;
+}
+
+.corvus-form-notice p {
+    margin: 0 0 12px 0 !important;
+    color: #cbd5e1 !important;
+    font-size: 0.85rem !important;
+}
+
+.corvus-notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.corvus-notice-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.corvus-notice-btn.primary {
+    background: var(--corvus-amber);
+    color: #0b0f19;
+}
+
+.corvus-notice-btn.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.corvus-notice-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+.corvus-admin-hint {
+    font-size: 0.76rem !important;
+    color: #94a3b8 !important;
+    margin-bottom: 0 !important;
+}
+
+.corvus-admin-hint code {
+    background: rgba(15, 23, 42, 0.85);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #38bdf8;
+    font-size: 0.74rem;
+}
+
+/* Multispectral Jotform Embed Placeholder Card */
+.corvus-demo-placeholder {
+    padding: 36px 28px;
+    border-radius: 16px;
+    background: rgba(25, 33, 48, 0.72);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    text-align: center;
+}
+
+.corvus-demo-placeholder .demo-status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
+    border-radius: 20px;
+    background: var(--corvus-amber-dim);
+    border: 1px solid var(--corvus-amber-border);
+    color: #fbbf24;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    margin-bottom: 16px;
+}
+
+.corvus-demo-placeholder h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.45rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.corvus-demo-placeholder p {
+    color: #a0aec0;
+    font-size: 0.94rem;
+    max-width: 560px;
+    margin: 0 auto 22px;
+}
+
+.corvus-demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.corvus-demo-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.corvus-demo-actions a.demo-cta-call {
+    background: #22c55e;
+    color: #0b0f19;
+}
+
+.corvus-demo-actions a.demo-cta-email {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.corvus-demo-actions a:hover {
+    transform: translateY(-2px);
+}

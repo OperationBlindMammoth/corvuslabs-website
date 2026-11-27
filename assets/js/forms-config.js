@@ -1,35 +1,47 @@
 /**
- * Corvus Labs LLC — Centralized Jotform & Contact Configuration
+ * Corvus Labs LLC — Centralized 3-Form Jotform & Contact Configuration
+ * Mirrors the upgraded 3-form architecture on densmoredroneservices.com:
+ *   1. generalQuoteFormId      -> /, /thermal, /photogrammetry, /inspection, /video
+ *   2. lidarQuoteFormId        -> /lidar (dedicated LiDAR survey & KMZ upload form)
+ *   3. multispectralDemoFormId -> /multispectral (embedded 50-acre demo iframe)
  *
  * HOW TO ACTIVATE LIVE JOTFORMS:
- * 1. Create or clone your 2 Jotforms (see JOTFORM_SETUP.md).
- * 2. Replace the two placeholder strings below with your numeric Jotform IDs
- *    (for example: "263301234567890").
- * 3. If you created the Master Quote Form from scratch instead of cloning,
- *    verify each `qN_...` field name in Jotform's Publish -> Embed -> Source Code
- *    and update the `fields` map below. All 6 quote pages update automatically.
+ * 1. Clone your 3 Densmore Jotforms in Jotform (see JOTFORM_SETUP.md).
+ * 2. Replace the 3 placeholder strings below with your new numeric Jotform IDs.
+ * 3. Commit & push — all 7 pages switch to live Jotform submission automatically.
  */
 window.CORVUS_FORMS_CONFIG = {
-  quoteFormId: "REPLACE_WITH_CORVUS_QUOTE_FORM_ID",
-  multispectralDemoFormId: "REPLACE_WITH_CORVUS_DEMO_FORM_ID",
+  generalQuoteFormId: "263305935268059",
+  lidarQuoteFormId: "262507242410042",
+  multispectralDemoFormId: "260397075726061",
 
   // Fallback contact routing while placeholders are active
   contactEmails: ["curtis@corvuslabs.org", "clchandler@corvuslabs.org"],
   contactPhoneDisplay: "(281) 799-3259",
   contactPhoneHref: "tel:2817993259",
 
-  // Jotform internal field names (preserved 1:1 if you clone your existing quote form)
-  fields: {
+  // Field names for General Quote Form (preserved 1:1 when cloning the general quote form)
+  generalFields: {
+    name: "q3_name",
+    email: "q4_email",
+    phone: "q5_phoneNumber[full]",
+    sourcePage: "q6_sourcePage",
+    location: "q7_projectLocation",
+    size: "q8_approximateSize",
+    details: "q9_projectDetails",
+    serviceType: "q10_serviceType"
+  },
+
+  // Field names for Dedicated LiDAR Form (preserved 1:1 when cloning the LiDAR form)
+  lidarFields: {
     name: "q8_name",
     jobTitle: "q9_jobTitle",
     company: "q11_company",
     contact: "q12_phoneNumber",
-    serviceType: "q13_serviceType",
     location: "q4_projectLocation",
     boundaryFile: "q10_projectBoundary[]",
     acreage: "q5_numberOf",
     deliverables: "q7_whatData[]",
-    additionalRequirements: "q6_additionalRequirements",
-    projectDetails: "q14_projectDetails"
+    additionalRequirements: "q6_additionalRequirements"
   }
 };

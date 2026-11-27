@@ -388,26 +388,34 @@
             <div class="form-card">
                 <h3>Thermal Inspection Quote</h3>
                 <p>Tell us about your property — we'll get back to you within 2–4 hours.</p>
-                <form id="thermal-quote-form" action="#contact" method="post" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="on" data-corvus-form="quote" data-source="thermal">
+                <form id="thermal-quote-form" action="#contact" method="post" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="on" data-corvus-form="general" data-source="thermal">
                     <input type="hidden" name="formID" value="">
-                    <input type="hidden" name="submitSource" value="thermal">
+                    <input type="hidden" name="q6_sourcePage" data-field-key="sourcePage" value="thermal">
                     <input type="hidden" name="uploadServerUrl" value="https://upload.jotform.com/upload">
+                    <input type="hidden" class="simple_spc" name="simple_spc" value="">
+                    <div class="form-group"><label for="t_name">Name *</label><input type="text" id="t_name" name="q3_name" data-field-key="name" placeholder="Your name" required></div>
                     <div class="form-row">
-                        <div class="form-group"><label for="t_name">Name *</label><input type="text" id="t_name" name="q8_name" data-field-key="name" placeholder="Your name" required></div>
-                        <div class="form-group"><label for="t_contact">Phone or Email *</label><input type="text" id="t_contact" name="q12_phoneNumber" data-field-key="contact" placeholder="Whichever you prefer" required></div>
+                        <div class="form-group"><label for="t_email">Email *</label><input type="email" id="t_email" name="q4_email" data-field-key="email" placeholder="you@company.com" required></div>
+                        <div class="form-group"><label for="t_phone">Phone Number</label><input type="tel" id="t_phone" name="q5_phoneNumber[full]" data-field-key="phone" placeholder="(281) 555-0199"></div>
                     </div>
                     <div class="form-group">
-                        <label for="t_type">Inspection Type</label>
-                        <select id="t_type" name="q13_serviceType" data-field-key="serviceType">
-                            <option value="Thermal Inspection — Rooftop Moisture">Rooftop Moisture Survey</option>
-                            <option value="Thermal Inspection — Solar Panels">Solar Panel Hot-Spot Analysis</option>
-                            <option value="Thermal Inspection — Electrical">Electrical Infrastructure</option>
-                            <option value="Thermal Inspection — HVAC / Building">HVAC / Building Envelope</option>
-                            <option value="Thermal Inspection — Other">Other / Not Sure</option>
+                        <label for="t_type">Service Type</label>
+                        <select id="t_type" name="q10_serviceType" data-field-key="serviceType">
+                            <option value="Thermal Inspection (Roof, Solar, Electrical)" selected>Thermal Inspection (Roof, Solar, Electrical)</option>
+                            <option value="Aerial Visual Inspection">Aerial Visual Inspection</option>
+                            <option value="Photogrammetry / 2D Orthomosaic &amp; Earthwork">Photogrammetry / 2D Orthomosaic &amp; Earthwork</option>
+                            <option value="Aerial LiDAR Survey">Aerial LiDAR Survey</option>
+                            <option value="Multispectral / Ag Mapping">Multispectral / Ag Mapping</option>
+                            <option value="Aerial Videography &amp; FPV">Aerial Videography &amp; FPV</option>
+                            <option value="Not Sure — Need a Recommendation">Not Sure — Need a Recommendation</option>
                         </select>
                     </div>
-                    <div class="form-group"><label for="t_location">Property Location</label><input type="text" id="t_location" name="q4_projectLocation" data-field-key="location" placeholder="Address or city, TX"></div>
-                    <div class="form-group"><label for="t_details">Property Description</label><textarea id="t_details" name="q14_projectDetails" data-field-key="projectDetails" placeholder="Approx sq footage, roof type, what you're trying to find…"></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="t_location">Property Location</label><input type="text" id="t_location" name="q7_projectLocation" data-field-key="location" placeholder="Address or city, TX"></div>
+                        <div class="form-group"><label for="t_size">Approximate Size / Area</label><input type="text" id="t_size" name="q8_approximateSize" data-field-key="size" placeholder="e.g. 50,000 sq ft roof"></div>
+                    </div>
+                    <div class="form-group"><label for="t_details">Property Description</label><textarea id="t_details" name="q9_projectDetails" data-field-key="details" placeholder="Roof type, solar array size, electrical asset, or what you're trying to find…"></textarea></div>
+                    <div style="display:none">Should be Empty: <input type="text" name="website" value=""></div>
                     <button type="submit" class="form-submit" id="thermal-form-submit">Send Inquiry</button>
                     <p class="form-note">Typical response: 2–4 business hours.</p>
                 </form>

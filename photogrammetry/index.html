@@ -398,27 +398,34 @@
             <div class="form-card">
                 <h3>Mapping Project Inquiry</h3>
                 <p>We'll follow up with a custom quote within 2–4 business hours.</p>
-                <form id="photo-quote-form" action="#contact" method="post" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="on" data-corvus-form="quote" data-source="photogrammetry">
+                <form id="photo-quote-form" action="#contact" method="post" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="on" data-corvus-form="general" data-source="photogrammetry">
                     <input type="hidden" name="formID" value="">
-                    <input type="hidden" name="submitSource" value="photogrammetry">
+                    <input type="hidden" name="q6_sourcePage" data-field-key="sourcePage" value="photogrammetry">
                     <input type="hidden" name="uploadServerUrl" value="https://upload.jotform.com/upload">
+                    <input type="hidden" class="simple_spc" name="simple_spc" value="">
+                    <div class="form-group"><label for="p_name">Name *</label><input type="text" id="p_name" name="q3_name" data-field-key="name" placeholder="Your name" required></div>
                     <div class="form-row">
-                        <div class="form-group"><label for="p_name">Name *</label><input type="text" id="p_name" name="q8_name" data-field-key="name" placeholder="Your name" required></div>
-                        <div class="form-group"><label for="p_contact">Phone or Email *</label><input type="text" id="p_contact" name="q12_phoneNumber" data-field-key="contact" placeholder="Whichever you prefer" required></div>
+                        <div class="form-group"><label for="p_email">Email *</label><input type="email" id="p_email" name="q4_email" data-field-key="email" placeholder="you@company.com" required></div>
+                        <div class="form-group"><label for="p_phone">Phone Number</label><input type="tel" id="p_phone" name="q5_phoneNumber[full]" data-field-key="phone" placeholder="(281) 555-0199"></div>
                     </div>
                     <div class="form-group">
-                        <label for="p_type">Deliverable Needed</label>
-                        <select id="p_type" name="q13_serviceType" data-field-key="serviceType">
-                            <option value="Photogrammetry — Cut/Fill & Stockpiles">Cut/Fill &amp; Stockpile Volumetrics</option>
-                            <option value="Photogrammetry — Construction Progress">Construction Milestone Progress Retainer</option>
-                            <option value="Photogrammetry — 2D Orthomosaic">2D Orthomosaic / CAD Plan Overlay</option>
-                            <option value="Photogrammetry — 3D Model / Point Cloud">3D Point Cloud / Mesh Model</option>
-                            <option value="Photogrammetry — Not Sure">Not Sure — Need a Recommendation</option>
+                        <label for="p_type">Service Type</label>
+                        <select id="p_type" name="q10_serviceType" data-field-key="serviceType">
+                            <option value="Photogrammetry / 2D Orthomosaic &amp; Earthwork" selected>Photogrammetry / 2D Orthomosaic &amp; Earthwork</option>
+                            <option value="Aerial LiDAR Survey">Aerial LiDAR Survey</option>
+                            <option value="Thermal Inspection (Roof, Solar, Electrical)">Thermal Inspection (Roof, Solar, Electrical)</option>
+                            <option value="Aerial Visual Inspection">Aerial Visual Inspection</option>
+                            <option value="Multispectral / Ag Mapping">Multispectral / Ag Mapping</option>
+                            <option value="Aerial Videography &amp; FPV">Aerial Videography &amp; FPV</option>
+                            <option value="Not Sure — Need a Recommendation">Not Sure — Need a Recommendation</option>
                         </select>
                     </div>
-                    <div class="form-group"><label for="p_location">Site Location</label><input type="text" id="p_location" name="q4_projectLocation" data-field-key="location" placeholder="Address or city, TX"></div>
-                    <div class="form-group"><label for="p_acres">Approximate Area</label><input type="text" id="p_acres" name="q5_numberOf" data-field-key="acreage" placeholder="e.g. 50 acres, 10,000 sq ft"></div>
-                    <div class="form-group"><label for="p_details">Project Details</label><textarea id="p_details" name="q14_projectDetails" data-field-key="projectDetails" placeholder="Timeline, required software formats, accuracy requirements…"></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="p_location">Site Location</label><input type="text" id="p_location" name="q7_projectLocation" data-field-key="location" placeholder="Address or city, TX"></div>
+                        <div class="form-group"><label for="p_acres">Approximate Area</label><input type="text" id="p_acres" name="q8_approximateSize" data-field-key="size" placeholder="e.g. 50 acres, 10,000 sq ft"></div>
+                    </div>
+                    <div class="form-group"><label for="p_details">Project Details</label><textarea id="p_details" name="q9_projectDetails" data-field-key="details" placeholder="Cut/fill, stockpile volumes, orthomosaic, timeline, CAD formats…"></textarea></div>
+                    <div style="display:none">Should be Empty: <input type="text" name="website" value=""></div>
                     <button type="submit" class="form-submit" id="photo-form-submit">Send Inquiry</button>
                     <p class="form-note">Typical response: 2–4 business hours.</p>
                 </form>

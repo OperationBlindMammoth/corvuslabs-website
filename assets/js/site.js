@@ -1,5 +1,5 @@
 /**
- * Corvus Labs LLC — Shared Client Behavior & Jotform Hydration
+ * Corvus Labs LLC — Shared Client Behavior & 3-Form Jotform Hydration
  */
 (function () {
   "use strict";
@@ -44,13 +44,15 @@
     });
   });
 
-  // ── 3. Hydrate Native Quote Forms from CORVUS_FORMS_CONFIG ──
-  var quoteId = (cfg.quoteFormId || "").trim();
-  var quoteLive = isValidJotformId(quoteId);
-  var fieldMap = cfg.fields || {};
+  // ── 3. Hydrate Native Quote Forms (General & LiDAR) from CORVUS_FORMS_CONFIG ──
+  document.querySelectorAll("form[data-corvus-form]").forEach(function (form) {
+    var formKind = form.getAttribute("data-corvus-form"); // "general" or "lidar"
+    var isLidar = formKind === "lidar";
+    var configKey = isLidar ? "lidarQuoteFormId" : "generalQuoteFormId";
+    var formId = (cfg[configKey] || "").trim();
+    var isLive = isValidJotformId(formId);
+    var fieldMap = (isLidar ? cfg.lidarFields : cfg.generalFields) || {};
 
-  document.querySelectorAll('form[data-corvus-form="quote"]').forEach(function (form) {
-    // Map logical data-field-key -> configured Jotform qN_... field name
     form.querySelectorAll("[data-field-key]").forEach(function (el) {
       var key = el.getAttribute("data-field-key");
       if (key && fieldMap[key]) {
@@ -61,24 +63,24 @@
     var formIdInput = form.querySelector('input[name="formID"]');
     var spcInput = form.querySelector('input[name="simple_spc"]');
 
-    if (quoteLive) {
-      form.setAttribute("action", "https://submit.jotform.com/submit/" + quoteId);
-      form.setAttribute("name", "form_" + quoteId);
-      if (formIdInput) formIdInput.value = quoteId;
-      if (spcInput) spcInput.value = quoteId + "-" + quoteId;
+    if (isLive) {
+      form.setAttribute("action", "https://submit.jotform.com/submit/" + formId);
+      form.setAttribute("name", "form_" + formId);
+      if (formIdInput) formIdInput.value = formId;
+      if (spcInput) spcInput.value = formId + "-" + formId;
     } else {
       form.setAttribute("action", "#contact");
-      if (formIdInput) formIdInput.value = quoteId;
+      if (formIdInput) formIdInput.value = formId;
       if (spcInput) spcInput.value = "";
     }
 
     var conversionSent = false;
     form.addEventListener("submit", function (e) {
-      if (quoteLive) {
+      if (isLive) {
         if (!conversionSent && typeof window.gtag === "function") {
           conversionSent = true;
           window.gtag("event", "conversion_event_submit_lead_form", {
-            event_label: form.getAttribute("data-source") || "corvus"
+            event_label: form.getAttribute("data-source") || formKind
           });
         }
         return; // Allow normal Jotform POST
@@ -86,7 +88,7 @@
 
       // Placeholder mode: prevent broken POST, build pre-filled email fallback
       e.preventDefault();
-      var source = form.getAttribute("data-source") || "commercial";
+      var source = form.getAttribute("data-source") || formKind;
       var lines = ["Corvus Labs Quote Request (" + source + ")", "----------------------------------------"];
 
       var readVal = function (key) {
@@ -111,15 +113,17 @@
 
       var pairs = [
         ["Name", readVal("name")],
+        ["Email", readVal("email")],
+        ["Phone", readVal("phone")],
         ["Job Title", readVal("jobTitle")],
         ["Company", readVal("company")],
         ["Phone / Email", readVal("contact")],
         ["Service Type", readVal("serviceType")],
         ["Location", readVal("location")],
-        ["Approx. Area / Acreage", readVal("acreage")],
+        ["Approximate Size / Acreage", readVal("size") || readVal("acreage")],
         ["Deliverables", readVal("deliverables")],
         ["Boundary File", readVal("boundaryFile")],
-        ["Project Details", readVal("projectDetails") || readVal("additionalRequirements")]
+        ["Project Details", readVal("details") || readVal("additionalRequirements")]
       ];
       pairs.forEach(function (p) {
         if (p[1]) lines.push(p[0] + ": " + p[1]);
@@ -149,7 +153,7 @@
           '<a class="corvus-notice-btn primary" href="' + mailtoHref + '">Send Pre-Filled Email</a>' +
           '<a class="corvus-notice-btn secondary" href="' + (cfg.contactPhoneHref || "tel:2817993259") + '">Call ' + (cfg.contactPhoneDisplay || "(281) 799-3259") + '</a>' +
         '</div>' +
-        '<p class="corvus-admin-hint">Site Admin: Paste your live numeric Jotform ID into <code>assets/js/forms-config.js</code> (<code>quoteFormId</code>) — see <code>JOTFORM_SETUP.md</code>.</p>';
+        '<p class="corvus-admin-hint">Site Admin: Paste your live numeric Jotform ID into <code>assets/js/forms-config.js</code> (<code>' + configKey + '</code>) — see <code>JOTFORM_SETUP.md</code>.</p>';
       notice.classList.add("visible");
       notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });

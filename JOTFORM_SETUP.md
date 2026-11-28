@@ -21,14 +21,14 @@ Cloning inside Jotform preserves **every internal `qN_...` field ID** automatica
 
 1. Log in to Jotform → **My Forms**.
 2. Clone **`263305935268059`** → rename to **Corvus Labs — Start Your Drone Project**:
-   - **Settings → Emails → Notification Email:** Set recipients to `curtis@corvuslabs.org` and `clchandler@corvuslabs.org`, Reply-To to `Email` (`{email}`), and Subject to `New Corvus Labs Inquiry ({serviceType}) — {name}`.
+   - **Settings → Emails → Notification Email:** Set recipients to `curtis@corvuslabs.org` and `cchandler@corvuslabs.org`, Reply-To to `Email` (`{email}`), and Subject to `New Corvus Labs Inquiry ({serviceType}) — {name}`.
    - Keep the **`Source Page`** field hidden (Field Properties → Advanced → **Hide Field** ON).
    - Update branding/Thank You page to **Corvus Labs LLC** (`https://corvuslabs.org`).
    - Copy the new 15-digit Form ID into `generalQuoteFormId`.
 3. Clone **`262507242410042`** → rename to **Corvus Labs — Aerial LiDAR Quote**:
-   - Update notification emails to `curtis@corvuslabs.org` and `clchandler@corvuslabs.org`, and update branding to **Corvus Labs LLC**.
+   - Update notification emails to `curtis@corvuslabs.org` and `cchandler@corvuslabs.org`, and update branding to **Corvus Labs LLC**.
    - Copy the new 15-digit Form ID into `lidarQuoteFormId`.
 4. Clone **`260397075726061`** → rename to **Corvus Labs — 50-Acre Multispectral Demo**:
-   - Update notification emails to `curtis@corvuslabs.org` and `clchandler@corvuslabs.org`, and update branding to **Corvus Labs LLC**.
+   - Update notification emails to `curtis@corvuslabs.org` and `cchandler@corvuslabs.org`, and update branding to **Corvus Labs LLC**.
    - Copy the new 15-digit Form ID into `multispectralDemoFormId`.
 5. Paste all 3 numeric IDs into `assets/js/forms-config.js`, commit, and push — all 7 pages go live immediately.

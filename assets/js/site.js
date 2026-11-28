@@ -131,7 +131,7 @@
 
       var emails = Array.isArray(cfg.contactEmails) && cfg.contactEmails.length
         ? cfg.contactEmails
-        : ["curtis@corvuslabs.org", "clchandler@corvuslabs.org"];
+        : ["curtis@corvuslabs.org", "cchandler@corvuslabs.org"];
       var primaryEmail = emails[0];
       var ccParam = emails.length > 1 ? "cc=" + encodeURIComponent(emails.slice(1).join(",")) + "&" : "";
       var subject = encodeURIComponent("Corvus Labs Quote Inquiry — " + source.toUpperCase());
@@ -193,7 +193,7 @@
           '<p>Our Corvus Labs demo form is ready to connect. Until the live Jotform ID is added, call or email our flight operations team directly to lock in your free 50-acre NDVI demonstration.</p>' +
           '<div class="corvus-demo-actions">' +
             '<a href="tel:2817993259" class="demo-cta-call">Call / Text (281) 799-3259</a>' +
-            '<a href="mailto:curtis@corvuslabs.org?cc=clchandler@corvuslabs.org&subject=Corvus%20Labs%20Free%2050-Acre%20Multispectral%20Demo" class="demo-cta-email">Email Curtis &amp; Cody</a>' +
+            '<a href="mailto:curtis@corvuslabs.org?cc=cchandler@corvuslabs.org&subject=Corvus%20Labs%20Free%2050-Acre%20Multispectral%20Demo" class="demo-cta-email">Email Curtis &amp; Cody</a>' +
           '</div>' +
           '<p class="corvus-admin-hint">Site Admin: Paste your live numeric Jotform ID into <code>assets/js/forms-config.js</code> (<code>multispectralDemoFormId</code>) — the embedded Jotform iframe will activate automatically.</p>' +
         '</div>';

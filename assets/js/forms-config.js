@@ -43,5 +43,19 @@ window.CORVUS_FORMS_CONFIG = {
     acreage: "q5_numberOf",
     deliverables: "q7_whatData[]",
     additionalRequirements: "q6_additionalRequirements"
+  },
+
+  // Field names for Multispectral 50-Acre Demo Form (preserved 1:1 when cloning the demo form)
+  multispectralFields: {
+    whichBest: "q3_whichBest",
+    firstName: "q5_name[first]",
+    lastName: "q5_name[last]",
+    email: "q6_email",
+    phone: "q7_phoneNumber[full]",
+    preferredMethod: "q35_preferredMethod[]",
+    acreage: "q34_estimatedAcreage",
+    location: "q33_location",
+    crops: "q9_crops[]",
+    comments: "q10_commentsoptional"
   }
 };

@@ -181,8 +181,8 @@
 
     var isHome = (document.body.getAttribute("data-page") || "") === "home" || window.location.pathname === "/" || window.location.pathname === "/index.html";
     var isDemo = formKind === "multispectral";
-    var phoneDisplay = cfg.contactPhoneDisplay || "(281) 799-3259";
-    var phoneHref = cfg.contactPhoneHref || "tel:2817993259";
+    var phoneDisplay = cfg.contactPhoneDisplay || "(302) 601-1586";
+    var phoneHref = cfg.contactPhoneHref || "tel:3026011586";
     var primaryEmail = (Array.isArray(cfg.contactEmails) && cfg.contactEmails[0]) || "curtis@corvuslabs.org";
 
     var panel = document.createElement("div");
@@ -298,7 +298,7 @@
           '<p>You can send your inquiry directly to Curtis &amp; Cody right now with your details pre-filled:</p>' +
           '<div class="corvus-notice-actions">' +
             '<a class="corvus-notice-btn primary" href="' + mailtoHref + '">Send Pre-Filled Email</a>' +
-            '<a class="corvus-notice-btn secondary" href="' + (cfg.contactPhoneHref || "tel:2817993259") + '">Call ' + (cfg.contactPhoneDisplay || "(281) 799-3259") + '</a>' +
+            '<a class="corvus-notice-btn secondary" href="' + (cfg.contactPhoneHref || "tel:3026011586") + '">Call ' + (cfg.contactPhoneDisplay || "(302) 601-1586") + '</a>' +
           '</div>';
         notice.classList.add("visible");
         notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -343,7 +343,7 @@
             '<p>We couldn\'t reach the submission server from your network. Click below to send your pre-filled inquiry directly by email, or call us right away:</p>' +
             '<div class="corvus-notice-actions">' +
               '<a class="corvus-notice-btn primary" href="' + mailtoHref + '">Send Pre-Filled Email</a>' +
-              '<a class="corvus-notice-btn secondary" href="' + (cfg.contactPhoneHref || "tel:2817993259") + '">Call ' + (cfg.contactPhoneDisplay || "(281) 799-3259") + '</a>' +
+              '<a class="corvus-notice-btn secondary" href="' + (cfg.contactPhoneHref || "tel:3026011586") + '">Call ' + (cfg.contactPhoneDisplay || "(302) 601-1586") + '</a>' +
             '</div>';
           notice.classList.add("visible");
           notice.scrollIntoView({ behavior: "smooth", block: "nearest" });

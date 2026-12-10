@@ -17,8 +17,8 @@ window.CORVUS_FORMS_CONFIG = {
 
   // Fallback contact routing while placeholders are active
   contactEmails: ["curtis@corvuslabs.org", "cchandler@corvuslabs.org"],
-  contactPhoneDisplay: "(281) 799-3259",
-  contactPhoneHref: "tel:2817993259",
+  contactPhoneDisplay: "(302) 601-1586",
+  contactPhoneHref: "tel:3026011586",
 
   // Field names for General Quote Form (preserved 1:1 when cloning the general quote form)
   generalFields: {

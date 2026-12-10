@@ -382,4 +382,64 @@
       }
     });
   });
+
+  // ── 4. Deliverable Lightbox & Tab Switcher ──
+  var lightbox = document.getElementById("corvusLightbox");
+  if (!lightbox && typeof document.createElement === "function") {
+    lightbox = document.createElement("dialog");
+    lightbox.id = "corvusLightbox";
+    lightbox.className = "corvus-lightbox";
+    lightbox.setAttribute("aria-label", "Enlarged deliverable preview");
+    lightbox.innerHTML =
+      '<div class="corvus-lightbox-head">' +
+        '<strong id="corvusLightboxTitle">Deliverable Preview</strong>' +
+        '<button type="button" class="corvus-lightbox-close" id="corvusLightboxClose" aria-label="Close preview">Close</button>' +
+      '</div>' +
+      '<img id="corvusLightboxImg" src="" alt="">' +
+      '<p class="corvus-lightbox-caption" id="corvusLightboxCaption"></p>';
+    document.body.appendChild(lightbox);
+  }
+
+  var lbImg = document.getElementById("corvusLightboxImg");
+  var lbTitle = document.getElementById("corvusLightboxTitle");
+  var lbCaption = document.getElementById("corvusLightboxCaption");
+  var lbClose = document.getElementById("corvusLightboxClose");
+
+  document.querySelectorAll("[data-lightbox-src]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!lightbox || typeof lightbox.showModal !== "function" || !lbImg) return;
+      lbImg.src = btn.getAttribute("data-lightbox-src") || "";
+      lbImg.alt = btn.getAttribute("data-lightbox-alt") || "";
+      if (lbTitle) lbTitle.textContent = btn.getAttribute("data-lightbox-title") || "Deliverable Preview";
+      if (lbCaption) lbCaption.textContent = btn.getAttribute("data-lightbox-caption") || "";
+      lightbox.showModal();
+    });
+  });
+
+  if (lbClose && lightbox) {
+    lbClose.addEventListener("click", function () {
+      lightbox.close();
+    });
+  }
+  if (lightbox) {
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) lightbox.close();
+    });
+  }
+
+  document.querySelectorAll("[data-tab-group]").forEach(function (container) {
+    var buttons = container.querySelectorAll("[role='tab']");
+    var panels = container.querySelectorAll("[role='tabpanel']");
+    buttons.forEach(function (tabBtn) {
+      tabBtn.addEventListener("click", function () {
+        var targetId = tabBtn.getAttribute("aria-controls");
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-selected", b === tabBtn ? "true" : "false");
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.id !== targetId;
+        });
+      });
+    });
+  });
 })();

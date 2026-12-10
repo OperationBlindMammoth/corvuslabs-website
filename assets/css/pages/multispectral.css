@@ -65,8 +65,8 @@
         .crop-body{padding:28px;}
         .crop-body h3{font-size:1.2rem;margin-bottom:12px;}
         .crop-body ul{list-style:none;}
-        .crop-body ul li{font-size:0.875rem;color:var(--text-muted);padding:5px 0;display:flex;align-items:flex-start;gap:8px;}
-        .crop-body ul li::before{content:'→';color:var(--accent);flex-shrink:0;}
+        .crop-body ul li{font-size:0.875rem;color:var(--text-muted);padding:5px 0 5px 20px;position:relative;line-height:1.5;}
+        .crop-body ul li::before{content:'→';color:var(--accent);position:absolute;left:0;top:5px;}
         /* How it works */
         .how-section{border-top:1px solid var(--border-color);background:radial-gradient(circle at 50% 0%,rgba(34,197,94,0.04) 0%,transparent 60%);}
         /* Demo CTA */

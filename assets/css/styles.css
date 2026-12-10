@@ -764,11 +764,13 @@ svg.md-icon { width: 24px; height: 24px; fill: currentColor; display: block; fle
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   margin-top: 28px;
+  width: 100%;
+  max-width: 100%;
 }
 
 @media (max-width: 900px) {
   .deliverable-showcase-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -779,24 +781,30 @@ svg.md-icon { width: 24px; height: 24px; fill: currentColor; display: block; fle
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .deliverable-media-btn {
   position: relative;
   display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 0;
   border: 0;
   background: #191919;
   cursor: zoom-in;
   text-align: left;
+  overflow: hidden;
 }
 
 .deliverable-media-btn img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .deliverable-zoom-hint {
@@ -899,8 +907,12 @@ svg.md-icon { width: 24px; height: 24px; fill: currentColor; display: block; fle
 
 dialog.corvus-lightbox {
   max-width: min(92vw, 1280px);
+  max-height: 92vh;
   width: 100%;
+  margin: auto;
   padding: 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: #0b0f19;

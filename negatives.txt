@@ -1,0 +1,129 @@
+# Corvus Labs LLC (corvuslabs.org) - Automated Negative Keyword List
+# Managed via GitHub Bridge (synced by google_ads_apply.js)
+# Format: one keyword per line. Use quotes for "phrase" or brackets for [exact], or bare for broad.
+
+# Low-Intent / Free / DIY
+free
+diy
+how to
+tutorial
+skyebrowse
+yellowscan
+
+# Consumer / Non-Commercial Drone Queries
+toy drone
+toy drones
+kids drone
+cheap drone
+lost dog
+pet recovery
+deer recovery
+hunting drone
+drone fishing
+sonar
+underwater
+drone racing
+fpv racing
+fpv freestyle
+fpv goggles
+drone simulator
+mini 4 pro
+air 3
+mavic 3 classic
+stock photos
+stock video
+stock footage
+wallpaper
+spy drone
+surveillance
+drone jammer
+"drone sprayer irrigation"
+"irrigation drone sprayer"
+"crop sprayer drone"
+"drone crop spraying"
+"irrigation sprayer drone"
+
+# Custom Chemical & Drone Spraying Services (We map & prescribe; we do not spray)
+"drone spraying service"
+"drone spray service"
+"custom applicator"
+"custom spraying"
+"pesticide application"
+"herbicide spraying"
+"aerial application service"
+"hire spray drone"
+"crop dusting service"
+"crop duster drone"
+"spray contractor"
+"chemical application"
+"aerial spraying"
+"crop duster for hire"
+"drone crop dusting"
+"agricultural spraying service"
+"hire drone sprayer"
+
+# Employment & Education
+jobs
+hiring
+salary
+career
+internship
+class
+course
+training
+part 107 test
+study guide
+
+# Residential / Consumer Photo
+wedding
+realtor
+real estate photos
+shingle repair
+roof leak
+residential roofer
+hail damage claim
+
+# Hardware & Sales
+for sale
+used drone
+repair
+rental
+dji store
+matrice 4e
+buy
+dealer
+distributor
+reseller
+specs
+specification
+review
+reviews
+manual
+firmware
+unboxing
+
+# Legal Land Surveying / Boundary Surveys (Remote sensing, not PLS-sealed boundary surveys)
+"alta survey"
+"boundary survey"
+"property line survey"
+"land surveyor"
+"land surveyors"
+
+# Public GIS Data & Free Downloads
+usgs
+tnris
+download
+dataset
+datasets
+open source
+qgis
+"lidar map texas"
+"lidar maps texas"
+"lidar maps online"
+"maps online free"
+navigator price
+"how to read"
+"lidar capable"
+"lidar north america"
+lidar america
+[lidar map]

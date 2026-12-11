@@ -1,0 +1,173 @@
+# Corvus Labs LLC (corvuslabs.org) - Target Keywords to Add
+# Managed via GitHub Bridge (synced by google_ads_apply.js)
+# Format: one keyword per line. Use quotes for "phrase" or brackets for [exact], or bare for broad.
+
+# ========================================================
+# AD_GROUP: General LiDAR
+# Destination: https://corvuslabs.org/lidar
+# ========================================================
+"drone surveying"
+"drone mapping"
+"drone lidar services"
+"aerial survey company"
+"drone topo survey"
+"houston lidar"
+"lidar aerial mapping"
+"uav lidar mapping"
+"drone survey and mapping"
+"lidar gis mapping"
+"lidar imagery"
+"drone survey"
+"aerial survey"
+"aerial surveying"
+"aerial mapping"
+"topographic drone survey"
+"drone topo"
+"drone topography survey"
+"aerial lidar survey"
+"drone elevation survey"
+"commercial drone surveying"
+"drone survey company"
+"drone mapping services"
+"aerial mapping services"
+"lidar drone services"
+"houston drone survey"
+"texas drone survey"
+"drone survey cost"
+"gis drone mapping"
+drone surveying services
+aerial lidar mapping
+drone topographic survey
+commercial drone survey company
+
+# ========================================================
+# AD_GROUP: Construction Earthwork
+# Destination: https://corvuslabs.org/photogrammetry
+# ========================================================
+"drone orthomosaic"
+"drone orthomosaic mapping"
+"drone aerial imaging"
+"aerial site documentation drone"
+"drone earthwork"
+"drone cut and fill"
+"drone stockpile measurement"
+"drone stockpile volume"
+"stockpile volume drone"
+"stockpile measurement drone"
+"cut and fill drone"
+"earthwork drone"
+"drone construction survey"
+"construction drone survey"
+"construction drone mapping"
+"drone site survey"
+"site development drone"
+"civil drone survey"
+"civil engineering drone"
+"as built drone survey"
+"pre construction drone survey"
+"drone volumetric survey"
+"earthwork volume drone"
+"houston construction drone"
+"texas construction drone"
+"drone earthwork survey"
+"construction progress drone documentation"
+"construction site drone monitoring"
+"houston construction drone survey"
+"drone surveying for civil engineering"
+"commercial site topo survey drone"
+"site development drone mapping"
+drone cut and fill analysis
+drone stockpile volume measurement
+construction drone surveying
+earthwork volume drone survey
+
+# ========================================================
+# AD_GROUP: Thermal Inspection
+# Destination: https://corvuslabs.org/thermal
+# ========================================================
+"drone thermal inspection"
+"thermal drone inspection"
+"thermal drone survey"
+"thermal drone services"
+"commercial thermal drone"
+"commercial drone thermal inspection"
+"drone roof inspection"
+"commercial roof drone inspection"
+"thermal roof inspection"
+"thermal roof inspection drone"
+"drone infrared inspection"
+"infrared drone inspection"
+"solar panel drone inspection"
+"drone solar inspection"
+"solar panel drone thermal inspection"
+"aerial thermal inspection"
+"aerial thermal imaging"
+"commercial aerial thermography"
+"aerial thermography"
+"drone roof moisture inspection"
+"roof moisture drone scan"
+"commercial aerial thermal imaging"
+"flir drone inspection"
+"radiometric drone inspection"
+"houston thermal drone"
+drone thermal roof inspection
+commercial drone infrared inspection
+solar panel thermal drone inspection
+aerial thermography inspection
+
+# ========================================================
+# AD_GROUP: Multispectral Ag
+# Destination: https://corvuslabs.org/multispectral
+# ========================================================
+"multispectral drone"
+"multispectral drone mapping"
+"multispectral crop mapping"
+"ndvi drone"
+"ndvi drone mapping"
+"ndvi crop health mapping"
+"drone crop mapping"
+"crop health drone"
+"crop health drone survey"
+"ag drone mapping"
+"farm drone mapping"
+"drone mapping agriculture"
+"precision agriculture drone"
+"precision agriculture drone mapping"
+"drone prescription map"
+"variable rate prescription drone"
+"drone spot spray map"
+"dji agras prescription mapping"
+"dji agras mapping"
+"variable rate drone mapping"
+"texas ag drone"
+multispectral drone mapping
+ndvi crop health drone
+precision ag drone mapping
+
+# ========================================================
+# AD_GROUP: Aerial Inspection
+# Destination: https://corvuslabs.org/inspection
+# ========================================================
+"infrastructure inspection drone"
+"drone roof survey"
+"commercial roof drone survey"
+"3d roof modeling drone"
+"lidar roof inspection"
+"commercial drone inspection"
+"tower inspection drone"
+"aerial inspection services"
+"powerline drone inspection"
+"industrial drone inspection"
+
+# ========================================================
+# AD_GROUP: Aerial Videography & FPV
+# Destination: https://corvuslabs.org/video
+# ========================================================
+"commercial drone videography"
+"houston drone videography"
+"fpv drone indoor tour"
+"indoor fpv drone video"
+"fpv facility tour"
+"aerial video production houston"
+"construction drone video"
+"commercial real estate drone video"

@@ -203,7 +203,10 @@ function syncPositiveKeywordsFromGitHub(ss) {
     const lines = response.getContentText().split("\n");
 
     let targetCampaign = null;
-    const campaigns = AdsApp.campaigns().withCondition("Status = ENABLED").get();
+    const campaigns = AdsApp.campaigns()
+      .withCondition("Status = ENABLED")
+      .withCondition("AdvertisingChannelType = SEARCH")
+      .get();
     while (campaigns.hasNext()) {
       const camp = campaigns.next();
       const lower = camp.getName().toLowerCase();
@@ -213,12 +216,15 @@ function syncPositiveKeywordsFromGitHub(ss) {
       }
     }
     if (!targetCampaign) {
-      const fallback = AdsApp.campaigns().withCondition("Status = ENABLED").get();
+      const fallback = AdsApp.campaigns()
+        .withCondition("Status = ENABLED")
+        .withCondition("AdvertisingChannelType = SEARCH")
+        .get();
       if (fallback.hasNext()) targetCampaign = fallback.next();
     }
 
     if (!targetCampaign) {
-      Logger.log("No enabled campaign found to sync target keywords.");
+      Logger.log("No enabled SEARCH campaign found (Performance Max does not support Ad Groups/Keywords). Create a Search campaign to sync keywords.txt.");
       return;
     }
 

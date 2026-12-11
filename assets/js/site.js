@@ -5,8 +5,45 @@
   "use strict";
 
   var cfg = window.CORVUS_FORMS_CONFIG || {};
+  var analytics = window.CORVUS_ANALYTICS || {};
+  var pageTag = document.body.getAttribute("data-page") || "home";
   var isValidJotformId = function (val) {
     return typeof val === "string" && /^\d{8,25}$/.test(val.trim());
+  };
+
+  var trackEvent = function (eventName, params) {
+    if (typeof analytics.trackEvent === "function") {
+      analytics.trackEvent(eventName, params);
+    } else if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, params || {});
+    }
+  };
+
+  var inferCtaLocation = function (el) {
+    if (!el || typeof el.closest !== "function") return "page";
+    if (el.closest(".mobile-nav-drawer")) return "mobile_drawer";
+    if (el.closest("header")) return el.closest(".header-mobile-actions") ? "mobile_header" : "desktop_header";
+    if (el.closest(".corvus-mobile-quote-bar")) return "mobile_sticky_bar";
+    if (el.closest(".hero")) return "hero";
+    if (el.closest("#pricing, .pricing-section, .pricing-card")) return "pricing";
+    if (el.closest(".corvus-form-success")) return "success_panel";
+    if (el.closest(".contact-section, .jotform-section, #contact, #demo")) return "contact_section";
+    if (el.closest("footer")) return "footer";
+    return "page";
+  };
+
+  var focusFirstFormField = function (target) {
+    if (!target) return;
+    var field = target.querySelector(
+      'input:not([type="hidden"]):not([name="website"]):not([type="radio"]):not([type="checkbox"]), select, textarea'
+    );
+    if (field && typeof field.focus === "function") {
+      try {
+        field.focus({ preventScroll: true });
+      } catch (e) {
+        field.focus();
+      }
+    }
   };
 
   // ── 1. Mobile Navigation Drawer ──
@@ -25,12 +62,21 @@
     });
   }
 
-  // ── 2. Smooth Anchor Scrolling ──
+  // ── 2. Smooth Anchor Scrolling & Quote CTA Tracking ──
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener("click", function (e) {
       var targetId = this.getAttribute("href");
       if (!targetId || targetId === "#") return;
       var target = document.querySelector(targetId);
+      if (targetId === "#contact" || targetId === "#demo") {
+        trackEvent("quote_cta_click", {
+          event_category: "Quote Funnel",
+          event_label: pageTag,
+          cta_location: inferCtaLocation(this),
+          cta_text: (this.textContent || "").trim().slice(0, 60),
+          target_section: targetId.slice(1)
+        });
+      }
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: "smooth" });
@@ -39,6 +85,11 @@
           if (mobileNavToggle) {
             mobileNavToggle.setAttribute("aria-expanded", "false");
           }
+        }
+        if (targetId === "#contact" || targetId === "#demo") {
+          window.setTimeout(function () {
+            focusFirstFormField(target);
+          }, 420);
         }
       }
     });
@@ -121,53 +172,76 @@
   }
 
   // ── 4. Hydrate All Native Quote & Demo Forms with Seamless Background Submission ──
+  var readFieldValue = function (form, key) {
+    var els = form.querySelectorAll('[data-field-key="' + key + '"]');
+    if (!els.length) return "";
+    if (els[0].type === "checkbox" || els[0].type === "radio") {
+      var checked = [];
+      els.forEach(function (el) {
+        if (el.checked) checked.push(el.value);
+      });
+      return checked.join(", ");
+    }
+    if (els[0].type === "file") {
+      var names = [];
+      if (els[0].files) {
+        for (var i = 0; i < els[0].files.length; i++) names.push(els[0].files[i].name);
+      }
+      return names.length ? names.join(", ") + " (attach file to email)" : "";
+    }
+    return (els[0].value || "").trim();
+  };
+
+  var extractLeadUserData = function (form) {
+    var email = readFieldValue(form, "email");
+    var phone = readFieldValue(form, "phone");
+    var contact = readFieldValue(form, "contact");
+    if (!email && contact && contact.indexOf("@") !== -1) {
+      email = contact;
+    } else if (!phone && contact) {
+      phone = contact;
+    }
+    return {
+      email: email,
+      phone: phone,
+      fullName: readFieldValue(form, "name"),
+      firstName: readFieldValue(form, "firstName"),
+      lastName: readFieldValue(form, "lastName"),
+      serviceType: readFieldValue(form, "serviceType")
+    };
+  };
+
   var buildMailtoFallback = function (form, source) {
     var lines = ["Corvus Labs Quote Request (" + source + ")", "----------------------------------------"];
-    var readVal = function (key) {
-      var els = form.querySelectorAll('[data-field-key="' + key + '"]');
-      if (!els.length) return "";
-      if (els[0].type === "checkbox" || els[0].type === "radio") {
-        var checked = [];
-        els.forEach(function (el) {
-          if (el.checked) checked.push(el.value);
-        });
-        return checked.join(", ");
-      }
-      if (els[0].type === "file") {
-        var names = [];
-        if (els[0].files) {
-          for (var i = 0; i < els[0].files.length; i++) names.push(els[0].files[i].name);
-        }
-        return names.length ? names.join(", ") + " (attach file to email)" : "";
-      }
-      return (els[0].value || "").trim();
-    };
-
-    var fullName = readVal("name") || [readVal("firstName"), readVal("lastName")].filter(Boolean).join(" ");
+    var fullName = readFieldValue(form, "name") || [readFieldValue(form, "firstName"), readFieldValue(form, "lastName")].filter(Boolean).join(" ");
     var pairs = [
-      ["Inquiry Type", readVal("whichBest")],
+      ["Inquiry Type", readFieldValue(form, "whichBest")],
       ["Name", fullName],
-      ["Email", readVal("email")],
-      ["Phone", readVal("phone")],
-      ["Preferred Contact", readVal("preferredMethod")],
-      ["Job Title", readVal("jobTitle")],
-      ["Company", readVal("company")],
-      ["Phone / Email", readVal("contact")],
-      ["Service Type", readVal("serviceType")],
-      ["Location", readVal("location")],
-      ["Approximate Size / Acreage", readVal("size") || readVal("acreage")],
-      ["Crops", readVal("crops")],
-      ["Deliverables", readVal("deliverables")],
-      ["Boundary File", readVal("boundaryFile")],
-      ["Project Details", readVal("details") || readVal("additionalRequirements") || readVal("comments")]
+      ["Email", readFieldValue(form, "email")],
+      ["Phone", readFieldValue(form, "phone")],
+      ["Preferred Contact", readFieldValue(form, "preferredMethod")],
+      ["Job Title", readFieldValue(form, "jobTitle")],
+      ["Company", readFieldValue(form, "company")],
+      ["Phone / Email", readFieldValue(form, "contact")],
+      ["Service Type", readFieldValue(form, "serviceType")],
+      ["Location", readFieldValue(form, "location")],
+      ["Approximate Size / Acreage", readFieldValue(form, "size") || readFieldValue(form, "acreage")],
+      ["Crops", readFieldValue(form, "crops")],
+      ["Deliverables", readFieldValue(form, "deliverables")],
+      ["Boundary File", readFieldValue(form, "boundaryFile")],
+      ["Project Details", readFieldValue(form, "details") || readFieldValue(form, "additionalRequirements") || readFieldValue(form, "comments")]
     ];
     pairs.forEach(function (p) {
       if (p[1]) lines.push(p[0] + ": " + p[1]);
     });
+    if (typeof analytics.getAttributionSummary === "function") {
+      var attrSummary = analytics.getAttributionSummary();
+      if (attrSummary) lines.push("Attribution: " + attrSummary);
+    }
 
     var emails = Array.isArray(cfg.contactEmails) && cfg.contactEmails.length
       ? cfg.contactEmails
-      : ["curtis@corvuslabs.org", "cchandler@corvuslabs.org"];
+      : ["cchandler@corvuslabs.org", "curtis@corvuslabs.org"];
     var primaryEmail = emails[0];
     var ccParam = emails.length > 1 ? "cc=" + encodeURIComponent(emails.slice(1).join(",")) + "&" : "";
     var subject = encodeURIComponent("Corvus Labs Inquiry — " + source.toUpperCase());
@@ -175,15 +249,110 @@
     return "mailto:" + primaryEmail + "?" + ccParam + "subject=" + subject + "&body=" + body;
   };
 
+  // Pre-select service type if ?service=... is passed in URL (helpful for ad landing links)
+  var applyServiceQueryParam = function (form) {
+    var select = form.querySelector('select[data-field-key="serviceType"]');
+    if (!select) return;
+    var q = new URLSearchParams(window.location.search || "").get("service");
+    if (!q) return;
+    var needle = q.trim().toLowerCase();
+    for (var i = 0; i < select.options.length; i++) {
+      if (select.options[i].value.toLowerCase().indexOf(needle) !== -1) {
+        select.selectedIndex = i;
+        break;
+      }
+    }
+  };
+
+  var bindFormFunnelTracking = function (form, formKind, source) {
+    var formIdAttr = form.id || formKind;
+    var viewed = false;
+    var started = false;
+    var submitted = false;
+    var lastFieldTouched = "";
+
+    var countFilledFields = function () {
+      var seen = {};
+      var filled = 0;
+      form.querySelectorAll('[data-field-key]').forEach(function (el) {
+        var key = el.getAttribute("data-field-key");
+        if (!key || seen[key]) return;
+        seen[key] = true;
+        if (readFieldValue(form, key)) filled += 1;
+      });
+      return filled;
+    };
+
+    if ("IntersectionObserver" in window) {
+      var viewObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!viewed && entry.isIntersecting) {
+            viewed = true;
+            trackEvent("quote_form_view", {
+              event_category: "Quote Funnel",
+              event_label: source,
+              form_id: formIdAttr,
+              form_kind: formKind,
+              source_page: source
+            });
+            viewObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+      viewObserver.observe(form);
+    }
+
+    var onInteract = function (ev) {
+      var target = ev.target;
+      if (!target || !target.getAttribute) return;
+      var fieldKey = target.getAttribute("data-field-key") || target.name || "";
+      if (fieldKey) lastFieldTouched = fieldKey;
+      if (!started && target.type !== "hidden" && target.name !== "website") {
+        started = true;
+        trackEvent("quote_form_start", {
+          event_category: "Quote Funnel",
+          event_label: source,
+          form_id: formIdAttr,
+          form_kind: formKind,
+          source_page: source,
+          first_field: lastFieldTouched
+        });
+      }
+    };
+    form.addEventListener("focusin", onInteract);
+    form.addEventListener("change", onInteract);
+
+    window.addEventListener("pagehide", function () {
+      if (started && !submitted) {
+        trackEvent("quote_form_abandon", {
+          event_category: "Quote Funnel",
+          event_label: source,
+          form_id: formIdAttr,
+          form_kind: formKind,
+          source_page: source,
+          last_field: lastFieldTouched,
+          filled_fields_count: countFilledFields(),
+          transport_type: "beacon"
+        });
+      }
+    });
+
+    return {
+      markSubmitted: function () {
+        submitted = true;
+      }
+    };
+  };
+
   var showSuccessPanel = function (form, formKind) {
     var existing = form.parentNode.querySelector(".corvus-form-success");
     if (existing) existing.remove();
 
-    var isHome = (document.body.getAttribute("data-page") || "") === "home" || window.location.pathname === "/" || window.location.pathname === "/index.html";
+    var isHome = pageTag === "home" || window.location.pathname === "/" || window.location.pathname === "/index.html";
     var isDemo = formKind === "multispectral";
     var phoneDisplay = cfg.contactPhoneDisplay || "(302) 601-1586";
     var phoneHref = cfg.contactPhoneHref || "tel:3026011586";
-    var primaryEmail = (Array.isArray(cfg.contactEmails) && cfg.contactEmails[0]) || "curtis@corvuslabs.org";
+    var primaryEmail = (Array.isArray(cfg.contactEmails) && cfg.contactEmails[0]) || "cchandler@corvuslabs.org";
 
     var panel = document.createElement("div");
     panel.className = "corvus-form-success";
@@ -229,8 +398,11 @@
     panel.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
+  var anyFormSubmitted = false;
+
   document.querySelectorAll("form[data-corvus-form]").forEach(function (form) {
     var formKind = form.getAttribute("data-corvus-form"); // "general", "lidar", or "multispectral"
+    var source = form.getAttribute("data-source") || formKind;
     var configKey = formKind === "lidar"
       ? "lidarQuoteFormId"
       : (formKind === "multispectral" ? "multispectralDemoFormId" : "generalQuoteFormId");
@@ -247,6 +419,7 @@
         el.setAttribute("name", fieldMap[key]);
       }
     });
+    applyServiceQueryParam(form);
 
     var formIdInput = form.querySelector('input[name="formID"]');
     var spcInput = form.querySelector('input[name="simple_spc"]');
@@ -263,6 +436,7 @@
       if (spcInput) spcInput.value = "";
     }
 
+    var funnel = bindFormFunnelTracking(form, formKind, source);
     var isSubmitting = false;
     var conversionSent = false;
 
@@ -274,8 +448,6 @@
         if (typeof form.reportValidity === "function") form.reportValidity();
         return;
       }
-
-      var source = form.getAttribute("data-source") || formKind;
 
       // Honeypot spam trap: silently confirm without sending
       var honeypot = form.querySelector('input[name="website"]');
@@ -297,7 +469,7 @@
           '<h4>Send Your Inquiry Directly</h4>' +
           '<p>You can send your inquiry directly to Curtis &amp; Cody right now with your details pre-filled:</p>' +
           '<div class="corvus-notice-actions">' +
-            '<a class="corvus-notice-btn primary" href="' + mailtoHref + '">Send Pre-Filled Email</a>' +
+            '<a class="corvus-notice-btn primary" data-corvus-fallback-email href="' + mailtoHref + '">Send Pre-Filled Email</a>' +
             '<a class="corvus-notice-btn secondary" href="' + (cfg.contactPhoneHref || "tel:3026011586") + '">Call ' + (cfg.contactPhoneDisplay || "(302) 601-1586") + '</a>' +
           '</div>';
         notice.classList.add("visible");
@@ -314,22 +486,62 @@
         else submitBtn.textContent = "Sending…";
       }
 
+      // Attach Google Ads / UTM attribution to hidden source field for Jotform visibility
+      var sourceInput = form.querySelector('[data-field-key="sourcePage"], input[name="submitSource"]');
+      var originalSourceVal = sourceInput ? sourceInput.value : "";
+      if (sourceInput && typeof analytics.getAttributionSummary === "function") {
+        var attr = analytics.getAttributionSummary();
+        if (attr) {
+          sourceInput.value = (originalSourceVal ? originalSourceVal + " | " : "") + attr;
+          if (sourceInput.value.length > 240) {
+            sourceInput.value = sourceInput.value.slice(0, 240);
+          }
+        }
+      }
+
+      var leadData = extractLeadUserData(form);
       var formData = new FormData(form);
+      if (sourceInput) sourceInput.value = originalSourceVal;
+
       fetch(endpoint, {
         method: "POST",
         body: formData,
         mode: "no-cors"
       })
         .then(function () {
-          if (!conversionSent && typeof window.gtag === "function") {
+          funnel.markSubmitted();
+          anyFormSubmitted = true;
+          var mobileBar = document.getElementById("corvusMobileQuoteBar");
+          if (mobileBar) mobileBar.classList.remove("visible");
+
+          if (!conversionSent) {
             conversionSent = true;
-            window.gtag("event", "conversion_event_submit_lead_form", {
-              event_label: source
-            });
+            if (typeof analytics.trackQuoteConversion === "function") {
+              analytics.trackQuoteConversion({
+                formId: form.id || formKind,
+                formKind: formKind,
+                sourcePage: source,
+                serviceType: leadData.serviceType || source,
+                email: leadData.email,
+                phone: leadData.phone,
+                fullName: leadData.fullName,
+                firstName: leadData.firstName,
+                lastName: leadData.lastName
+              });
+            } else if (typeof window.gtag === "function") {
+              window.gtag("event", "conversion_event_submit_lead_form", {
+                event_label: source
+              });
+            }
           }
           showSuccessPanel(form, formKind);
         })
         .catch(function () {
+          trackEvent("quote_form_network_error", {
+            event_category: "Quote Funnel",
+            event_label: source,
+            form_id: form.id || formKind
+          });
           var mailtoHref = buildMailtoFallback(form, source);
           var notice = form.querySelector(".corvus-form-notice");
           if (!notice) {
@@ -342,7 +554,7 @@
             '<h4>Connection Issue — Let\'s Still Get Your Quote</h4>' +
             '<p>We couldn\'t reach the submission server from your network. Click below to send your pre-filled inquiry directly by email, or call us right away:</p>' +
             '<div class="corvus-notice-actions">' +
-              '<a class="corvus-notice-btn primary" href="' + mailtoHref + '">Send Pre-Filled Email</a>' +
+              '<a class="corvus-notice-btn primary" data-corvus-fallback-email href="' + mailtoHref + '">Send Pre-Filled Email</a>' +
               '<a class="corvus-notice-btn secondary" href="' + (cfg.contactPhoneHref || "tel:3026011586") + '">Call ' + (cfg.contactPhoneDisplay || "(302) 601-1586") + '</a>' +
             '</div>';
           notice.classList.add("visible");
@@ -359,29 +571,119 @@
     });
   });
 
-  // ── 5. Optional GA4 Event Hooks (activates automatically once GA4 tag is added) ──
-  var pageTag = document.body.getAttribute("data-page") || "home";
-  document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {
-    el.addEventListener("click", function () {
-      if (typeof window.gtag === "function") {
-        window.gtag("event", "contact_call_click", {
+  // ── 5. GA4 & Google Ads Contact Clicks + Scroll Depth + Mobile Quote Bar ──
+  document.addEventListener("click", function (e) {
+    var fallbackBtn = e.target && e.target.closest ? e.target.closest("[data-corvus-fallback-email]") : null;
+    if (fallbackBtn) {
+      trackEvent("quote_fallback_email_click", {
+        event_category: "Quote Funnel",
+        event_label: pageTag
+      });
+      return;
+    }
+
+    var telLink = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+    if (telLink) {
+      var callLoc = inferCtaLocation(telLink);
+      if (typeof analytics.trackCallClick === "function") {
+        analytics.trackCallClick(callLoc, pageTag);
+      } else {
+        trackEvent("contact_call_click", {
           event_category: "Direct Contact",
-          event_label: pageTag
+          event_label: pageTag,
+          cta_location: callLoc
         });
       }
-    });
+      return;
+    }
+
+    var mailLink = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
+    if (mailLink) {
+      trackEvent("contact_email_click", {
+        event_category: "Direct Contact",
+        event_label: pageTag,
+        cta_location: inferCtaLocation(mailLink)
+      });
+    }
   });
 
-  document.querySelectorAll('a[href^="mailto:"]').forEach(function (el) {
-    el.addEventListener("click", function () {
-      if (typeof window.gtag === "function") {
-        window.gtag("event", "contact_email_click", {
-          event_category: "Direct Contact",
-          event_label: pageTag
+  // Lightweight Scroll Depth Milestones (25 / 50 / 75 / 90%)
+  var scrollMilestones = [25, 50, 75, 90];
+  var reachedMilestones = {};
+  var onScrollDepth = function () {
+    var docEl = document.documentElement;
+    var scrollTop = window.pageYOffset || docEl.scrollTop || 0;
+    var scrollable = (docEl.scrollHeight || 0) - (window.innerHeight || 0);
+    if (scrollable <= 0) return;
+    var pct = Math.round((scrollTop / scrollable) * 100);
+    scrollMilestones.forEach(function (m) {
+      if (!reachedMilestones[m] && pct >= m) {
+        reachedMilestones[m] = true;
+        trackEvent("scroll_depth", {
+          event_category: "Engagement",
+          event_label: pageTag,
+          percent_scrolled: m
         });
       }
     });
-  });
+  };
+  window.addEventListener("scroll", onScrollDepth, { passive: true });
+
+  // Floating Mobile Quote CTA Bar (shows after scrolling past hero, hides when form is in view)
+  var quoteSection = document.getElementById("contact") || document.getElementById("demo");
+  if (quoteSection && typeof document.createElement === "function") {
+    var isDemoPage = pageTag === "multispectral";
+    var bar = document.createElement("div");
+    bar.id = "corvusMobileQuoteBar";
+    bar.className = "corvus-mobile-quote-bar";
+    bar.innerHTML =
+      '<div class="corvus-mobile-quote-meta">' +
+        '<strong>' + (isDemoPage ? "Free 50-Acre Demo" : "Need a Drone Quote?") + '</strong>' +
+        '<span>2–4 hr response &bull; FAA Part 107</span>' +
+      '</div>' +
+      '<a href="#' + quoteSection.id + '" class="corvus-mobile-quote-cta">' + (isDemoPage ? "Claim Demo" : "Get a Quote") + '</a>';
+    document.body.appendChild(bar);
+
+    var barLink = bar.querySelector("a");
+    if (barLink) {
+      barLink.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        trackEvent("quote_cta_click", {
+          event_category: "Quote Funnel",
+          event_label: pageTag,
+          cta_location: "mobile_sticky_bar",
+          cta_text: (barLink.textContent || "").trim(),
+          target_section: quoteSection.id
+        });
+        quoteSection.scrollIntoView({ behavior: "smooth" });
+        window.setTimeout(function () {
+          focusFirstFormField(quoteSection);
+        }, 420);
+      });
+    }
+
+    var formVisible = false;
+    var updateMobileBar = function () {
+      if (anyFormSubmitted || formVisible) {
+        bar.classList.remove("visible");
+        return;
+      }
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (y > 320) bar.classList.add("visible");
+      else bar.classList.remove("visible");
+    };
+
+    if ("IntersectionObserver" in window) {
+      var quoteObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          formVisible = entry.isIntersecting;
+          updateMobileBar();
+        });
+      }, { threshold: 0.12 });
+      quoteObs.observe(quoteSection);
+    }
+    window.addEventListener("scroll", updateMobileBar, { passive: true });
+  }
 
   // ── 4. Deliverable Lightbox & Tab Switcher ──
   var lightbox = document.getElementById("corvusLightbox");

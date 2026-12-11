@@ -16,10 +16,10 @@ window.CORVUS_ANALYTICS_CONFIG = {
   ga4MeasurementId: "G-XXMG2G2EBR",
 
   // Google Ads Conversion ID (e.g. "AW-1234567890")
-  googleAdsId: "",
+  googleAdsId: "AW-18626142616",
 
   // Google Ads Conversion Label for Quote / Demo Form Submissions (Primary Conversion)
-  quoteConversionLabel: "",
+  quoteConversionLabel: "h8oXCOGtt8odEJjD0bFF",
 
   // Optional: Google Ads Conversion Label for Click-to-Call links
   callConversionLabel: "",

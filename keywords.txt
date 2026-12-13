@@ -171,3 +171,21 @@ precision ag drone mapping
 "aerial video production houston"
 "construction drone video"
 "commercial real estate drone video"
+
+# ========================================================
+# AD_GROUP: Vineyard Viticulture
+# Destination: https://corvuslabs.org/vineyards
+# ========================================================
+"vineyard drone mapping"
+"vineyard ndvi mapping"
+"vineyard ndre mapping"
+"vineyard multispectral drone"
+"precision viticulture drone"
+"vineyard thermal drone"
+"vineyard irrigation drone"
+"vineyard lidar mapping"
+"vineyard terrain modeling"
+"texas hill country vineyard mapping"
+"grapevine multispectral drone"
+"winery drone mapping"
+

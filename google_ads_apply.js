@@ -82,7 +82,7 @@ const AD_GROUP_CONFIGS = {
     ],
     descriptions: [
       "Precision crop health analytics and variable rate prescription maps for spray drones.",
-      "Claim a free 50-acre NDVI demonstration for cotton, corn, rice, and sorghum fields."
+      "Free 50-acre demo for 250+ acre SE Texas row-crop farms (cotton, corn, rice, sorghum)."
     ]
   },
   "Aerial Inspection": {
@@ -117,6 +117,23 @@ const AD_GROUP_CONFIGS = {
     descriptions: [
       "Cinematic 4K aerial video and immersive indoor FPV fly-through tours in Greater Houston.",
       "Commercial real estate, construction progress, and event coverage. Request a quote."
+    ]
+  },
+  "Vineyard Viticulture": {
+    cpc: 3.75,
+    url: "https://corvuslabs.org/vineyards",
+    headlines: [
+      "Vineyard Multispectral Mapping",
+      "Texas Hill Country Vineyards",
+      "NDRE Canopy & Stress Maps",
+      "Pre-Planting Vineyard LiDAR",
+      "3-Flight Seasonal Packages",
+      "US-290 Batched Flight Days",
+      "Corvus Labs Viticulture"
+    ],
+    descriptions: [
+      "NDRE/NDVI vigor, thermal drip-line audits & winter bare-earth LiDAR terrain modeling.",
+      "3-flight seasonal packages & monthly US-290 batched flight days with $0 travel fee."
     ]
   }
 };

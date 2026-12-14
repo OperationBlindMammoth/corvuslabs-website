@@ -1025,3 +1025,15 @@ dialog.corvus-lightbox::backdrop {
     white-space: nowrap;
   }
 }
+
+/* ── SINGLE-COLUMN SERVICE AREA (NO MAP) ── */
+.coverage-inner {
+  display: block !important;
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.coverage-inner .coverage-cities {
+  justify-content: center;
+}

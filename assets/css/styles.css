@@ -1026,14 +1026,14 @@ dialog.corvus-lightbox::backdrop {
   }
 }
 
-/* ── SINGLE-COLUMN SERVICE AREA (NO MAP) ── */
-.coverage-inner {
-  display: block !important;
+/* ── SINGLE-COLUMN SERVICE AREA (WHEN NO MAP) ── */
+.coverage-inner:not(:has(img)) {
+  display: block;
   max-width: 820px;
   margin: 0 auto;
   text-align: center;
 }
 
-.coverage-inner .coverage-cities {
+.coverage-inner:not(:has(img)) .coverage-cities {
   justify-content: center;
 }

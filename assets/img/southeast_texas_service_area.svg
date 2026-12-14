@@ -355,11 +355,11 @@
     <circle cx="199.9" cy="401.8" r="2.3" fill="#ffffff" opacity="0.9" />
     <text x="206.9" y="405.8" fill="#e2e8f0" opacity="0.92">Corpus Christi</text>
   </g>
-  <g id="map-legend" transform="translate(14, 388)" font-family="Inter, system-ui, sans-serif">
+  <g id="map-legend" transform="translate(314, 388)" font-family="Inter, system-ui, sans-serif">
     <rect width="232" height="58" rx="8" fill="rgba(8, 12, 20, 0.88)" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1" />
     <rect x="10" y="11" width="11" height="11" rx="2.5" fill="rgba(0, 255, 136, 0.32)" stroke="#00ff88" stroke-width="1.2" />
-    <text x="27" y="20" fill="#f8fafc" font-size="9.5" font-weight="600">100-Mi Radius (Zero Travel Fee)</text>
+    <text x="27" y="20" fill="#f8fafc" font-size="9.5" font-weight="600">100-Mi Radius (No Mobilization Fee)</text>
     <rect x="10" y="33" width="11" height="11" rx="2.5" fill="rgba(0, 229, 255, 0.20)" stroke="#00e5ff" stroke-width="1.1" />
-    <text x="27" y="42" fill="#cbd5e1" font-size="9.5" font-weight="500">Extended Coverage (130 Counties/Parishes)</text>
+    <text x="27" y="42" fill="#cbd5e1" font-size="9.5" font-weight="500">Extended Coverage (Quoted per Project)</text>
   </g>
 </svg>

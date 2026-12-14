@@ -663,152 +663,6 @@
             border-top: 1px solid var(--border-color);
         }
 
-        .coverage-container {
-            max-width: 1140px;
-            margin: 0 auto;
-        }
-
-        .coverage-map-layout {
-            display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 36px;
-            align-items: center;
-            margin-top: 36px;
-        }
-
-        .map-graphic-box {
-            background: rgba(14, 20, 32, 0.85);
-            border: 1px solid rgba(0, 255, 136, 0.35);
-            border-radius: 20px;
-            padding: 24px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 255, 136, 0.1);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .map-graphic-box img,
-        .map-graphic-box svg {
-            width: 100%;
-            height: auto;
-            max-width: 540px;
-            border-radius: 12px;
-            display: block;
-            margin: 0 auto;
-        }
-
-        .map-caption {
-            margin-top: 14px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .map-caption-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent-green);
-            box-shadow: 0 0 8px var(--accent-green);
-        }
-
-        .coverage-info-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .coverage-card {
-            background: rgba(18, 25, 38, 0.75);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 20px 24px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .coverage-card:hover {
-            border-color: rgba(0, 255, 136, 0.35);
-            transform: translateY(-2px);
-        }
-
-        .coverage-card-highlight {
-            border-color: rgba(0, 255, 136, 0.4);
-            background: rgba(18, 25, 38, 0.9);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .coverage-card-highlight::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: var(--accent-green);
-        }
-
-        .coverage-card h4 {
-            font-size: 1.1rem;
-            color: var(--text-main);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .zone-pill {
-            font-size: 0.72rem;
-            padding: 3px 9px;
-            border-radius: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-weight: 700;
-        }
-
-        .zone-pill-green {
-            background: rgba(0, 255, 136, 0.15);
-            color: var(--accent-green);
-            border: 1px solid rgba(0, 255, 136, 0.3);
-        }
-
-        .zone-pill-blue {
-            background: rgba(0, 229, 255, 0.15);
-            color: var(--accent-blue);
-            border: 1px solid rgba(0, 229, 255, 0.3);
-        }
-
-        .coverage-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin-bottom: 12px;
-        }
-
-        .county-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .county-tag {
-            font-size: 0.76rem;
-            padding: 3px 8px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 6px;
-            color: #d1d5db;
-        }
-
-        @media (max-width: 992px) {
-            .coverage-map-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-
         /* Pricing / Promotional Offer Section */
         .pricing-section {
             padding: 100px 5%;
@@ -1059,9 +913,6 @@
                 padding: 30px 20px;
             }
 
-            .coverage-bar {
-                padding: 24px;
-            }
         }
 
         /* Mobile Hamburger & Drawer */
@@ -1197,33 +1048,6 @@
             .metric-val {
                 font-size: 1.25rem;
             }
-        }
-
-        /* Industry Benchmark Callout in Pricing */
-        .pricing-benchmark-banner {
-            background: rgba(0, 229, 255, 0.08);
-            border: 1px solid rgba(0, 229, 255, 0.25);
-            border-radius: 12px;
-            padding: 14px 20px;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            font-size: 0.92rem;
-            line-height: 1.5;
-            color: #e2e8f0;
-        }
-
-        .benchmark-icon {
-            color: var(--accent-blue);
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .pricing-benchmark-banner strong {
-            color: #ffffff;
         }
 
         /* FAQ Section */
@@ -1753,3 +1577,170 @@
             color: var(--accent-green);
             flex-shrink: 0;
         }
+
+/* =====================================================================
+   Page rewrite overrides: compact hero + CTA, accuracy block, samples,
+   service area chips, FAQ, dark quote form
+   ===================================================================== */
+.section-inner { max-width: 1140px; margin: 0 auto; }
+
+/* Hero: CTA above the fold, compact promo card */
+.hero { min-height: 0; padding: 92px 5% 40px; }
+.hero-bg { opacity: 0.4; object-position: center; }
+.hero .hero-header-center { margin-bottom: 20px; }
+.hero .hero-header-center h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 10px; }
+.hero .hero-header-center p { font-size: 1rem; line-height: 1.5; max-width: 720px; margin: 0 auto 18px; }
+.hero-cta { justify-content: center; flex-wrap: wrap; gap: 14px; }
+.hero-cta .btn-primary,
+.hero-cta .btn-secondary { padding: 14px 28px; font-size: 1.02rem; display: inline-flex; align-items: center; justify-content: center; }
+
+.pricing-card { padding: 22px 26px; }
+.pricing-header { gap: 24px; padding-bottom: 16px; margin-bottom: 16px; }
+.pricing-title-group .badge { margin-bottom: 8px; padding: 4px 10px; font-size: 0.75rem; background: rgba(0, 255, 136, 0.15); }
+.pricing-title-group h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); margin-bottom: 4px; }
+.pricing-title-group p { font-size: 0.92rem; line-height: 1.45; margin-bottom: 0; }
+.price-badge-box { min-width: 280px; padding: 12px 20px; }
+.price-val { font-size: 2.6rem; }
+.price-val span { font-size: 1.1rem; }
+.price-sub { font-size: 0.82rem; margin-top: 2px; }
+.price-sub-accent { color: var(--accent-green); font-weight: 600; }
+.pricing-grid { grid-template-columns: 0.8fr 1.4fr; gap: 18px; }
+.deliverables-box,
+.criteria-box { padding: 16px 18px; }
+.deliverables-box h4,
+.criteria-box h4 { font-size: 1rem; margin-bottom: 10px; }
+.deliverables-box { justify-content: flex-start; }
+.deliverable-list { margin-bottom: 0; }
+.deliverable-list li { margin-bottom: 8px; font-size: 0.9rem; gap: 10px; }
+.deliverable-list li:last-child { margin-bottom: 0; }
+.criteria-list { gap: 8px; }
+.criteria-item { font-size: 0.84rem; line-height: 1.45; gap: 10px; }
+
+/* Stat bar */
+.metrics-bar-section { padding: 24px 5% 20px; }
+.metric-val { font-size: 1.35rem; }
+
+/* Accuracy & control */
+.accuracy-section { padding: 30px 5% 10px; }
+.accuracy-inner { max-width: 1140px; margin: 0 auto; }
+.accuracy-inner h2 { font-size: 1.8rem; margin-bottom: 18px; }
+.acc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.acc-item { background: rgba(18, 25, 38, 0.7); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px 18px; }
+.acc-label { display: block; margin-bottom: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent-blue); }
+.acc-item p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); }
+.acc-example { margin-top: 16px; padding: 14px 18px; border-left: 3px solid var(--accent-green); border-radius: 0 10px 10px 0; background: rgba(0, 255, 136, 0.06); font-size: 0.93rem; line-height: 1.55; color: #cbd5e1; }
+.acc-example strong { color: #ffffff; }
+.acc-notes { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 0.84rem; line-height: 1.5; color: var(--text-muted); }
+.acc-notes li { position: relative; padding-left: 16px; }
+.acc-notes li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-green); }
+
+/* Capability cards: 3 x 2 */
+.services { padding: 70px 5%; }
+.section-header { margin-bottom: 40px; }
+.section-header h2 { font-size: 2.1rem; margin-bottom: 10px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1140px; margin: 0 auto; }
+.service-card { padding: 26px 24px; }
+.service-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.service-card .icon-wrapper { width: 50px; height: 50px; margin-bottom: 16px; }
+
+/* Samples */
+.sample-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.sample-grid .deliverable-media-btn { padding-bottom: 38px; }
+.sample-grid .deliverable-media-btn img { width: 100%; height: auto; aspect-ratio: 2.1 / 1; object-fit: contain; }
+.sample-grid .deliverable-zoom-hint { right: 8px; bottom: 8px; }
+.sample-grid .deliverable-body { padding: 12px 16px 14px; gap: 2px; }
+.sample-grid .deliverable-body h3 { font-size: 1rem; }
+.sample-grid .deliverable-body p { font-size: 0.85rem; }
+.sample-caption { margin: 12px 0 0; color: var(--text-muted); font-size: 0.9rem; }
+/* Zoom hint sits below the image so it never covers chart axis labels */
+.deliverable-wide-panel .deliverable-media-btn { padding-bottom: 44px; }
+.deliverable-wide-panel .deliverable-zoom-hint { right: 10px; bottom: 10px; }
+
+/* Service area */
+.coverage-section { padding: 70px 5%; }
+.coverage-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.coverage-inner img { width: 100%; height: auto; border-radius: 12px; }
+.coverage-text h2 { font-size: 2rem; margin-bottom: 14px; }
+.coverage-text p { margin-bottom: 14px; font-size: 0.95rem; color: var(--text-muted); }
+.coverage-group { margin-top: 18px; }
+.coverage-label { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-muted); }
+.coverage-cities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.city-chip { padding: 4px 12px; background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); border-radius: 12px; font-size: 0.78rem; color: var(--accent-green); }
+
+/* FAQ */
+.faq-section { padding: 70px 5%; }
+.faq-list { margin-top: 0; gap: 12px; }
+.faq-question { padding: 18px 22px; font-size: 1.05rem; }
+.faq-answer { padding: 14px 22px 20px; }
+.faq-formats { margin: 0 0 0 20px; padding: 0; list-style: disc; display: grid; gap: 4px; }
+
+/* Contact: tighter left column, sticky on desktop */
+.contact-section { padding: 70px 5%; }
+.contact-container { max-width: 1080px; gap: 40px; align-items: start; }
+.contact-info { position: sticky; top: 96px; }
+.contact-info h2 { font-size: 2.1rem; margin-bottom: 12px; }
+.contact-info p { margin-bottom: 22px; }
+.feature-list li { margin-bottom: 12px; }
+.direct-contact-card { margin-top: 18px; padding: 20px; }
+.direct-contact-card h4 { margin-bottom: 12px; }
+
+/* Quote form: dark card (overrides the light .jotform-card rules above) */
+.contact-section .jotform-card { background: rgba(18, 25, 38, 0.92); border: 1px solid rgba(0, 255, 136, 0.35); color: var(--text-main); color-scheme: dark; padding: 28px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(0, 255, 136, 0.08); }
+.contact-section .jotform-card .jf-header h2 { color: #ffffff; font-size: 1.6rem; }
+.contact-section .jotform-card .jf-header p { color: var(--text-muted); }
+.contact-section .jotform-card .jf-header p.jf-alt-note { margin: 0 0 18px; padding: 8px 12px; background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 8px; font-size: 0.84rem; color: #cbd5e1; }
+.contact-section .jotform-card .jf-alt-note a { color: var(--accent-blue); font-weight: 700; text-decoration: underline; }
+.contact-section .jotform-card .jf-label { color: #e2e8f0; }
+.contact-section .jotform-card .jf-req { color: #f87171; font-weight: 700; margin-left: 2px; }
+.contact-section .jotform-card .jf-input,
+.contact-section .jotform-card .jf-textarea { background: rgba(11, 15, 25, 0.85); border: 1.5px solid rgba(255, 255, 255, 0.18); color: #ffffff; }
+.contact-section .jotform-card .jf-input::placeholder,
+.contact-section .jotform-card .jf-textarea::placeholder { color: rgba(255, 255, 255, 0.38); }
+.contact-section .jotform-card .jf-input:focus,
+.contact-section .jotform-card .jf-textarea:focus { background: rgba(11, 15, 25, 1); border-color: var(--accent-green); box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15); }
+.contact-section .jotform-card .jf-input:-webkit-autofill,
+.contact-section .jotform-card .jf-textarea:-webkit-autofill { -webkit-text-fill-color: #ffffff; box-shadow: 0 0 0 1000px #0b0f19 inset; caret-color: #ffffff; }
+.contact-section .jotform-card .jf-sublabel { color: #94a3b8; }
+.contact-section .jotform-card .jf-file-input { background: rgba(11, 15, 25, 0.85); border: 1.5px dashed rgba(255, 255, 255, 0.25); color: #cbd5e1; }
+.contact-section .jotform-card .jf-file-input:hover { background: rgba(11, 15, 25, 1); border-color: var(--accent-green); }
+.contact-section .jotform-card .jf-file-input::file-selector-button { background: var(--accent-green); color: #06101e; }
+.contact-section .jotform-card .jf-file-input::file-selector-button:hover { background: #00e577; }
+.contact-section .jotform-card .jf-choice { color: #cbd5e1; }
+.contact-section .jotform-card .jf-choice input[type="checkbox"] { accent-color: var(--accent-green); }
+.contact-section .jotform-card .jf-submit-row { margin-top: 24px; }
+.contact-section .jotform-card .jf-req-note { margin: 8px 0 0; text-align: right; font-size: 0.78rem; color: #94a3b8; }
+.contact-section .jotform-card .jf-trust-badge { margin-top: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); color: #94a3b8; }
+.contact-section .jotform-card .jf-trust-badge svg { color: var(--accent-green); }
+.contact-section .jotform-card .jf-trust-badge strong { color: #e2e8f0; }
+/* In-page confirmation (styles.css ships a light variant) */
+.contact-section .jotform-card .corvus-form-success { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.35); color: #f8fafc; }
+.contact-section .jotform-card .corvus-form-success-icon { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.5); color: #34d399; }
+.contact-section .jotform-card .corvus-form-success h3 { color: #ffffff; }
+.contact-section .jotform-card .corvus-form-success p { color: #cbd5e1; }
+.contact-section .jotform-card .corvus-success-btn.secondary { background: rgba(255, 255, 255, 0.08); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.18); }
+.contact-section .jotform-card .corvus-success-btn.secondary:hover { background: rgba(255, 255, 255, 0.14); }
+.contact-section .jotform-card .corvus-success-meta { color: #94a3b8 !important; }
+.contact-section .jotform-card .corvus-success-meta a { color: #fbbf24; }
+
+@media (max-width: 1024px) {
+    .acc-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-3,
+    .sample-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+    .contact-info { position: static; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .price-badge-box { min-width: 0; }
+    .coverage-inner { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 600px) {
+    .hero { padding: 88px 5% 28px; }
+    .hero .hero-header-center p { font-size: 0.95rem; }
+    .hero-cta .btn-primary,
+    .hero-cta .btn-secondary { width: 100%; }
+    .acc-grid,
+    .grid-3,
+    .sample-grid { grid-template-columns: 1fr; }
+    .contact-section .jotform-card { padding: 22px 16px; }
+    .section-header h2 { font-size: 1.8rem; }
+}

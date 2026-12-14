@@ -629,6 +629,28 @@
   };
   window.addEventListener("scroll", onScrollDepth, { passive: true });
 
+  // Form usability: mobile keyboards and browser autofill
+  (function () {
+    var hints = [
+      [/^q3_name$|^q8_name$/, "name"],
+      [/^q5_name\[first\]$/, "given-name"],
+      [/^q5_name\[last\]$/, "family-name"],
+      [/^q4_email$|^q6_email$/, "email"],
+      [/^q5_phoneNumber\[full\]$|^q7_phoneNumber\[full\]$/, "tel"],
+      [/^q9_jobTitle$/, "organization-title"],
+      [/^q11_company$/, "organization"]
+    ];
+    document.querySelectorAll("form input[name]").forEach(function (inp) {
+      var nm = inp.getAttribute("name") || "";
+      if (inp.getAttribute("autocomplete")) return;
+      for (var i = 0; i < hints.length; i++) {
+        if (hints[i][0].test(nm)) { inp.setAttribute("autocomplete", hints[i][1]); break; }
+      }
+      if (/^q8_approximateSize$|^q5_numberOf$|^q34_estimatedAcreage$/.test(nm)) inp.setAttribute("inputmode", "text");
+      if (/^q5_numberOf$/.test(nm)) inp.setAttribute("inputmode", "decimal");
+    });
+  })();
+
   // Floating Mobile Quote CTA Bar (shows after scrolling past hero, hides when form is in view)
   var quoteSection = document.getElementById("contact") || document.getElementById("demo");
   if (quoteSection && typeof document.createElement === "function") {
@@ -639,7 +661,7 @@
     bar.innerHTML =
       '<div class="corvus-mobile-quote-meta">' +
         '<strong>' + (isDemoPage ? "Free 50-Acre Demo" : "Need a Drone Quote?") + '</strong>' +
-        '<span>2–4 hr response &bull; FAA Part 107</span>' +
+        '<span>Reply in 2–4 business hours</span>' +
       '</div>' +
       '<a href="#' + quoteSection.id + '" class="corvus-mobile-quote-cta">' + (isDemoPage ? "Claim Demo" : "Get a Quote") + '</a>';
     document.body.appendChild(bar);
@@ -663,8 +685,9 @@
     }
 
     var formVisible = false;
+    var footerVisible = false;
     var updateMobileBar = function () {
-      if (anyFormSubmitted || formVisible) {
+      if (anyFormSubmitted || formVisible || footerVisible) {
         bar.classList.remove("visible");
         return;
       }
@@ -679,8 +702,18 @@
           formVisible = entry.isIntersecting;
           updateMobileBar();
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0, rootMargin: "0px 0px -90px 0px" });
       quoteObs.observe(quoteSection);
+      var footerEl = document.querySelector("footer");
+      if (footerEl) {
+        var footerObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            footerVisible = entry.isIntersecting;
+            updateMobileBar();
+          });
+        }, { threshold: 0, rootMargin: "0px 0px -90px 0px" });
+        footerObs.observe(footerEl);
+      }
     }
     window.addEventListener("scroll", updateMobileBar, { passive: true });
   }

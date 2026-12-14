@@ -976,7 +976,7 @@ dialog.corvus-lightbox::backdrop {
     padding: 10px 12px 10px 16px;
     border-radius: 14px;
     background: rgba(11, 15, 25, 0.94);
-    border: 1px solid rgba(0, 255, 136, 0.35);
+    border: 1px solid var(--accent-border, rgba(0, 255, 136, 0.35));
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);

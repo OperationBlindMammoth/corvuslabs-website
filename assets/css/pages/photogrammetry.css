@@ -48,7 +48,8 @@
         .section-header{text-align:center;margin-bottom:60px;}
         .section-header h2{font-size:clamp(1.7rem,3vw,2.6rem);margin-bottom:14px;}
         .section-header p{color:var(--text-muted);max-width:560px;margin:0 auto;}
-        .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+        .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+        @media(max-width:720px){.grid-2{grid-template-columns:1fr;}}
         .service-card{padding:36px 28px;border-radius:16px;background:var(--surface-color);border:1px solid var(--border-color);backdrop-filter:var(--glass-blur);transition:all 0.35s;position:relative;overflow:hidden;}
         .service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--accent);}
         .service-card:hover{transform:translateY(-6px);border-color:var(--accent-border);box-shadow:0 20px 40px rgba(0,0,0,0.3);}
@@ -59,7 +60,8 @@
         .service-card ul li{font-size:0.85rem;color:var(--text-muted);padding:4px 0;display:flex;align-items:flex-start;gap:8px;}
         .service-card ul li::before{content:'→';color:var(--accent);flex-shrink:0;}
         .equipment-section{background:linear-gradient(180deg,transparent 0%,rgba(16,185,129,0.04) 100%);border-top:1px solid var(--border-color);}
-        .equipment-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px;}
+        .equipment-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0;}
+        .spec-note{max-width:860px;margin:32px auto 0;text-align:center;font-size:0.82rem;color:var(--text-muted);line-height:1.6;}
         @media(max-width:680px){.equipment-grid{grid-template-columns:1fr;}}
         .equipment-card{padding:32px;border-radius:16px;background:var(--surface-color);border:1px solid var(--border-color);}
         .equipment-card h3{font-size:1.1rem;margin-bottom:16px;color:var(--accent);}
@@ -67,17 +69,14 @@
         .spec-row:last-child{border-bottom:none;}
         .spec-label{color:var(--text-muted);}
         .spec-val{color:var(--text-main);font-weight:500;text-align:right;}
-        .use-cases-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
-        .use-case-chip{padding:20px;border-radius:12px;background:var(--surface-color);border:1px solid var(--border-color);text-align:center;}
-        .use-case-chip .uc-icon{font-size:1.8rem;margin-bottom:10px;}
-        .use-case-chip h4{font-size:0.9rem;margin-bottom:6px;}
-        .use-case-chip p{font-size:0.78rem;color:var(--text-muted);}
         .coverage-section{border-top:1px solid var(--border-color);background:radial-gradient(circle at 50% 10%,rgba(16,185,129,0.04) 0%,transparent 60%);}
         .coverage-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;}
         .coverage-inner img{width:100%;border-radius:12px;}
         .coverage-text h2{font-size:2rem;margin-bottom:16px;}
         .coverage-text p{color:var(--text-muted);margin-bottom:14px;font-size:0.95rem;}
-        .coverage-cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+        .coverage-group{margin-top:18px;}
+        .coverage-label{display:block;font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;}
+        .coverage-cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
         .city-chip{padding:4px 12px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:12px;font-size:0.78rem;color:var(--accent);}
         @media(max-width:768px){.coverage-inner{grid-template-columns:1fr;}}
         .faq-section{border-top:1px solid var(--border-color);}
@@ -126,3 +125,4 @@
         .footer-col ul li a:hover{color:var(--text-main);}
         .footer-bottom{max-width:1140px;margin:28px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);}
         .footer-logo{font-family:'Montserrat',sans-serif;font-size:1.2rem;font-weight:800;background:linear-gradient(90deg,#10b981,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        @media(max-width:480px){.badge{font-size:0.72rem;letter-spacing:0.8px;}.metric-val{font-size:1.4rem;}.spec-row{flex-direction:column;gap:2px;}.spec-val{text-align:left;}}

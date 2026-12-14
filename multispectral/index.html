@@ -6,17 +6,23 @@
     <!-- Google Analytics 4 & Google Ads (configured via /assets/js/analytics-config.js) -->
     <script src="/assets/js/analytics-config.js"></script>
     <script src="/assets/js/analytics.js"></script>
-    <title>Multispectral NDVI Drone Mapping | SE Texas | Corvus Labs</title>
-    <meta name="description" content="Multispectral NDVI drone mapping for SE Texas farmers. Cotton, corn, rice, sorghum. Cut fertilizer costs by 20%. Free 50-acre demo. FAA Part 107.">
-    <meta name="keywords" content="multispectral drone mapping Texas, NDVI drone Texas, precision agriculture drone, crop health mapping, drone NDVI cotton corn rice, VRA mapping Texas, agricultural drone SE Texas">
+    <title>Multispectral Drone Mapping for Row Crops | Corvus Labs</title>
+    <meta name="description" content="NDVI maps and VRA shapefiles for cotton, corn, rice and sorghum in Texas and W. Louisiana. About $5/acre. Free 50-acre demo for 250+ acre farms.">
+    <meta name="keywords" content="multispectral drone mapping Texas, NDVI drone Texas, precision agriculture drone, crop vigor mapping, VRA shapefile, drone NDVI cotton corn rice, agricultural drone Texas Louisiana">
     <link rel="canonical" href="https://corvuslabs.org/multispectral">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.ico">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://corvuslabs.org/multispectral">
-    <meta property="og:title" content="Multispectral Drone Mapping for Agriculture | SE Texas | Corvus Labs">
-    <meta property="og:description" content="Precision NDVI mapping for cotton, corn, and rice farmers in Southeast Texas. Cut fertilizer costs by 20%. Free 50-acre demo available.">
+    <meta property="og:title" content="Multispectral Drone Mapping for Row Crops | Corvus Labs">
+    <meta property="og:description" content="NDVI maps and VRA shapefiles for cotton, corn, rice and sorghum in Texas and W. Louisiana. About $5/acre. Free 50-acre demo for 250+ acre farms.">
     <meta property="og:image" content="https://corvuslabs.org/assets/img/corvus-og-card.png">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://corvuslabs.org/multispectral">
+    <meta name="twitter:title" content="Multispectral Drone Mapping for Row Crops | Corvus Labs">
+    <meta name="twitter:description" content="NDVI maps and VRA shapefiles for cotton, corn, rice and sorghum in Texas and W. Louisiana. About $5/acre. Free 50-acre demo for 250+ acre farms.">
+    <meta name="twitter:image" content="https://corvuslabs.org/assets/img/corvus-og-card.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,25 +65,26 @@
         "@id": "https://corvuslabs.org/#organization"
       },
       "serviceType": "Precision Agriculture",
-      "description": "Multispectral NDVI drone mapping for Southeast Texas farmers. Detect crop stress before it's visible. Compatible with VRA sprayers. Cotton, corn, rice, sorghum."
+      "description": "Multispectral NDVI drone mapping and variable-rate (VRA) shapefiles for row-crop farms in Texas and Western Louisiana. Cotton, corn, rice, sorghum, hay.",
+      "areaServed": ["Texas", "Western Louisiana"]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is NDVI and why does it matter?",
+          "name": "How much does the free demonstration cover?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "NDVI (Normalized Difference Vegetation Index) measures the ratio of near-infrared light reflected by plants versus red light absorbed for photosynthesis. Healthy plants reflect high NIR and absorb red. As a plant becomes stressed, its NIR reflection drops and red reflection rises. Our drone sensors capture this ratio across your entire field, producing a stress map weeks before visible yellowing appears."
+            "text": "The free 50-acre demonstration is available for row-crop farms with 250+ total acres within 100 miles of Spring, TX. We fly up to 50 contiguous acres, process the data, and deliver the NDVI map and a VRA shapefile at no charge before you commit to a paid survey."
           }
         },
         {
           "@type": "Question",
-          "name": "How much does the free demonstration cover?",
+          "name": "How much does it cost and how fast do I get the map?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The free 50-acre demonstration is available for commercial row-crop farms (250+ total acres) within 100 miles of Spring, TX. We fly up to 50 contiguous acres, process the data, and deliver a full NDVI map at no charge before you commit to a paid survey."
+            "text": "Typically about $5 per acre. Final price depends on travel distance, field size and number of flights. Maps are typically delivered within 24-48 hours of the flight."
           }
         },
         {
@@ -85,7 +92,7 @@
           "name": "Can I import your maps into my VRA sprayer or spray drone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We deliver georeferenced GeoTIFF files and Variable-Rate Application (VRA) prescription shapefiles (.shp) compatible with DJI Agras spray drones (T30, T40, T50), John Deere Gen 4, Raven, and Trimble displays."
+            "text": "Yes. We deliver georeferenced GeoTIFFs and VRA prescription files as shapefile (.shp) or ISO-XML, for DJI Agras spray drones, John Deere Gen 4, Raven and Trimble displays."
           }
         },
         {
@@ -93,7 +100,7 @@
           "name": "Do you provide chemical or fertilizer spraying services?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. We specialize strictly in precision scouting, multispectral imaging, and prescription mapping under FAA Part 107. We do not sell chemicals and we do not spray. As independent data specialists, our focus is giving you or your custom applicator the exact prescription maps needed to save up to 20% on chemical inputs."
+            "text": "No. We don't spray and we don't sell chemicals or fertilizer. We deliver the maps and prescription files to you or your custom applicator."
           }
         },
         {
@@ -101,7 +108,7 @@
           "name": "What crops do you map?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We map cotton, corn, rice, sorghum, hay, soybeans, and other row crops across Southeast Texas."
+            "text": "Cotton, corn, rice, sorghum, hay, soybeans and other row crops across Texas and Western Louisiana. We deliver NDVI, NDRE and GNDVI."
           }
         }
       ]
@@ -180,158 +187,52 @@
 </div>
 
 <section class="hero">
-    <img src="/assets/img/NDVI_Cotton1_with_margin.png" alt="Multispectral NDVI drone map cotton field Southeast Texas" class="hero-bg" fetchpriority="high">
+    <img src="/assets/img/ndvi-cotton-field.webp" alt="NDVI map of a cotton field from a Corvus Labs multispectral flight" class="hero-bg" width="918" height="690" fetchpriority="high">
     <div class="hero-overlay"></div>
     <div class="hero-container">
-        <div class="badge">Cut Fertilizer Costs by 20%* &bull; SE Texas Precision Agriculture</div>
-        <h1>Save <span>20% on Fertilizer</span> with Multispectral Mapping</h1>
-        <p class="hero-sub">Stop broadcasting expensive inputs across your entire field. Spot crop stress weeks before it shows up to the naked eye and <strong>cut fertilizer costs by an average of 20%*</strong> with targeted VRA prescription maps.</p>
+        <div class="badge">Row-Crop Drone Mapping</div>
+        <h1>Variable-Rate Maps <span>From Your Own Field</span></h1>
+        <p class="hero-sub">We fly your fields and hand you a vigor map plus a VRA shapefile for your Agras, John Deere, Raven or Trimble controller. We don't spray or sell chemicals.</p>
         <div class="cta-group">
             <a href="#demo" class="btn-primary">Schedule Your Free 50-Acre Demo</a>
-            <a href="#science" class="btn-secondary">How It Works</a>
+            <a href="#sample" class="btn-secondary">See a Sample Map</a>
         </div>
+        <p class="hero-note">Free demo for row-crop farms with 250+ acres within 100 miles of Spring, TX. We fly up to 50 contiguous acres.</p>
     </div>
 </section>
 
 <div class="roi-bar">
     <div class="roi-inner">
-        <div class="roi-stat"><div class="roi-val">20%</div><div class="roi-label">Avg. Fertilizer Savings*</div></div>
-        <div class="roi-stat"><div class="roi-val">$10–$20</div><div class="roi-label">Typical Per Acre Savings*</div></div>
-        <div class="roi-stat"><div class="roi-val">~$5</div><div class="roi-label">Per Acre Investment</div></div>
-        <div class="roi-stat"><div class="roi-val">FREE</div><div class="roi-label">50-Acre Row-Crop Demo*</div></div>
+        <div class="roi-stat"><div class="roi-val">~$5/acre</div><div class="roi-label">Typical price</div></div>
+        <div class="roi-stat"><div class="roi-val">24-48 hr</div><div class="roi-label">Turnaround</div></div>
+        <div class="roi-stat"><div class="roi-val">Free</div><div class="roi-label">50-acre demo</div></div>
+        <div class="roi-stat"><div class="roi-val">VRA-ready</div><div class="roi-label">Shapefiles</div></div>
     </div>
+    <p class="roi-note">Final price depends on travel distance, field size and number of flights.</p>
 </div>
 
-<section id="science">
-    <div class="section-inner">
-        <div class="science-layout">
-            <img src="/assets/img/NDVI_Cotton1_with_margin.png" alt="NDVI multispectral map of cotton field" class="science-img" loading="lazy" decoding="async">
-            <div class="science-text">
-                <h2>Cut Fertilizer Costs by 20% &amp; Protect Your Yield</h2>
-                <p>Save an average of <strong>20% on fertilizer</strong>—plus growth regulator and defoliant—by applying inputs only where your crops actually need them.</p>
-                <p>Spot pests, fungus, and irrigation issues <strong>weeks before they become visible</strong> and before they hit your bottom line.</p>
-                <p>When it's time to make important decisions about your crops, better field data pays for itself.</p>
-                <p>We fly the DJI Mavic 3 Multispectral to capture <strong>Near-Infrared (NIR) light</strong>, revealing plant stress that the human eye cannot see. Our NDVI maps highlight nutrient deficiencies, irrigation gaps, and pest pressure early enough to act.</p>
-                <p>Maps can be imported directly into your Variable-Rate Application (VRA) sprayers.</p>
-                <div class="blockquote">*According to Purdue University research, precision application guided by multispectral imaging saves an average of <strong>20% on fertilizer costs</strong>.</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Spray Optimization / Independent Data -->
-<section style="border-top:1px solid var(--border-color);">
+<section id="sample">
     <div class="section-inner">
         <div class="section-header">
-            <div class="badge" style="margin-bottom:12px;">Independent Prescription Data</div>
-            <h2>Cut Fertilizer &amp; Spray Waste by ~20%</h2>
-            <p>Own a DJI Agras, spray drone, or tractor VRA rig? We don't spray chemicals. We provide high-resolution prescription maps that tell your equipment exactly where to apply and where to shut off.</p>
-        </div>
-        <div class="crop-grid">
-            <div class="crop-card" style="padding:32px;">
-                <div class="card-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </div>
-                <h3 style="font-size:1.25rem;margin-bottom:12px;">100% Independent &amp; Neutral</h3>
-                <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;">
-                    We specialize strictly in precision scouting and aerial data under FAA Part 107. <strong>We do not sell chemicals, fertilizer, or spray services.</strong> Because we have no chemical inventory to move, our data is completely unbiased and focused on helping you buy and apply less product.
-                </p>
-            </div>
-            <div class="crop-card" style="padding:32px;">
-                <div class="card-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-                </div>
-                <h3 style="font-size:1.25rem;margin-bottom:12px;">Plug-and-Play VRA Shapefiles</h3>
-                <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;">
-                    We process multi-band Near-Infrared (NIR) and Red-Edge data into actionable zonation maps. We export directly to <strong>Shapefiles (.shp) and ISO-XML</strong> ready to load via USB or wireless sync into <strong>DJI Agras (T30/T40/T50) smart controllers</strong>, John Deere Gen 4, Raven, and Trimble displays.
-                </p>
-            </div>
-            <div class="crop-card" style="padding:32px;">
-                <div class="card-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                </div>
-                <h3 style="font-size:1.25rem;margin-bottom:12px;">Partners With Custom Applicators</h3>
-                <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;">
-                    Work with a custom commercial spray contractor? We can scout your acreage 24–48 hours ahead of their application schedule and hand the prescription map directly to their pilots or drivers. Your contractor gets an optimized mission route, and you avoid paying for unnecessary chemical broadcast.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section style="border-top:1px solid var(--border-color);">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>Crops We Map</h2>
-            <p>Specific applications for the crops grown across Southeast Texas.</p>
-        </div>
-        <div class="crop-grid">
-            <div class="crop-card">
-                <img src="/assets/img/cotton.avif" alt="Cotton field multispectral mapping" class="crop-img" loading="lazy" decoding="async">
-                <div class="crop-body">
-                    <h3>Cotton</h3>
-                    <ul>
-                        <li>Precisely apply <strong>fertilizer and growth regulator</strong> to manage plant vigor</li>
-                        <li>Time your <strong>defoliant</strong> using objective maturity maps</li>
-                        <li>Identify early boll weevil pressure zones</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="crop-card">
-                <img src="/assets/img/corn.avif" alt="Corn field NDVI mapping" class="crop-img" loading="lazy" decoding="async">
-                <div class="crop-body">
-                    <h3>Corn</h3>
-                    <ul>
-                        <li>Detect <strong>nitrogen deficiencies</strong> for targeted mid-season applications</li>
-                        <li>Scout and identify areas showing early <strong>stress from pests</strong></li>
-                        <li>Monitor emergence uniformity and stand count</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="crop-card">
-                <img src="/assets/img/rice.avif" alt="Rice field drone mapping" class="crop-img" loading="lazy" decoding="async">
-                <div class="crop-body">
-                    <h3>Rice</h3>
-                    <ul>
-                        <li>Monitor canopy density to <strong>prevent overgrowth</strong> and lodging</li>
-                        <li>Track uniform growth and manage water levels</li>
-                        <li>Identify disease and blast pressure zones early</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div class="thermal-note">
-            <strong>Need thermal mapping for your fields?</strong> Radiometric thermal uses a separate sensor from multispectral and is priced separately depending on scope. <a href="mailto:cchandler@corvuslabs.org?cc=curtis@corvuslabs.org&amp;subject=Corvus%20Labs%20Ag%20Thermal%20Mapping%20Quote">Contact us for a custom quote →</a>
-        </div>
-        <div class="thermal-note" style="margin-top:14px;background:rgba(34,197,94,0.08);border-color:rgba(34,197,94,0.28);">
-            <strong style="color:var(--accent);">Managing a Texas Hill Country or Gulf Coast vineyard?</strong> View our dedicated <a href="/vineyards" style="color:var(--accent);font-weight:700;">Vineyard Viticulture &amp; Winter Pre-Planting LiDAR packages →</a>
-        </div>
-    </div>
-</section>
-
-<section class="how-section" id="how-it-works">
-    <div class="section-inner">
-        <div class="science-layout">
-            <div class="science-text">
-                <h2>How Does Multispectral Mapping Work?</h2>
-                <p>Healthy plants strongly reflect <strong>Near-Infrared (NIR) light</strong>, while chlorophyll absorbs almost all red light for photosynthesis.</p>
-                <p>In a healthy crop, there is a clear gap between high NIR reflection and low red reflection. As a plant becomes stressed, its cellular structure degrades (reflecting less NIR) and chlorophyll breaks down (reflecting more red).</p>
-                <p>Because humans cannot see NIR light, we can't spot this shift until the plant is already visibly yellowing. Our drone sensors capture this data early so you can intervene weeks ahead of visible damage.</p>
-                <div class="blockquote">NASA has used multispectral imaging and vegetation indices for decades. We bring the same field-level remote sensing directly to your farm.</div>
-            </div>
-            <img src="/assets/img/how_ndvi_works.png" alt="How NDVI multispectral imaging works" class="science-img" loading="lazy" decoding="async">
-        </div>
-    </div>
-</section>
-
-<section style="border-top:1px solid var(--border-color);">
-    <div class="section-inner">
-        <div class="section-header">
-            <div class="badge" style="margin-bottom:12px;">Temporal &amp; Environmental Mapping</div>
-            <h2>Multi-Flight Vigor Trends &amp; Burn-Scar Hazard Mapping</h2>
-            <p>Track crop vigor across the growing season and map burn-scar fire hazard indices across East Texas terrain.</p>
+            <h2>See a Sample Map</h2>
+            <p>Every flight returns a vigor map, management zones and a VRA shapefile (SHP or ISO-XML) for your controller.</p>
         </div>
         <div class="deliverable-showcase-grid">
+            <article class="deliverable-card">
+                <button type="button" class="deliverable-media-btn"
+                    data-lightbox-src="/assets/img/ms-hex-zones.webp"
+                    data-lightbox-alt="Hexagonal NDVI zone grid with flight lines over a field, sample from a completed field"
+                    data-lightbox-title="NDVI Zone Grid with Flight Lines"
+                    data-lightbox-caption="Sample from a completed field: NDVI zone grid with flight lines.">
+                    <img src="/assets/img/ms-hex-zones.webp" alt="Hexagonal NDVI zone grid with flight lines over a field, sample from a completed field" width="1200" height="1049" loading="lazy" decoding="async">
+                    <span class="deliverable-zoom-hint">Inspect</span>
+                </button>
+                <div class="deliverable-body">
+                    <span class="deliverable-meta">Zone Map • Sample from a completed field</span>
+                    <h3>Zone Grid With Flight Lines</h3>
+                    <p>NDVI zones cut from your flight data. This is what becomes your prescription file.</p>
+                </div>
+            </article>
             <article class="deliverable-card">
                 <button type="button" class="deliverable-media-btn"
                     data-lightbox-src="/assets/img/ndvi-growth-timeline-cotton.webp"
@@ -342,26 +243,97 @@
                     <span class="deliverable-zoom-hint">Inspect</span>
                 </button>
                 <div class="deliverable-body">
-                    <span class="deliverable-meta">Multi-Date NDVI • Apr–Jul</span>
-                    <h3>Full-Season Vigor &amp; Variability Timeline</h3>
-                    <p>Compare field mean NDVI and 25th/75th percentile spread across flight dates to spot lagging zones early.</p>
+                    <span class="deliverable-meta">Multi-Date NDVI • Apr–Jul • Sample from a completed field</span>
+                    <h3>Season-Long Vigor Timeline</h3>
+                    <p>Field mean and 25th/75th percentile spread across flight dates, so lagging zones stand out.</p>
                 </div>
             </article>
-            <article class="deliverable-card">
-                <button type="button" class="deliverable-media-btn"
-                    data-lightbox-src="/assets/img/sam-houston-nf-fire-hazard.webp"
-                    data-lightbox-alt="Fire Hazard Index map (0.0 to 1.0) for Sam Houston National Forest burn scar survey from May 2026"
-                    data-lightbox-title="Sam Houston NF — Burn Scar Fire Hazard Index (May 2026)"
-                    data-lightbox-caption="Spatial Fire Hazard Index (0.0–1.0) from TVDI and fractional cover across the Sam Houston NF burn-scar survey.">
-                    <img src="/assets/img/sam-houston-nf-fire-hazard.webp" alt="Fire Hazard Index map (0.0 to 1.0) for Sam Houston National Forest burn scar survey from May 2026" loading="lazy" decoding="async">
-                    <span class="deliverable-zoom-hint">Inspect</span>
-                </button>
-                <div class="deliverable-body">
-                    <span class="deliverable-meta">Sam Houston NF • May 2026</span>
-                    <h3>Burn-Scar Fire Hazard Index Map</h3>
-                    <p>Spatial fire hazard index (0.0–1.0) combining thermal/vegetation dryness and fractional cover across post-burn acreage.</p>
+        </div>
+    </div>
+</section>
+
+<section style="border-top:1px solid var(--border-color);">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="badge" style="margin-bottom:12px;">Independent Data</div>
+            <h2>Your Controller, Your Applicator</h2>
+            <p>We don't spray or sell chemicals, fertilizer or application services. We deliver the map.</p>
+        </div>
+        <div class="crop-grid">
+            <div class="crop-card" style="padding:32px;">
+                <div class="card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
                 </div>
-            </article>
+                <h3 style="font-size:1.25rem;margin-bottom:12px;">VRA Shapefiles and ISO-XML</h3>
+                <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;">
+                    Prescription files load by USB or wireless sync into <strong>DJI Agras</strong> controllers, <strong>John Deere Gen 4</strong>, <strong>Raven</strong> and <strong>Trimble</strong> displays. GeoTIFFs included.
+                </p>
+            </div>
+            <div class="crop-card" style="padding:32px;">
+                <div class="card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3 style="font-size:1.25rem;margin-bottom:12px;">Works With Custom Applicators</h3>
+                <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;">
+                    We can scout 24–48 hours ahead of your applicator's schedule and send the prescription map straight to their pilots or drivers.
+                </p>
+            </div>
+            <div class="crop-card" style="padding:32px;">
+                <div class="card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3 style="font-size:1.25rem;margin-bottom:12px;">No Chemicals to Sell</h3>
+                <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;">
+                    We have no product to move, so the map is independent of any input supplier or applicator.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="border-top:1px solid var(--border-color);">
+    <div class="section-inner">
+        <div class="section-header">
+            <h2>Crops We Map</h2>
+            <p>Cotton, corn, rice, sorghum and hay across Texas and Western Louisiana.</p>
+        </div>
+        <div class="crop-grid">
+            <div class="crop-card">
+                <img src="/assets/img/cotton.avif" alt="Cotton field" class="crop-img" loading="lazy" decoding="async">
+                <div class="crop-body">
+                    <h3>Cotton</h3>
+                    <ul>
+                        <li>Zone map for your <strong>PGR and defoliant</strong> plan, delivered as a VRA shapefile</li>
+                        <li>Low-vigor zones flagged for you to scout</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="crop-card">
+                <img src="/assets/img/corn.avif" alt="Corn field" class="crop-img" loading="lazy" decoding="async">
+                <div class="crop-body">
+                    <h3>Corn</h3>
+                    <ul>
+                        <li>Zone map for <strong>mid-season nitrogen</strong>, as a VRA shapefile or ISO-XML</li>
+                        <li>Emergence uniformity map after stand-up</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="crop-card">
+                <img src="/assets/img/rice.avif" alt="Rice field" class="crop-img" loading="lazy" decoding="async">
+                <div class="crop-body">
+                    <h3>Rice</h3>
+                    <ul>
+                        <li>Canopy density zones for your <strong>nitrogen</strong> plan, as a VRA shapefile</li>
+                        <li>Low-vigor zones flagged for you to scout</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="thermal-note">
+            <strong>Need thermal?</strong> Radiometric thermal uses a separate sensor and is priced separately. <a href="mailto:cchandler@corvuslabs.org?cc=curtis@corvuslabs.org&amp;subject=Corvus%20Labs%20Ag%20Thermal%20Mapping%20Quote">Request a quote →</a>
+        </div>
+        <div class="thermal-note" style="margin-top:14px;background:rgba(34,197,94,0.08);border-color:rgba(34,197,94,0.28);">
+            <strong style="color:var(--accent);">Managing a vineyard?</strong> See our <a href="/vineyards" style="color:var(--accent);font-weight:700;">vineyard mapping and pre-planting LiDAR packages →</a>
         </div>
     </div>
 </section>
@@ -370,11 +342,11 @@
     <div class="section-inner">
         <div class="section-header"><h2>Multispectral Mapping FAQ</h2></div>
         <div class="faq-list">
-            <details class="faq-item"><summary class="faq-question">What is NDVI and why does it matter?<span class="faq-icon">+</span></summary><div class="faq-answer">NDVI (Normalized Difference Vegetation Index) measures the ratio of near-infrared light reflected by plants versus red light absorbed for photosynthesis. Healthy plants reflect high NIR and absorb red. As a plant becomes stressed, this ratio shifts, producing a stress map across your entire field weeks before visible yellowing appears.</div></details>
-            <details class="faq-item"><summary class="faq-question">How much does the free demonstration cover?<span class="faq-icon">+</span></summary><div class="faq-answer">The free 50-acre demonstration is available for commercial row-crop farms (250+ total acres) within 100 miles of Spring, TX. We fly up to 50 contiguous acres, process the data, and deliver a full NDVI map at no charge before you commit to a paid survey.</div></details>
-            <details class="faq-item"><summary class="faq-question">Can I import your maps into my VRA sprayer or spray drone?<span class="faq-icon">+</span></summary><div class="faq-answer">Yes. We deliver georeferenced GeoTIFF files and Variable-Rate Application (VRA) prescription shapefiles (.shp) compatible with DJI Agras spray drones (T30, T40, T50), John Deere Gen 4, Raven, and Trimble displays.</div></details>
-            <details class="faq-item"><summary class="faq-question">Do you provide chemical or fertilizer spraying services?<span class="faq-icon">+</span></summary><div class="faq-answer">No. We specialize strictly in precision scouting, multispectral imaging, and prescription mapping under FAA Part 107. We do not sell chemicals and we do not spray. As independent data specialists, our focus is giving you or your custom applicator the exact prescription maps needed to save up to 20% on chemical inputs without any conflict of interest.</div></details>
-            <details class="faq-item"><summary class="faq-question">What crops do you map?<span class="faq-icon">+</span></summary><div class="faq-answer">We map cotton, corn, rice, sorghum, hay, soybeans, and other row crops. The vegetation indices we generate (NDVI, NDRE, GNDVI) are crop-agnostic: if it grows, we can map it. Contact us for crops not listed here.</div></details>
+            <details class="faq-item"><summary class="faq-question">How much does the free demonstration cover?<span class="faq-icon">+</span></summary><div class="faq-answer">The free 50-acre demonstration is available for row-crop farms with 250+ total acres within 100 miles of Spring, TX. We fly up to 50 contiguous acres, process the data, and deliver the NDVI map and a VRA shapefile at no charge before you commit to a paid survey.</div></details>
+            <details class="faq-item"><summary class="faq-question">How much does it cost and how fast do I get the map?<span class="faq-icon">+</span></summary><div class="faq-answer">Typically about $5 per acre. Final price depends on travel distance, field size and number of flights. Maps are typically delivered within 24-48 hours of the flight.</div></details>
+            <details class="faq-item"><summary class="faq-question">Can I import your maps into my VRA sprayer or spray drone?<span class="faq-icon">+</span></summary><div class="faq-answer">Yes. We deliver georeferenced GeoTIFFs and VRA prescription files as shapefile (.shp) or ISO-XML, for DJI Agras spray drones, John Deere Gen 4, Raven and Trimble displays.</div></details>
+            <details class="faq-item"><summary class="faq-question">Do you provide chemical or fertilizer spraying services?<span class="faq-icon">+</span></summary><div class="faq-answer">No. We don't spray and we don't sell chemicals or fertilizer. We deliver the maps and prescription files to you or your custom applicator.</div></details>
+            <details class="faq-item"><summary class="faq-question">What crops do you map?<span class="faq-icon">+</span></summary><div class="faq-answer">Cotton, corn, rice, sorghum, hay, soybeans and other row crops across Texas and Western Louisiana. We deliver NDVI, NDRE and GNDVI. Contact us for crops not listed here.</div></details>
         </div>
     </div>
 </section>
@@ -383,7 +355,7 @@
     <div class="section-inner">
         <div class="form-inner">
             <h2>Claim Your Free 50-Acre Demonstration</h2>
-            <p>Available for commercial row-crop farms (250+ total acres) within 100 miles of Spring, TX. Fill out the form below and we'll schedule your free demo flight. <em>Managing a vineyard? <a href="/vineyards" style="color:var(--accent);text-decoration:underline;">View Vineyard Viticulture &amp; Pre-Planting LiDAR packages →</a></em></p>
+            <p>For row-crop farms with 250+ total acres within 100 miles of Spring, TX. Fill out the form and we'll schedule your demo flight.</p>
             <div data-corvus-embed="multispectral-demo"></div>
         </div>
     </div>
@@ -394,11 +366,11 @@
         <div class="footer-brand"><a href="/" class="footer-logo-lockup" aria-label="Corvus Labs Home">
                 <img src="/assets/img/corvus-mark-dark.png" alt="Corvus Labs emblem" width="46" height="30">
                 <span>CORVUS LABS</span>
-            </a><p>Serving the farmers of Southeast Texas. FAA Part 107 certified. Based in Spring, TX.</p><p style="margin-top:10px;"><a href="tel:3026011586" style="color:var(--accent);text-decoration:none;">(302) 601-1586</a><br><a href="mailto:cchandler@corvuslabs.org?subject=Corvus%20Labs%20Multispectral%20Demo%20Inquiry" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;">cchandler@corvuslabs.org</a><br><a href="mailto:curtis@corvuslabs.org" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;">curtis@corvuslabs.org</a></p></div>
+            </a><p>Serving farmers across Texas and Western Louisiana. FAA Part 107 certified. Based in Spring, TX.</p><p style="margin-top:10px;"><a href="tel:3026011586" style="color:var(--accent);text-decoration:none;">(302) 601-1586</a><br><a href="mailto:cchandler@corvuslabs.org?subject=Corvus%20Labs%20Multispectral%20Demo%20Inquiry" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;">cchandler@corvuslabs.org</a><br><a href="mailto:curtis@corvuslabs.org" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;">curtis@corvuslabs.org</a></p></div>
         <div class="footer-col"><h4>Services</h4><ul><li><a href="/lidar">Aerial LiDAR</a></li><li><a href="/thermal">Thermal Inspection</a></li><li><a href="/photogrammetry">Photogrammetry</a></li><li><a href="/inspection">Aerial Inspection</a></li><li><a href="/multispectral">Multispectral / Ag</a></li><li><a href="/video">Videography & FPV</a></li></ul></div>
-        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="/">Home</a></li><li><a href="#demo">Free Demo</a></li><li><a href="#how-it-works">How It Works</a></li><li><a href="tel:3026011586">(302) 601-1586</a></li></ul></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="/">Home</a></li><li><a href="#demo">Free Demo</a></li><li><a href="#sample">See a Sample Map</a></li><li><a href="tel:3026011586">(302) 601-1586</a></li></ul></div>
     </div>
-    <div class="footer-bottom"><div>&copy; 2026 Corvus Labs LLC. All rights reserved.</div><div>Southeast Texas &bull; Precision Agriculture &bull; FAA Part 107</div></div>
+    <div class="footer-bottom"><div>&copy; 2026 Corvus Labs LLC. All rights reserved.</div><div>Texas &amp; Western Louisiana &bull; Precision Agriculture &bull; FAA Part 107</div></div>
 </footer>
 
 <script src="/assets/js/forms-config.js"></script>

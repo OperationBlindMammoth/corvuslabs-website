@@ -76,8 +76,8 @@ const AD_GROUP_CONFIGS = {
       "Precision Crop Health Mapping",
       "Free 50-Acre Drone Demo",
       "Variable Rate Agras Maps",
-      "Cut Fertilizer Costs by 20%",
-      "Houston & Texas Ag Drones",
+      "VRA Prescription Maps",
+      "Texas Ag Drone Mapping",
       "FAA Part 107 Certified"
     ],
     descriptions: [
@@ -128,12 +128,12 @@ const AD_GROUP_CONFIGS = {
       "NDRE Canopy & Stress Maps",
       "Pre-Planting Vineyard LiDAR",
       "3-Flight Seasonal Packages",
-      "US-290 Batched Flight Days",
+      "Block-Level Vigor Zones",
       "Corvus Labs Viticulture"
     ],
     descriptions: [
       "NDRE/NDVI vigor, thermal drip-line audits & winter bare-earth LiDAR terrain modeling.",
-      "3-flight seasonal packages & monthly US-290 batched flight days with $0 travel fee."
+      "3-flight seasonal packages & winter bare-earth LiDAR. Quotes in 2-4 business hours."
     ]
   }
 };

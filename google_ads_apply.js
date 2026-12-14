@@ -9,7 +9,7 @@
  * and Responsive Search Ads pointing to each service's dedicated corvuslabs.org landing page.
  */
 
-const SPREADSHEET_URL = "PASTE_YOUR_GOOGLE_SHEET_URL_HERE"; // Optional logging sheet
+const SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1GEOsuie1IAy2ePtARkIgfRboZa3_5w_HW4kgnDu0bOs"; // Optional logging sheet
 const GITHUB_NEGATIVES_URL = "https://raw.githubusercontent.com/OperationBlindMammoth/corvuslabs-website/main/negatives.txt";
 const GITHUB_KEYWORDS_URL = "https://raw.githubusercontent.com/OperationBlindMammoth/corvuslabs-website/main/keywords.txt";
 

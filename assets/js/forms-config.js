@@ -16,7 +16,7 @@ window.CORVUS_FORMS_CONFIG = {
   multispectralDemoFormId: "260397075726061",
 
   // Fallback contact routing while placeholders are active
-  contactEmails: ["curtis@corvuslabs.org", "cchandler@corvuslabs.org"],
+  contactEmails: ["cchandler@corvuslabs.org", "curtis@corvuslabs.org"],
   contactPhoneDisplay: "(302) 601-1586",
   contactPhoneHref: "tel:3026011586",
 

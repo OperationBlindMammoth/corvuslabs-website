@@ -62,6 +62,35 @@
     });
   }
 
+  // ── 1b. "Solutions" Dropdown (desktop nav; hover/focus handled in CSS, click for touch/keyboard) ──
+  var navDropdowns = document.querySelectorAll(".nav-dropdown");
+  var closeNavDropdowns = function () {
+    navDropdowns.forEach(function (dd) {
+      dd.classList.remove("open");
+      var t = dd.querySelector(".nav-dropdown-toggle");
+      if (t) t.setAttribute("aria-expanded", "false");
+    });
+  };
+  navDropdowns.forEach(function (dd) {
+    var toggle = dd.querySelector(".nav-dropdown-toggle");
+    if (!toggle) return;
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var willOpen = !dd.classList.contains("open");
+      closeNavDropdowns();
+      if (willOpen) {
+        dd.classList.add("open");
+        toggle.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+  if (navDropdowns.length) {
+    document.addEventListener("click", closeNavDropdowns);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeNavDropdowns();
+    });
+  }
+
   // ── 2. Smooth Anchor Scrolling & Quote CTA Tracking ──
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener("click", function (e) {

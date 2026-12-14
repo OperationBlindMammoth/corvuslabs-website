@@ -28,6 +28,7 @@ window.CORVUS_ANALYTICS_CONFIG = {
   leadValues: {
     lidar: 250,
     vineyards: 200,
+    homebuilders: 150,
     thermal: 150,
     photogrammetry: 150,
     inspection: 150,

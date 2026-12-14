@@ -1037,3 +1037,107 @@ dialog.corvus-lightbox::backdrop {
 .coverage-inner:not(:has(img)) .coverage-cities {
   justify-content: center;
 }
+
+
+/* ── "SOLUTIONS" NAV DROPDOWN (application / industry pages) ── */
+header .nav-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+header .nav-dropdown-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+header .nav-dropdown-toggle .nav-caret {
+    font-size: 0.7em;
+    transition: transform 0.2s ease;
+}
+
+header .nav-dropdown:hover .nav-caret,
+header .nav-dropdown.open .nav-caret {
+    transform: rotate(180deg);
+}
+
+header .nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 190px;
+    padding: 8px;
+    margin-top: 2px;
+    background: rgba(11, 15, 25, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    z-index: 1100;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* invisible bridge so the menu stays open while moving the pointer down to it */
+header .nav-dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 0;
+    right: 0;
+    height: 8px;
+}
+
+header .nav-dropdown:hover .nav-dropdown-menu,
+header .nav-dropdown:focus-within .nav-dropdown-menu,
+header .nav-dropdown.open .nav-dropdown-menu {
+    display: flex;
+}
+
+header .nav-dropdown-menu a {
+    color: var(--text-muted, #a0aec0);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 9px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+header .nav-dropdown-menu a:hover,
+header .nav-dropdown-menu a.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+header .nav-dropdown-menu a.active {
+    color: var(--accent, var(--accent-green, #00ff88));
+    font-weight: 600;
+}
+
+@media (max-width: 1320px) and (min-width: 1081px) {
+    header .nav-dropdown-toggle { font-size: 0.76rem; padding: 5px 6px; }
+}
+
+/* Mobile drawer: Solutions group */
+.mobile-nav-drawer .drawer-group-label {
+    margin-top: 6px;
+    padding: 8px 0 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted, #a0aec0);
+    opacity: 0.8;
+}
+
+.mobile-nav-drawer .drawer-sub-link {
+    padding-left: 14px !important;
+}

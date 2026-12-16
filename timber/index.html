@@ -497,8 +497,11 @@
 <section class="estimator-section" id="estimate">
     <div class="section-inner">
         <div class="section-header">
+            <div class="badge">Interactive Price &amp; Radius Map</div>
             <h2>Get your price in 30 seconds</h2>
+            <p>Enter your acreage and drop a pin anywhere in East Texas to calculate your exact price.</p>
         </div>
+        <div class="estimator-spotlight">
         <div class="estimator-grid">
             <div class="estimator-inputs-card">
                 <div class="est-step">
@@ -547,9 +550,83 @@
                 <div class="est-state-box" id="estTravelState">Drop a pin to include travel in your estimate. If you skip it, we'll assume your property is inside our 100-mile zone.</div>
 
                 <p class="est-planning-note">This is an estimate for planning. We'll confirm your final price in writing before you pay anything.</p>
-                <a href="#contact" id="estRequestQuoteBtn" class="btn-primary est-cta-btn">Request This Quote</a>
-                <a href="tel:3026011586" class="est-call-link">Prefer to talk? Call (302) 601-1586</a>
+                <div class="est-cta-wrap">
+                    <button type="button" id="estRequestQuoteBtn" class="btn-primary est-cta-btn" aria-expanded="false" aria-controls="estQuoteDrawer">
+                        <span>Request This Quote</span>
+                        <span class="est-cta-caret" aria-hidden="true">&#9662;</span>
+                    </button>
+                    <a href="tel:3026011586" class="est-call-link">Prefer to talk? Call (302) 601-1586</a>
+                </div>
+
+                <div id="contact" class="est-quote-drawer-anchor">
+                    <div id="estQuoteDrawer" class="est-quote-drawer" hidden>
+                        <div class="form-card est-drawer-form-card">
+                            <h3>Request your timber inventory quote</h3>
+                            <p>Tell us about your tract and we'll confirm your written price.</p>
+                            <div class="form-est-pill" id="formEstimatorPill">Estimator selection: 240 acres &middot; Estimated total: $4,600</div>
+                            <form id="timber-quote-form" action="#contact" method="post" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="on" data-corvus-form="general" data-source="timber">
+                                <input type="hidden" name="formID" value="">
+                                <input type="hidden" name="q6_sourcePage" data-field-key="sourcePage" value="timber">
+                                <input type="hidden" name="q10_serviceType" data-field-key="serviceType" value="Aerial LiDAR Scanning">
+                                <input type="hidden" name="uploadServerUrl" value="https://upload.jotform.com/upload">
+                                <input type="hidden" class="simple_spc" name="simple_spc" value="">
+                                <input type="hidden" id="tb_est_acres" name="estimatorAcres" value="">
+                                <input type="hidden" id="tb_pin_lat" name="pinLat" value="">
+                                <input type="hidden" id="tb_pin_lon" name="pinLon" value="">
+                                <input type="hidden" id="tb_miles" name="milesFromHuntsville" value="">
+                                <input type="hidden" id="tb_travel_fee" name="travelFee" value="">
+                                <input type="hidden" id="tb_est_total" name="estimatedTotal" value="">
+                                <input type="hidden" id="tb_utm_source" name="utmSource" value="">
+
+                                <div class="form-group">
+                                    <label for="tb_name">Name *</label>
+                                    <input type="text" id="tb_name" name="q3_name" data-field-key="name" placeholder="Your full name" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="tb_email">Email *</label>
+                                        <input type="email" id="tb_email" name="q4_email" data-field-key="email" placeholder="you@example.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="tb_phone">Phone (optional)</label>
+                                        <input type="tel" id="tb_phone" name="q5_phoneNumber[full]" data-field-key="phone" placeholder="(936) 555-0199">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="tb_location">Property location (county or nearest town)</label>
+                                        <input type="text" id="tb_location" name="q7_projectLocation" data-field-key="location" placeholder="e.g. Polk County, Livingston, TX">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="tb_acres">Acres</label>
+                                        <input type="text" id="tb_acres" name="q8_approximateSize" data-field-key="size" placeholder="e.g. 240 acres">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tb_goal">What would you like to do with the inventory?</label>
+                                    <select id="tb_goal" name="timberGoal">
+                                        <option value="Planning a timber sale">Planning a timber sale</option>
+                                        <option value="Just bought timberland">Just bought timberland</option>
+                                        <option value="Inherited timberland">Inherited timberland</option>
+                                        <option value="Harvest or thinning planning">Harvest or thinning planning</option>
+                                        <option value="Storm damage">Storm damage</option>
+                                        <option value="Land management">Land management</option>
+                                        <option value="Just curious">Just curious</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tb_details">Anything else we should know? (optional)</label>
+                                    <textarea id="tb_details" name="q9_projectDetails" data-field-key="details" placeholder="Stand type, access notes, or preferred timing…"></textarea>
+                                </div>
+                                <div style="display:none">Should be Empty: <input type="text" name="website" value=""></div>
+                                <button type="submit" class="form-submit" id="timber-form-submit">Send My Request</button>
+                                <p class="form-note">We use your information only to prepare your quote. We never sell or share it.</p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </div>
         </div>
     </div>
 </section>
@@ -684,107 +761,44 @@
     </div>
 </section>
 
-<!-- ── CONTACT / QUOTE FORM ── -->
-<section class="contact-section" id="contact">
+<!-- ── DIRECT CONTACT ── -->
+<section class="contact-section" id="direct-contact">
     <div class="section-inner">
-        <div class="contact-inner">
-            <div class="contact-info">
-                <h2>Request your timber inventory quote</h2>
-                <p>Share your property location and acreage and we'll send a written quote within one business day. If you have a plat, deed map, or appraisal-district map, we can confirm the boundary before we fly.</p>
-                <div class="contact-direct">
-                    <a href="tel:3026011586" class="direct-btn" id="timber-phone-cta">
-                        <div class="direct-btn-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
-                        </div>
-                        <div class="direct-btn-text">
-                            <span>Call or text</span>
-                            <strong>(302) 601-1586</strong>
-                        </div>
-                    </a>
-                    <a href="mailto:cchandler@corvuslabs.org?subject=Corvus%20Labs%20Timber%20Inventory%20Quote" class="direct-btn" id="timber-email-cody-cta">
-                        <div class="direct-btn-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        </div>
-                        <div class="direct-btn-text">
-                            <span>Email Cody Chandler</span>
-                            <strong>cchandler@corvuslabs.org</strong>
-                        </div>
-                    </a>
-                    <a href="mailto:curtis@corvuslabs.org?subject=Corvus%20Labs%20Timber%20Inventory%20Quote" class="direct-btn" id="timber-email-cta">
-                        <div class="direct-btn-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        </div>
-                        <div class="direct-btn-text">
-                            <span>Email Curtis Densmore</span>
-                            <strong>curtis@corvuslabs.org</strong>
-                        </div>
-                    </a>
+        <div class="section-header">
+            <h2>Talk directly with our Huntsville team</h2>
+            <p>Share your property location and acreage and we'll send a written quote within one business day. If you have a plat, deed map, or appraisal-district map, we can confirm the boundary before we fly.</p>
+        </div>
+        <div class="direct-contact-grid">
+            <a href="tel:3026011586" class="direct-btn" id="timber-phone-cta">
+                <div class="direct-btn-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
                 </div>
-            </div>
-
-            <div class="form-card">
-                <h3>Request your timber inventory quote</h3>
-                <p>Tell us about your tract and we'll confirm your written price.</p>
-                <div class="form-est-pill" id="formEstimatorPill">Estimator selection: 240 acres &middot; Estimated total: $4,600</div>
-                <form id="timber-quote-form" action="#contact" method="post" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="on" data-corvus-form="general" data-source="timber">
-                    <input type="hidden" name="formID" value="">
-                    <input type="hidden" name="q6_sourcePage" data-field-key="sourcePage" value="timber">
-                    <input type="hidden" name="q10_serviceType" data-field-key="serviceType" value="Aerial LiDAR Scanning">
-                    <input type="hidden" name="uploadServerUrl" value="https://upload.jotform.com/upload">
-                    <input type="hidden" class="simple_spc" name="simple_spc" value="">
-                    <input type="hidden" id="tb_est_acres" name="estimatorAcres" value="">
-                    <input type="hidden" id="tb_pin_lat" name="pinLat" value="">
-                    <input type="hidden" id="tb_pin_lon" name="pinLon" value="">
-                    <input type="hidden" id="tb_miles" name="milesFromHuntsville" value="">
-                    <input type="hidden" id="tb_travel_fee" name="travelFee" value="">
-                    <input type="hidden" id="tb_est_total" name="estimatedTotal" value="">
-                    <input type="hidden" id="tb_utm_source" name="utmSource" value="">
-
-                    <div class="form-group">
-                        <label for="tb_name">Name *</label>
-                        <input type="text" id="tb_name" name="q3_name" data-field-key="name" placeholder="Your full name" required>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="tb_email">Email *</label>
-                            <input type="email" id="tb_email" name="q4_email" data-field-key="email" placeholder="you@example.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="tb_phone">Phone (optional)</label>
-                            <input type="tel" id="tb_phone" name="q5_phoneNumber[full]" data-field-key="phone" placeholder="(936) 555-0199">
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="tb_location">Property location (county or nearest town)</label>
-                            <input type="text" id="tb_location" name="q7_projectLocation" data-field-key="location" placeholder="e.g. Polk County, Livingston, TX">
-                        </div>
-                        <div class="form-group">
-                            <label for="tb_acres">Acres</label>
-                            <input type="text" id="tb_acres" name="q8_approximateSize" data-field-key="size" placeholder="e.g. 240 acres">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="tb_goal">What would you like to do with the inventory?</label>
-                        <select id="tb_goal" name="timberGoal">
-                            <option value="Planning a timber sale">Planning a timber sale</option>
-                            <option value="Just bought timberland">Just bought timberland</option>
-                            <option value="Inherited timberland">Inherited timberland</option>
-                            <option value="Harvest or thinning planning">Harvest or thinning planning</option>
-                            <option value="Storm damage">Storm damage</option>
-                            <option value="Land management">Land management</option>
-                            <option value="Just curious">Just curious</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="tb_details">Anything else we should know? (optional)</label>
-                        <textarea id="tb_details" name="q9_projectDetails" data-field-key="details" placeholder="Stand type, access notes, or preferred timing…"></textarea>
-                    </div>
-                    <div style="display:none">Should be Empty: <input type="text" name="website" value=""></div>
-                    <button type="submit" class="form-submit" id="timber-form-submit">Send My Request</button>
-                    <p class="form-note">We use your information only to prepare your quote. We never sell or share it.</p>
-                </form>
-            </div>
+                <div class="direct-btn-text">
+                    <span>Call or text</span>
+                    <strong>(302) 601-1586</strong>
+                </div>
+            </a>
+            <a href="mailto:cchandler@corvuslabs.org?subject=Corvus%20Labs%20Timber%20Inventory%20Quote" class="direct-btn" id="timber-email-cody-cta">
+                <div class="direct-btn-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="direct-btn-text">
+                    <span>Email Cody Chandler</span>
+                    <strong>cchandler@corvuslabs.org</strong>
+                </div>
+            </a>
+            <a href="mailto:curtis@corvuslabs.org?subject=Corvus%20Labs%20Timber%20Inventory%20Quote" class="direct-btn" id="timber-email-cta">
+                <div class="direct-btn-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="direct-btn-text">
+                    <span>Email Curtis Densmore</span>
+                    <strong>curtis@corvuslabs.org</strong>
+                </div>
+            </a>
+        </div>
+        <div class="direct-contact-cta">
+            <a href="#contact" class="btn-primary">Open Instant Estimator &amp; Quote Form</a>
         </div>
     </div>
 </section>

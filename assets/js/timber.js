@@ -25,6 +25,8 @@
   var acreageStateBox = document.getElementById("estAcreageState");
   var travelStateBox = document.getElementById("estTravelState");
   var requestBtn = document.getElementById("estRequestQuoteBtn");
+  var quoteDrawer = document.getElementById("estQuoteDrawer");
+  var nameInput = document.getElementById("tb_name");
 
   // Quote form elements
   var form = document.getElementById("timber-quote-form");
@@ -392,12 +394,54 @@
     });
   }
 
+  function setQuoteDrawerOpen(isOpen, shouldFocus) {
+    if (!quoteDrawer) return;
+    quoteDrawer.hidden = !isOpen;
+    if (isOpen) {
+      quoteDrawer.classList.add("open");
+    } else {
+      quoteDrawer.classList.remove("open");
+    }
+    if (requestBtn) {
+      requestBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+    if (isOpen && shouldFocus && nameInput && typeof nameInput.focus === "function") {
+      window.setTimeout(function () {
+        try { nameInput.focus({ preventScroll: true }); } catch (e) { nameInput.focus(); }
+      }, 120);
+    }
+  }
+
   if (requestBtn) {
     requestBtn.addEventListener("click", function () {
       state.userEditedFormAcres = false;
       state.userEditedFormLocation = false;
       if (state.lastResult) syncFormFields(state.lastResult);
+
+      var willOpen = quoteDrawer ? quoteDrawer.hidden : true;
+      setQuoteDrawerOpen(willOpen, willOpen);
+      if (willOpen && window.CORVUS_ANALYTICS && typeof window.CORVUS_ANALYTICS.trackEvent === "function") {
+        window.CORVUS_ANALYTICS.trackEvent("quote_cta_click", {
+          event_category: "Quote Funnel",
+          event_label: "timber",
+          cta_location: "estimator",
+          cta_text: "Request This Quote",
+          target_section: "estQuoteDrawer"
+        });
+      }
     });
+  }
+
+  // Open the inline estimator quote drawer whenever any #contact anchor is clicked or targeted
+  document.addEventListener("click", function (ev) {
+    var link = ev.target && ev.target.closest ? ev.target.closest('a[href="#contact"]') : null;
+    if (!link) return;
+    if (state.lastResult) syncFormFields(state.lastResult);
+    setQuoteDrawerOpen(true, false);
+  }, true);
+
+  if (window.location.hash === "#contact") {
+    setQuoteDrawerOpen(true, false);
   }
 
   // Capture UTM source if present

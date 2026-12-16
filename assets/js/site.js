@@ -392,7 +392,7 @@
     panel.setAttribute("aria-live", "polite");
     var headingText = isDemo ? "Demo Request Received!" : (isTimber ? "Thanks, we've got it." : "Request Received!");
     var bodyHtml = isTimber
-      ? "<p>We'll review your property and send your written quote within <strong>one business day</strong>. In the meantime, if you have a plat, deed map, or appraisal-district map, reply to the confirmation email with it attached.</p>"
+      ? "<p>We'll review your property and send your written quote within <strong>one business day</strong>. In the meantime, if you have a plat, deed map, or appraisal-district map, reply to the confirmation email with the file attached.</p>"
       : "<p>Thank you for reaching out to Corvus Labs. Our flight operations team has your details and will follow up within <strong>2–4 business hours</strong>.</p>";
     var metaHtml = isTimber
       ? '<p class="corvus-success-meta">Questions? Call <a href="' + phoneHref + '">' + phoneDisplay + '</a> or email <a href="mailto:' + primaryEmail + '">' + primaryEmail + '</a>.</p>'

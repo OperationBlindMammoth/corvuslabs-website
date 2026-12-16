@@ -135,6 +135,33 @@ const AD_GROUP_CONFIGS = {
       "NDRE/NDVI vigor, thermal drip-line audits & winter bare-earth LiDAR terrain modeling.",
       "3-flight seasonal packages & winter bare-earth LiDAR. Quotes in 2-4 business hours."
     ]
+  },
+  "Timber Inventory": {
+    cpc: 4.00,
+    url: "https://corvuslabs.org/timber",
+    headlines: [
+      "LiDAR Timber Inventory",
+      "Count Every Tree on Your Land",
+      "Timber Inventory From $3,250",
+      "Timber LiDAR to 150 Ac: $3,250",
+      "Know What Timber You Have",
+      "Every Tree Mapped by LiDAR",
+      "East Texas Timberland Owners",
+      "Tree Count + Bare-Earth Map",
+      "Board Feet & Tons by Stand",
+      "Before You Sign a Timber Deal",
+      "Inherited or Bought Timber?",
+      "Instant Timber Price Estimate",
+      "Huntsville TX Drone LiDAR",
+      "Plan Roads, Creeks & Access",
+      "Priced by Acre, Not Value"
+    ],
+    descriptions: [
+      "Wall-to-wall LiDAR tree count, tons, board feet and terrain. Get an instant estimate.",
+      "Fixed price by the acre. Drop a pin, enter your acres, and see your cost in seconds.",
+      "Know what is standing before you talk to a logger. A whole-tract inventory, not a sample.",
+      "Serving tracts within 100 miles of Huntsville. Farther? You pay only the extra miles."
+    ]
   }
 };
 

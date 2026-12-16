@@ -189,3 +189,38 @@ precision ag drone mapping
 "grapevine multispectral drone"
 "winery drone mapping"
 
+# ========================================================
+# AD_GROUP: Timber Inventory
+# Destination: https://corvuslabs.org/timber
+# ========================================================
+"timber inventory"
+"timber inventory cost"
+"timber inventory texas"
+"timber inventory east texas"
+"timber cruise"
+"timber cruise cost"
+"timber cruise cost per acre"
+"timber cruise texas"
+"east texas timber cruise"
+"how much is my timber worth"
+"how much is my timber worth texas"
+"count trees on my property"
+"how many trees on my land"
+"timber volume estimate"
+"timber volume per acre"
+"estimate board feet on my land"
+"standing timber inventory"
+"lidar timber inventory"
+"lidar forest inventory"
+"drone timber inventory"
+"drone tree count"
+"drone forestry mapping"
+"lidar forestry texas"
+"forest inventory texas"
+"inherited timberland"
+"timberland inventory"
+"timber basis inventory"
+"pine plantation inventory"
+"timber stand inventory"
+"tree inventory acreage"
+

@@ -127,3 +127,27 @@ navigator price
 "lidar north america"
 lidar america
 [lidar map]
+
+# Timber Inventory Exclusions (Arborist, Tree Removal, Lumber, Real Estate/REIT, Gaming)
+job
+careers
+degree
+certification
+software
+app
+tree removal
+tree service
+tree trimming
+tree care
+arborist
+stump
+firewood
+lumber prices
+lumber yard
+timber frame
+timber frame home
+timber stock
+timber reit
+timber investment
+minecraft
+christmas tree

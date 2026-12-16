@@ -27,6 +27,7 @@ window.CORVUS_ANALYTICS_CONFIG = {
   // Estimated USD value per lead by page (used for GA4 generate_lead & Google Ads value reporting)
   leadValues: {
     lidar: 250,
+    timber: 250,
     vineyards: 200,
     homebuilders: 150,
     thermal: 150,

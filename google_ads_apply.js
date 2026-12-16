@@ -21,16 +21,16 @@ const AD_GROUP_CONFIGS = {
     cpc: 4.75,
     url: "https://corvuslabs.org/lidar",
     headlines: [
-      "Aerial LiDAR Drone Surveys",
+      "Aerial LiDAR Terrain Mapping",
       "Corvus Labs Drone Services",
       "Greater Houston & SE Texas",
-      "Survey-Grade LiDAR Mapping",
+      "Bare-Earth LiDAR DTM Mapping",
       "FAA Part 107 Certified",
       "Same-Week Flight Dispatch",
-      "Topographic Contour Models"
+      "CAD-Ready Elevation Contours"
     ],
     descriptions: [
-      "Survey-grade aerial LiDAR & topographic mapping across Greater Houston and SE Texas.",
+      "Aerial LiDAR terrain & elevation mapping across Texas and Western Louisiana.",
       "Same-week flight scheduling. Fast turnaround deliverables ready for your CAD/GIS."
     ]
   },
@@ -40,14 +40,14 @@ const AD_GROUP_CONFIGS = {
     headlines: [
       "Drone Cut & Fill Analysis",
       "Stockpile Volume Measurement",
-      "Construction Drone Surveys",
-      "Houston Earthwork Drone Topo",
+      "Construction Site Drone Maps",
+      "Houston Earthwork Drone Maps",
       "Pre-Construction Site Maps",
       "Corvus Labs Drone Services",
       "FAA Part 107 Certified"
     ],
     descriptions: [
-      "High-accuracy topographic surveys & earthwork volumetrics for Texas construction sites.",
+      "High-accuracy terrain models & earthwork volumetrics for Texas construction sites.",
       "Accurate cut and fill reports, surface models, and 3D terrain data. Fast turnarounds."
     ]
   },

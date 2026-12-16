@@ -379,27 +379,37 @@
 
     var isHome = pageTag === "home" || window.location.pathname === "/" || window.location.pathname === "/index.html";
     var isDemo = formKind === "multispectral";
+    var isTimber = pageTag === "timber" || (form && form.getAttribute("data-source") === "timber");
     var phoneDisplay = cfg.contactPhoneDisplay || "(302) 601-1586";
     var phoneHref = cfg.contactPhoneHref || "tel:3026011586";
-    var primaryEmail = (Array.isArray(cfg.contactEmails) && cfg.contactEmails[0]) || "cchandler@corvuslabs.org";
+    var primaryEmail = isTimber
+      ? "curtis@corvuslabs.org"
+      : ((Array.isArray(cfg.contactEmails) && cfg.contactEmails[0]) || "cchandler@corvuslabs.org");
 
     var panel = document.createElement("div");
     panel.className = "corvus-form-success";
     panel.setAttribute("role", "status");
     panel.setAttribute("aria-live", "polite");
+    var headingText = isDemo ? "Demo Request Received!" : (isTimber ? "Thanks, we've got it." : "Request Received!");
+    var bodyHtml = isTimber
+      ? "<p>We'll review your property and send your written quote within <strong>one business day</strong>. In the meantime, if you have a plat, deed map, or appraisal-district map, reply to the confirmation email with it attached.</p>"
+      : "<p>Thank you for reaching out to Corvus Labs. Our flight operations team has your details and will follow up within <strong>2–4 business hours</strong>.</p>";
+    var metaHtml = isTimber
+      ? '<p class="corvus-success-meta">Questions? Call <a href="' + phoneHref + '">' + phoneDisplay + '</a> or email <a href="mailto:' + primaryEmail + '">' + primaryEmail + '</a>.</p>'
+      : '<p class="corvus-success-meta">Need an urgent response? Call <a href="' + phoneHref + '">' + phoneDisplay + '</a> or email <a href="mailto:' + primaryEmail + '">' + primaryEmail + '</a>.</p>';
     panel.innerHTML =
       '<div class="corvus-form-success-icon" aria-hidden="true">' +
         '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
       '</div>' +
-      '<h3>' + (isDemo ? "Demo Request Received!" : "Request Received!") + '</h3>' +
-      '<p>Thank you for reaching out to Corvus Labs. Our flight operations team has your details and will follow up within <strong>2–4 business hours</strong>.</p>' +
+      '<h3>' + headingText + '</h3>' +
+      bodyHtml +
       '<div class="corvus-success-actions">' +
         '<button type="button" class="corvus-success-btn primary" data-corvus-reset>Submit Another Request</button>' +
         (isHome
           ? '<a href="#" class="corvus-success-btn secondary" data-corvus-top>Back to Top</a>'
           : '<a href="/" class="corvus-success-btn secondary">Return to Homepage</a>') +
       '</div>' +
-      '<p class="corvus-success-meta">Need an urgent response? Call <a href="' + phoneHref + '">' + phoneDisplay + '</a> or email <a href="mailto:' + primaryEmail + '">' + primaryEmail + '</a>.</p>';
+      metaHtml;
 
     form.style.display = "none";
     form.parentNode.insertBefore(panel, form.nextSibling);

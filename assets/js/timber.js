@@ -434,6 +434,9 @@
       }
       if (summaryLines.length) {
         formDetailsTextarea.value = (userNote ? userNote + "\n\n" : "") + "--- Timber Estimator Summary ---\n" + summaryLines.join("\n");
+        window.setTimeout(function () {
+          formDetailsTextarea.value = userNote;
+        }, 0);
       }
     }, true);
   }

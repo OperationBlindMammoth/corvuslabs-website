@@ -61,6 +61,9 @@ drone jammer
 "drone crop dusting"
 "agricultural spraying service"
 "hire drone sprayer"
+spray
+spraying
+sprayer
 
 # Employment & Education
 jobs
@@ -101,6 +104,7 @@ reviews
 manual
 firmware
 unboxing
+"best drones"
 
 # Legal Land Surveying / Boundary Surveys (Remote sensing, not PLS-sealed boundary surveys)
 "alta survey"
@@ -127,6 +131,8 @@ navigator price
 "lidar north america"
 lidar america
 [lidar map]
+geostationary
+lightning mapper
 
 # Timber Inventory Exclusions (Arborist, Tree Removal, Lumber, Real Estate/REIT, Gaming)
 job

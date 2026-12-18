@@ -86,13 +86,22 @@ roof leak
 residential roofer
 hail damage claim
 
-# Hardware & Sales
+# Hardware & Sales & Competitors
 for sale
 used drone
 repair
 rental
 dji store
 matrice 4e
+matrice 4t
+"thermal imaging camera"
+"cost of lidar drone"
+allterra
+alterra
+flyguys
+"tetra land"
+"national drone"
+nuway
 buy
 dealer
 distributor
@@ -106,12 +115,31 @@ firmware
 unboxing
 "best drones"
 
-# Legal Land Surveying / Boundary Surveys (Remote sensing, not PLS-sealed boundary surveys)
+# Legal Land Surveying / Boundary Surveys & CAD Plans (Remote sensing, not PLS-sealed boundary surveys or CAD drafting)
 "alta survey"
 "boundary survey"
 "property line survey"
+"property lines"
 "land surveyor"
 "land surveyors"
+"civil engineering drawing"
+"plan and elevation"
+geotechnical
+"reality imt"
+"gis tool"
+"gis mapping online"
+[gis]
+[land survey]
+[land surveys online]
+[property survey]
+[property surveyor]
+[property lines surveyor]
+[looking for a surveyor near me]
+[survey company]
+[survey company near me]
+[survey companies near me]
+[surveying companies near me]
+[survey companies houston]
 
 # Public GIS Data & Free Downloads
 usgs

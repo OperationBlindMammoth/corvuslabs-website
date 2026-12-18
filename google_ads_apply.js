@@ -272,6 +272,8 @@ function syncPositiveKeywordsFromGitHub(ss) {
       return;
     }
 
+    pauseBroadMatchKeywords(targetCampaign);
+
     if (MIN_DAILY_BUDGET !== null) {
       try {
         const budget = targetCampaign.getBudget();
@@ -331,6 +333,26 @@ function syncPositiveKeywordsFromGitHub(ss) {
     Logger.log(">>> Processed " + count + " target keywords into " + targetCampaign.getName());
   } catch (err) {
     Logger.log("Error syncing target keywords from GitHub: " + err);
+  }
+}
+
+function pauseBroadMatchKeywords(campaign) {
+  let pausedCount = 0;
+  try {
+    const kwIter = campaign.keywords()
+      .withCondition("Status = ENABLED")
+      .withCondition("KeywordMatchType = BROAD")
+      .get();
+    while (kwIter.hasNext()) {
+      const kw = kwIter.next();
+      kw.pause();
+      pausedCount++;
+    }
+    if (pausedCount > 0) {
+      Logger.log(">>> Paused " + pausedCount + " legacy BROAD match keyword(s) in " + campaign.getName());
+    }
+  } catch (err) {
+    Logger.log("Notice pausing BROAD keywords: " + err);
   }
 }
 

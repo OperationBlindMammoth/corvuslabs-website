@@ -35,10 +35,10 @@
 "texas drone survey"
 "drone survey cost"
 "gis drone mapping"
-drone surveying services
-aerial lidar mapping
-drone topographic survey
-commercial drone survey company
+"drone surveying services"
+"aerial lidar mapping"
+"drone topographic survey"
+"commercial drone survey company"
 
 # ========================================================
 # AD_GROUP: Construction Earthwork
@@ -76,10 +76,10 @@ commercial drone survey company
 "drone surveying for civil engineering"
 "commercial site topo survey drone"
 "site development drone mapping"
-drone cut and fill analysis
-drone stockpile volume measurement
-construction drone surveying
-earthwork volume drone survey
+"drone cut and fill analysis"
+"drone stockpile volume measurement"
+"construction drone surveying"
+"earthwork volume drone survey"
 
 # ========================================================
 # AD_GROUP: Thermal Inspection
@@ -110,10 +110,10 @@ earthwork volume drone survey
 "flir drone inspection"
 "radiometric drone inspection"
 "houston thermal drone"
-drone thermal roof inspection
-commercial drone infrared inspection
-solar panel thermal drone inspection
-aerial thermography inspection
+"drone thermal roof inspection"
+"commercial drone infrared inspection"
+"solar panel thermal drone inspection"
+"aerial thermography inspection"
 
 # ========================================================
 # AD_GROUP: Multispectral Ag
@@ -140,9 +140,9 @@ aerial thermography inspection
 "dji agras mapping"
 "variable rate drone mapping"
 "texas ag drone"
-multispectral drone mapping
-ndvi crop health drone
-precision ag drone mapping
+"multispectral drone mapping"
+"ndvi crop health drone"
+"precision ag drone mapping"
 
 # ========================================================
 # AD_GROUP: Aerial Inspection

@@ -83,10 +83,17 @@ training
 part 107 test
 study guide
 
-# Residential / Consumer Photo
+# Residential / Consumer Photo & Low-Budget Personal Video
 wedding
 realtor
 real estate photos
+"real estate agent"
+mls
+tiktok
+"instagram reel"
+"music video"
+"youtube channel"
+birthday
 shingle repair
 "roof leak repair"
 "fix roof leak"

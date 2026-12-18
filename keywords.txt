@@ -170,6 +170,10 @@
 "aerial video production houston"
 "construction drone video"
 "commercial real estate drone video"
+"sports drone videographer"
+"motocross drone filming"
+"event drone videography"
+"action sports drone video"
 
 # ========================================================
 # AD_GROUP: Vineyard Viticulture

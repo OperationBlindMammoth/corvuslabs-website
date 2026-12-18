@@ -15,15 +15,16 @@
  * 4. 'Active_Keywords'     - Status and metrics of all bidding keywords
  */
 
-const SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1GEOsuie1IAy2ePtARkIgfRboZa3_5w_HW4kgnDu0bOs";
+const SPREADSHEET_ID = "1GEOsuie1IAy2ePtARkIgfRboZa3_5w_HW4kgnDu0bOs";
+const SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/" + SPREADSHEET_ID + "/edit";
 
 function main() {
-  if (!SPREADSHEET_URL || SPREADSHEET_URL.indexOf("docs.google.com/spreadsheets") === -1) {
-    throw new Error("Please set SPREADSHEET_URL to your Google Sheet URL before running.");
+  if (!SPREADSHEET_ID) {
+    throw new Error("Please set SPREADSHEET_ID to your Google Sheet ID before running.");
   }
 
   Logger.log(">>> [5:00 PM] Starting Corvus Labs Google Ads Data Export...");
-  const spreadsheet = SpreadsheetApp.openByUrl(SPREADSHEET_URL);
+  const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
 
   exportCampaignPerformance(spreadsheet);
   exportDailyPerformance(spreadsheet);

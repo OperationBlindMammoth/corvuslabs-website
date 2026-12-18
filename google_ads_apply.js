@@ -1,6 +1,6 @@
 /**
  * Corvus Labs LLC (corvuslabs.org) - Google Ads GitHub Bridge & Applier (Step 2 of 2)
- * Last Updated: 2026-12-17 6:50 PM CST
+ * Last Updated: 2026-12-17 7:35 PM CST
  *
  * SCHEDULE IN GOOGLE ADS: Daily at ~7:00 PM
  *
@@ -11,7 +11,8 @@
  * each service's dedicated corvuslabs.org landing page.
  */
 
-const SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1GEOsuie1IAy2ePtARkIgfRboZa3_5w_HW4kgnDu0bOs"; // Optional logging sheet
+const SPREADSHEET_ID = "1GEOsuie1IAy2ePtARkIgfRboZa3_5w_HW4kgnDu0bOs"; // Optional logging sheet
+const SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/" + SPREADSHEET_ID + "/edit";
 const GITHUB_NEGATIVES_URL = "https://raw.githubusercontent.com/OperationBlindMammoth/corvuslabs-website/main/negatives.txt";
 const GITHUB_KEYWORDS_URL = "https://raw.githubusercontent.com/OperationBlindMammoth/corvuslabs-website/main/keywords.txt";
 const GITHUB_LOCATIONS_URL = "https://raw.githubusercontent.com/OperationBlindMammoth/corvuslabs-website/main/google_ads_locations.txt";
@@ -106,20 +107,30 @@ const AD_GROUP_CONFIGS = {
     ]
   },
   "Aerial Videography & FPV": {
-    cpc: 3.25,
+    cpc: 2.50,
     url: "https://corvuslabs.org/video",
     headlines: [
       "4K Drone Video & FPV Tours",
+      "Half-Day Video Shoot $300",
+      "Full-Day Video Shoot $600",
+      "Multi-Cam & Mic'd Up Audio",
+      "Action Sports & Event Video",
       "Indoor FPV Fly-Through Video",
       "Commercial Aerial Videography",
-      "Real Estate & Venue Drone",
+      "Combine Drone & Action Cams",
+      "Sync Your Phone & Camera Clips",
+      "Soccer, Motocross & Band Video",
+      "Construction & Venue Video",
       "Corvus Labs Drone Services",
       "Greater Houston & SE Texas",
+      "Raw Footage Within 24 Hours",
       "FAA Part 107 Certified"
     ],
     descriptions: [
-      "Cinematic 4K aerial video and immersive indoor FPV fly-through tours in Greater Houston.",
-      "Commercial real estate, construction progress, and event coverage. Request a quote."
+      "4K aerial & indoor FPV video from $300 half-day or $600 full-day. Raw clips in 24 hrs.",
+      "Pair drone footage with action cams, mic'd audio, or footage from your own cameras.",
+      "Sports, motocross, marching bands, construction, commercial venues & live events.",
+      "Custom editing quoted individually for audio sync, color grading & full video splicing."
     ]
   },
   "Vineyard Viticulture": {
@@ -173,13 +184,13 @@ const AD_GROUP_CONFIGS = {
       "Home Builder Drone Mapping",
       "5-Stage Slab Documentation",
       "Free First Drone Mission",
-      "$400/Flight Slab Package",
-      "$2,000 Full 5-Flight Package",
+      "Slab Package $400 Per Flight",
+      "Full 5-Flight Slab Plan $2,000",
       "Grading, Forms, Rebar & Pour",
       "Pre-Pour Rebar Drone Maps",
       "Pour-Day Aerial Video",
       "50% Off Adjacent Builder Lots",
-      "2D Map, 3D Model, DEM & DSM",
+      "2D Ortho Maps & 3D Models",
       "Files in 2 Business Days",
       "Wooded Lot LiDAR Available",
       "Spring & Huntsville Crews",
@@ -187,10 +198,10 @@ const AD_GROUP_CONFIGS = {
       "FAA Part 107 & $1M Insured"
     ],
     descriptions: [
-      "5-flight slab documentation: grading, formwork, rebar, pour video & cured slab. $2,000.",
-      "First photogrammetry mission is free. 2D map, 3D model, DEM & DSM in 2 business days.",
-      "Building side-by-side lots? Save 50% on each extra house flown in the same visit.",
-      "No travel fee within ~1 hr of Spring & Huntsville, TX. Book with 24 hours notice."
+      "5-flight slab package: grading, formwork, rebar, pour video, and cured slab for $2,000.",
+      "First photogrammetry mission is free. 2D map, 3D model, and elevation in 2 business days.",
+      "Building side-by-side lots? Save 50% on each extra house flown in the same site visit.",
+      "No travel fee within 1 hour of Spring & Huntsville, TX. Book with 24 hours notice."
     ]
   }
 };
@@ -199,9 +210,9 @@ function main() {
   Logger.log(">>> [7:00 PM] Starting Corvus Labs Google Ads GitHub Ingestion...");
 
   let spreadsheet = null;
-  if (SPREADSHEET_URL && SPREADSHEET_URL.indexOf("docs.google.com/spreadsheets") !== -1) {
+  if (SPREADSHEET_ID) {
     try {
-      spreadsheet = SpreadsheetApp.openByUrl(SPREADSHEET_URL);
+      spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
     } catch (e) {
       Logger.log("Notice: Spreadsheet open failed (" + e + "), proceeding with Google Ads updates directly.");
     }
@@ -264,6 +275,7 @@ function syncLocationsFromGitHub() {
     }
 
     let addedCount = 0;
+    let matchedCount = 0;
     const chunkSize = 40;
     for (let i = 0; i < canonicalNames.length; i += chunkSize) {
       const chunk = canonicalNames.slice(i, i + chunkSize);
@@ -277,20 +289,24 @@ function syncLocationsFromGitHub() {
         const rows = AdsApp.search(query);
         while (rows.hasNext()) {
           const row = rows.next();
-          const geoId = Number(row.geoTargetConstant.id);
-          const cname = row.geoTargetConstant.canonicalName;
-          if (geoId && !existingIds.has(geoId)) {
-            targetCampaign.addLocation(geoId);
-            existingIds.add(geoId);
-            addedCount++;
-            Logger.log(">>> Added targeted location: " + cname + " (" + geoId + ")");
+          const gtc = row.geoTargetConstant || row.geo_target_constant || {};
+          const geoId = Number(gtc.id);
+          const cname = gtc.canonicalName || gtc.canonical_name || "";
+          if (geoId) {
+            matchedCount++;
+            if (!existingIds.has(geoId)) {
+              targetCampaign.addLocation(geoId);
+              existingIds.add(geoId);
+              addedCount++;
+              Logger.log(">>> Added targeted location: " + cname + " (" + geoId + ")");
+            }
           }
         }
       } catch (qErr) {
         Logger.log("Notice querying geo_target_constant chunk: " + qErr);
       }
     }
-    Logger.log(">>> Location sync complete: " + addedCount + " new locations added to " + targetCampaign.getName());
+    Logger.log(">>> Location sync complete: matched " + matchedCount + "/" + canonicalNames.length + " locations; " + addedCount + " new locations added to " + targetCampaign.getName());
   } catch (err) {
     Logger.log("Notice syncing locations from GitHub: " + err);
   }
@@ -641,7 +657,8 @@ function syncResponsiveSearchAd(adGroup, adGroupName, config) {
         .build();
       const succeeded = !op || typeof op.isSuccessful !== "function" || op.isSuccessful();
       if (!succeeded) {
-        Logger.log("Warning: New RSA build failed for " + adGroupName + "; keeping existing RSA active.");
+        const errDetails = (op && typeof op.getErrors === "function") ? op.getErrors().join(" | ") : "unknown error";
+        Logger.log("Warning: New RSA build failed for " + adGroupName + " (" + errDetails + "); keeping existing RSA active.");
         return;
       }
       Logger.log(">>> Created/updated dedicated RSA ad for " + adGroupName + " -> " + config.url);

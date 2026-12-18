@@ -15,7 +15,7 @@
  * 4. 'Active_Keywords'     - Status and metrics of all bidding keywords
  */
 
-const SPREADSHEET_URL = "PASTE_YOUR_GOOGLE_SHEET_URL_HERE";
+const SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1GEOsuie1IAy2ePtARkIgfRboZa3_5w_HW4kgnDu0bOs";
 
 function main() {
   if (!SPREADSHEET_URL || SPREADSHEET_URL.indexOf("docs.google.com/spreadsheets") === -1) {
@@ -53,15 +53,20 @@ function exportCampaignPerformance(ss) {
   const rows = AdsApp.search(query);
   while (rows.hasNext()) {
     const row = rows.next();
+    const impressions = Number(row.metrics.impressions || 0);
+    const clicks = Number(row.metrics.clicks || 0);
+    const ctrPct = impressions > 0 ? (Number(row.metrics.ctr || 0) * 100).toFixed(2) + "%" : "0.00%";
+    const avgCpc = clicks > 0 ? (Number(row.metrics.averageCpc || 0) / 1000000).toFixed(2) : "0.00";
+    const totalCost = (Number(row.metrics.costMicros || 0) / 1000000).toFixed(2);
     sheet.appendRow([
       row.campaign.name,
       row.campaign.status,
-      row.metrics.impressions,
-      row.metrics.clicks,
-      (row.metrics.ctr * 100).toFixed(2) + "%",
-      (row.metrics.averageCpc / 1000000).toFixed(2),
-      (row.metrics.costMicros / 1000000).toFixed(2),
-      row.metrics.conversions,
+      impressions,
+      clicks,
+      ctrPct,
+      avgCpc,
+      totalCost,
+      Number(row.metrics.conversions || 0),
       Number(row.metrics.conversionsValue || 0).toFixed(2)
     ]);
   }
@@ -88,15 +93,20 @@ function exportDailyPerformance(ss) {
   const rows = AdsApp.search(query);
   while (rows.hasNext()) {
     const row = rows.next();
+    const impressions = Number(row.metrics.impressions || 0);
+    const clicks = Number(row.metrics.clicks || 0);
+    const ctrPct = impressions > 0 ? (Number(row.metrics.ctr || 0) * 100).toFixed(2) + "%" : "0.00%";
+    const avgCpc = clicks > 0 ? (Number(row.metrics.averageCpc || 0) / 1000000).toFixed(2) : "0.00";
+    const cost = (Number(row.metrics.costMicros || 0) / 1000000).toFixed(2);
     sheet.appendRow([
       row.segments.date,
       row.campaign.name,
-      row.metrics.impressions,
-      row.metrics.clicks,
-      (row.metrics.ctr * 100).toFixed(2) + "%",
-      (row.metrics.averageCpc / 1000000).toFixed(2),
-      (row.metrics.costMicros / 1000000).toFixed(2),
-      row.metrics.conversions,
+      impressions,
+      clicks,
+      ctrPct,
+      avgCpc,
+      cost,
+      Number(row.metrics.conversions || 0),
       Number(row.metrics.conversionsValue || 0).toFixed(2)
     ]);
   }
@@ -123,15 +133,18 @@ function exportSearchTerms(ss) {
   const rows = AdsApp.search(query);
   while (rows.hasNext()) {
     const row = rows.next();
+    const clicks = Number(row.metrics.clicks || 0);
+    const avgCpc = clicks > 0 ? (Number(row.metrics.averageCpc || 0) / 1000000).toFixed(2) : "0.00";
+    const totalCost = (Number(row.metrics.costMicros || 0) / 1000000).toFixed(2);
     sheet.appendRow([
       row.adGroup.name,
       row.searchTermView.searchTerm,
       row.segments.searchTermMatchType,
-      row.metrics.impressions,
-      row.metrics.clicks,
-      (row.metrics.averageCpc / 1000000).toFixed(2),
-      (row.metrics.costMicros / 1000000).toFixed(2),
-      row.metrics.conversions
+      Number(row.metrics.impressions || 0),
+      clicks,
+      avgCpc,
+      totalCost,
+      Number(row.metrics.conversions || 0)
     ]);
   }
 }
@@ -158,16 +171,19 @@ function exportKeywords(ss) {
   const rows = AdsApp.search(query);
   while (rows.hasNext()) {
     const row = rows.next();
+    const clicks = Number(row.metrics.clicks || 0);
+    const avgCpc = clicks > 0 ? (Number(row.metrics.averageCpc || 0) / 1000000).toFixed(2) : "0.00";
+    const totalCost = (Number(row.metrics.costMicros || 0) / 1000000).toFixed(2);
     sheet.appendRow([
       row.adGroup.name,
       row.adGroupCriterion.keyword.text,
       row.adGroupCriterion.keyword.matchType,
       row.adGroupCriterion.status,
-      row.metrics.impressions,
-      row.metrics.clicks,
-      (row.metrics.averageCpc / 1000000).toFixed(2),
-      (row.metrics.costMicros / 1000000).toFixed(2),
-      row.metrics.conversions
+      Number(row.metrics.impressions || 0),
+      clicks,
+      avgCpc,
+      totalCost,
+      Number(row.metrics.conversions || 0)
     ]);
   }
 }

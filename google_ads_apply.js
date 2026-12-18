@@ -1,18 +1,20 @@
 /**
  * Corvus Labs LLC (corvuslabs.org) - Google Ads GitHub Bridge & Applier (Step 2 of 2)
- * Last Updated: 2026-12-17 6:25 PM CST
+ * Last Updated: 2026-12-17 6:50 PM CST
  *
  * SCHEDULE IN GOOGLE ADS: Daily at ~7:00 PM
  *
  * PURPOSE:
- * Fetches negatives.txt and keywords.txt from GitHub (OperationBlindMammoth/corvuslabs-website)
- * and applies them to your live Google Ads Search campaigns, creating dedicated Ad Groups
- * and Responsive Search Ads pointing to each service's dedicated corvuslabs.org landing page.
+ * Fetches google_ads_locations.txt, negatives.txt, and keywords.txt from GitHub
+ * (OperationBlindMammoth/corvuslabs-website) and applies them to your live Google Ads
+ * Search campaigns, creating dedicated Ad Groups and Responsive Search Ads pointing to
+ * each service's dedicated corvuslabs.org landing page.
  */
 
 const SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1GEOsuie1IAy2ePtARkIgfRboZa3_5w_HW4kgnDu0bOs"; // Optional logging sheet
 const GITHUB_NEGATIVES_URL = "https://raw.githubusercontent.com/OperationBlindMammoth/corvuslabs-website/main/negatives.txt";
 const GITHUB_KEYWORDS_URL = "https://raw.githubusercontent.com/OperationBlindMammoth/corvuslabs-website/main/keywords.txt";
+const GITHUB_LOCATIONS_URL = "https://raw.githubusercontent.com/OperationBlindMammoth/corvuslabs-website/main/google_ads_locations.txt";
 
 // Optional: set a floor (e.g. 30.00) or leave null to never touch your campaign daily budget
 const MIN_DAILY_BUDGET = null;
@@ -66,7 +68,7 @@ const AD_GROUP_CONFIGS = {
     ],
     descriptions: [
       "Radiometric thermal imaging to detect roof moisture, heat loss, and electrical faults.",
-      "Survey-grade aerial infrared imaging across Greater Houston & SE Texas. Request a quote."
+      "Calibrated aerial infrared imaging across Greater Houston & SE Texas. Request a quote."
     ]
   },
   "Multispectral Ag": {
@@ -91,7 +93,7 @@ const AD_GROUP_CONFIGS = {
     url: "https://corvuslabs.org/inspection",
     headlines: [
       "Commercial Drone Inspection",
-      "Aerial Roof & Tower Surveys",
+      "Roof & Tower Drone Audits",
       "Infrastructure Drone Audits",
       "Greater Houston & SE Texas",
       "Corvus Labs Drone Services",
@@ -163,6 +165,33 @@ const AD_GROUP_CONFIGS = {
       "Know what is standing before you talk to a logger. A whole-tract inventory, not a sample.",
       "Serving tracts within 100 miles of Huntsville. Farther? You pay only the extra miles."
     ]
+  },
+  "Home Builders": {
+    cpc: 4.25,
+    url: "https://corvuslabs.org/homebuilders",
+    headlines: [
+      "Home Builder Drone Mapping",
+      "5-Stage Slab Documentation",
+      "Free First Drone Mission",
+      "$400/Flight Slab Package",
+      "$2,000 Full 5-Flight Package",
+      "Grading, Forms, Rebar & Pour",
+      "Pre-Pour Rebar Drone Maps",
+      "Pour-Day Aerial Video",
+      "50% Off Adjacent Builder Lots",
+      "2D Map, 3D Model, DEM & DSM",
+      "Files in 2 Business Days",
+      "Wooded Lot LiDAR Available",
+      "Spring & Huntsville Crews",
+      "Greater Houston & SE Texas",
+      "FAA Part 107 & $1M Insured"
+    ],
+    descriptions: [
+      "5-flight slab documentation: grading, formwork, rebar, pour video & cured slab. $2,000.",
+      "First photogrammetry mission is free. 2D map, 3D model, DEM & DSM in 2 business days.",
+      "Building side-by-side lots? Save 50% on each extra house flown in the same visit.",
+      "No travel fee within ~1 hr of Spring & Huntsville, TX. Book with 24 hours notice."
+    ]
   }
 };
 
@@ -178,10 +207,109 @@ function main() {
     }
   }
 
+  syncLocationsFromGitHub();
   syncNegativeKeywordsFromGitHub(spreadsheet);
   syncPositiveKeywordsFromGitHub(spreadsheet);
 
   Logger.log(">>> [7:00 PM] GitHub sync finished successfully!");
+}
+
+function findTargetSearchCampaign() {
+  let targetCampaign = null;
+  const campaigns = AdsApp.campaigns()
+    .withCondition("Status = ENABLED")
+    .withCondition("AdvertisingChannelType = SEARCH")
+    .get();
+  while (campaigns.hasNext()) {
+    const camp = campaigns.next();
+    const lower = camp.getName().toLowerCase();
+    if (lower.includes("corvus") || lower.includes("lidar") || lower.includes("search")) {
+      targetCampaign = camp;
+      break;
+    }
+  }
+  if (!targetCampaign) {
+    const fallback = AdsApp.campaigns()
+      .withCondition("Status = ENABLED")
+      .withCondition("AdvertisingChannelType = SEARCH")
+      .get();
+    if (fallback.hasNext()) targetCampaign = fallback.next();
+  }
+  return targetCampaign;
+}
+
+function syncLocationsFromGitHub() {
+  try {
+    const response = UrlFetchApp.fetch(GITHUB_LOCATIONS_URL, { muteHttpExceptions: true });
+    if (response.getResponseCode() !== 200) {
+      Logger.log("Error fetching google_ads_locations.txt from GitHub: HTTP " + response.getResponseCode());
+      return;
+    }
+    const targetCampaign = findTargetSearchCampaign();
+    if (!targetCampaign) return;
+
+    const lines = response.getContentText().split("\n");
+    const canonicalNames = [];
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line || line.startsWith("#")) continue;
+      canonicalNames.push(line.replace(/,\s*/g, ",") + ",United States");
+    }
+    if (!canonicalNames.length) return;
+
+    const existingIds = new Set();
+    const locIter = targetCampaign.targeting().targetedLocations().get();
+    while (locIter.hasNext()) {
+      existingIds.add(Number(locIter.next().getId()));
+    }
+
+    let addedCount = 0;
+    const chunkSize = 40;
+    for (let i = 0; i < canonicalNames.length; i += chunkSize) {
+      const chunk = canonicalNames.slice(i, i + chunkSize);
+      const inClause = chunk.map(function (n) { return "'" + n.replace(/'/g, "\\'") + "'"; }).join(", ");
+      const query =
+        "SELECT geo_target_constant.id, geo_target_constant.canonical_name " +
+        "FROM geo_target_constant " +
+        "WHERE geo_target_constant.canonical_name IN (" + inClause + ") " +
+        "AND geo_target_constant.status = 'ENABLED'";
+      try {
+        const rows = AdsApp.search(query);
+        while (rows.hasNext()) {
+          const row = rows.next();
+          const geoId = Number(row.geoTargetConstant.id);
+          const cname = row.geoTargetConstant.canonicalName;
+          if (geoId && !existingIds.has(geoId)) {
+            targetCampaign.addLocation(geoId);
+            existingIds.add(geoId);
+            addedCount++;
+            Logger.log(">>> Added targeted location: " + cname + " (" + geoId + ")");
+          }
+        }
+      } catch (qErr) {
+        Logger.log("Notice querying geo_target_constant chunk: " + qErr);
+      }
+    }
+    Logger.log(">>> Location sync complete: " + addedCount + " new locations added to " + targetCampaign.getName());
+  } catch (err) {
+    Logger.log("Notice syncing locations from GitHub: " + err);
+  }
+}
+
+function parseKeywordSpec(rawLine) {
+  const trimmed = rawLine.trim();
+  if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+    return { matchType: "EXACT", text: trimmed.slice(1, -1).trim().toLowerCase() };
+  }
+  if (trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    return { matchType: "PHRASE", text: trimmed.slice(1, -1).trim().toLowerCase() };
+  }
+  return { matchType: "BROAD", text: trimmed.toLowerCase() };
+}
+
+function normalizeAdsKeywordKey(matchType, rawText) {
+  const cleanText = String(rawText || "").replace(/^["\[]|["\]]$/g, "").trim().toLowerCase();
+  return String(matchType || "BROAD").toUpperCase() + ":" + cleanText;
 }
 
 function syncNegativeKeywordsFromGitHub(ss) {
@@ -201,16 +329,23 @@ function syncNegativeKeywordsFromGitHub(ss) {
     }
     const lines = response.getContentText().split("\n");
 
-    const campaigns = AdsApp.campaigns().withCondition("Status = ENABLED").get();
+    const campaigns = AdsApp.campaigns()
+      .withCondition("Status = ENABLED")
+      .withCondition("AdvertisingChannelType = SEARCH")
+      .get();
     const activeCampaigns = [];
     while (campaigns.hasNext()) {
       activeCampaigns.push(campaigns.next());
     }
 
+    const desiredNegativeKeys = new Set();
     let count = 0;
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i].trim();
       if (!line || line.startsWith("#")) continue;
+
+      const parsed = parseKeywordSpec(line);
+      desiredNegativeKeys.add(normalizeAdsKeywordKey(parsed.matchType, parsed.text));
 
       for (let c = 0; c < activeCampaigns.length; c++) {
         try {
@@ -224,7 +359,25 @@ function syncNegativeKeywordsFromGitHub(ss) {
       }
       count++;
     }
-    Logger.log(">>> Synced " + count + " negative keywords across " + activeCampaigns.length + " active campaigns.");
+
+    let removedCount = 0;
+    for (let c = 0; c < activeCampaigns.length; c++) {
+      try {
+        const negIter = activeCampaigns[c].negativeKeywords().get();
+        while (negIter.hasNext()) {
+          const negKw = negIter.next();
+          const key = normalizeAdsKeywordKey(negKw.getMatchType(), negKw.getText());
+          if (!desiredNegativeKeys.has(key)) {
+            Logger.log(">>> Removing stale negative keyword from " + activeCampaigns[c].getName() + ": " + key);
+            negKw.remove();
+            removedCount++;
+          }
+        }
+      } catch (remErr) {
+        Logger.log("Notice checking stale negatives on campaign: " + remErr);
+      }
+    }
+    Logger.log(">>> Synced " + count + " negative keywords (removed " + removedCount + " stale negatives) across " + activeCampaigns.length + " active Search campaigns.");
   } catch (err) {
     Logger.log("Error syncing negatives from GitHub: " + err);
   }
@@ -247,26 +400,7 @@ function syncPositiveKeywordsFromGitHub(ss) {
     }
     const lines = response.getContentText().split("\n");
 
-    let targetCampaign = null;
-    const campaigns = AdsApp.campaigns()
-      .withCondition("Status = ENABLED")
-      .withCondition("AdvertisingChannelType = SEARCH")
-      .get();
-    while (campaigns.hasNext()) {
-      const camp = campaigns.next();
-      const lower = camp.getName().toLowerCase();
-      if (lower.includes("corvus") || lower.includes("lidar") || lower.includes("search")) {
-        targetCampaign = camp;
-        break;
-      }
-    }
-    if (!targetCampaign) {
-      const fallback = AdsApp.campaigns()
-        .withCondition("Status = ENABLED")
-        .withCondition("AdvertisingChannelType = SEARCH")
-        .get();
-      if (fallback.hasNext()) targetCampaign = fallback.next();
-    }
+    const targetCampaign = findTargetSearchCampaign();
 
     if (!targetCampaign) {
       Logger.log("No enabled SEARCH campaign found (Performance Max does not support Ad Groups/Keywords). Create a Search campaign to sync keywords.txt.");
@@ -289,6 +423,8 @@ function syncPositiveKeywordsFromGitHub(ss) {
     let currentAdGroupName = "General LiDAR";
     let count = 0;
     const touchedAdGroups = new Set();
+    const adGroupCache = {};
+    const desiredKeywordsByAdGroup = {};
 
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i].trim();
@@ -301,10 +437,18 @@ function syncPositiveKeywordsFromGitHub(ss) {
       if (line.startsWith("#")) continue;
 
       const adGroupConfig = AD_GROUP_CONFIGS[currentAdGroupName] || { cpc: 4.00 };
-      const adGroup = getOrCreateAdGroup(targetCampaign, currentAdGroupName, adGroupConfig);
+      if (!Object.prototype.hasOwnProperty.call(adGroupCache, currentAdGroupName)) {
+        adGroupCache[currentAdGroupName] = getOrCreateAdGroup(targetCampaign, currentAdGroupName, adGroupConfig);
+      }
+      const adGroup = adGroupCache[currentAdGroupName];
       if (!adGroup) continue;
 
       touchedAdGroups.add(currentAdGroupName);
+      if (!desiredKeywordsByAdGroup[currentAdGroupName]) {
+        desiredKeywordsByAdGroup[currentAdGroupName] = new Set();
+      }
+      const parsedKw = parseKeywordSpec(line);
+      desiredKeywordsByAdGroup[currentAdGroupName].add(normalizeAdsKeywordKey(parsedKw.matchType, parsedKw.text));
 
       try {
         const kwBuilder = adGroup.newKeywordBuilder().withText(line);
@@ -314,7 +458,7 @@ function syncPositiveKeywordsFromGitHub(ss) {
         kwBuilder.build();
 
         if (sheet) {
-          sheet.appendRow([line, currentAdGroupName, "Successfully Added", new Date().toLocaleDateString()]);
+          sheet.appendRow([line, currentAdGroupName, "Active / Synced", new Date().toLocaleDateString()]);
         }
         count++;
       } catch (err) {
@@ -324,14 +468,37 @@ function syncPositiveKeywordsFromGitHub(ss) {
       }
     }
 
+    let pausedKwCount = 0;
     for (const agName of touchedAdGroups) {
       const agConfig = AD_GROUP_CONFIGS[agName];
+      const adGroup = adGroupCache[agName];
+      if (adGroup && agConfig && agConfig.url) {
+        syncResponsiveSearchAd(adGroup, agName, agConfig);
+      }
+      if (adGroup && desiredKeywordsByAdGroup[agName]) {
+        pausedKwCount += pauseRemovedKeywordsInAdGroup(adGroup, agName, desiredKeywordsByAdGroup[agName], sheet);
+      }
       if (agConfig && agConfig.cpc) {
         alignKeywordBids(targetCampaign, agName, agConfig.cpc);
       }
     }
 
-    Logger.log(">>> Processed " + count + " target keywords into " + targetCampaign.getName());
+    // Pause orphaned default starter Ad Group ("Ad group 1") if present so stale ads cannot serve
+    try {
+      const orphanIter = targetCampaign.adGroups()
+        .withCondition("Name = 'Ad group 1'")
+        .withCondition("Status = ENABLED")
+        .get();
+      while (orphanIter.hasNext()) {
+        const orphanAg = orphanIter.next();
+        orphanAg.pause();
+        Logger.log(">>> Paused orphaned starter ad group: " + orphanAg.getName());
+      }
+    } catch (oErr) {
+      Logger.log("Notice checking orphaned starter ad group: " + oErr);
+    }
+
+    Logger.log(">>> Processed " + count + " target keywords (paused " + pausedKwCount + " stale/broad keywords) into " + targetCampaign.getName());
   } catch (err) {
     Logger.log("Error syncing target keywords from GitHub: " + err);
   }
@@ -386,6 +553,108 @@ function alignKeywordBids(campaign, adGroupName, targetCpc) {
   }
 }
 
+function pauseRemovedKeywordsInAdGroup(adGroup, adGroupName, desiredKeys, sheet) {
+  let paused = 0;
+  try {
+    const kwIter = adGroup.keywords().withCondition("Status = ENABLED").get();
+    while (kwIter.hasNext()) {
+      const kw = kwIter.next();
+      const key = normalizeAdsKeywordKey(kw.getMatchType(), kw.getText());
+      if (!desiredKeys.has(key)) {
+        kw.pause();
+        paused++;
+        Logger.log(">>> Paused stale keyword in " + adGroupName + ": " + key);
+        if (sheet) {
+          sheet.appendRow([key, adGroupName, "Paused (Removed from keywords.txt)", new Date().toLocaleDateString()]);
+        }
+      }
+    }
+  } catch (err) {
+    Logger.log("Notice checking stale keywords in " + adGroupName + ": " + err);
+  }
+  return paused;
+}
+
+function extractAssetTexts(assets) {
+  if (!assets || !assets.length) return [];
+  const out = [];
+  for (let i = 0; i < assets.length; i++) {
+    const item = assets[i];
+    const txt = typeof item === "string" ? item : (item && typeof item.text === "string" ? item.text : "");
+    if (txt) out.push(txt.trim());
+  }
+  return out.sort();
+}
+
+function rsaMatchesConfig(ad, config) {
+  try {
+    const finalUrl = (ad.urls() && typeof ad.urls().getFinalUrl === "function") ? (ad.urls().getFinalUrl() || "") : "";
+    if (finalUrl.replace(/\/+$/, "") !== String(config.url || "").replace(/\/+$/, "")) {
+      return false;
+    }
+    const rsa = (ad.asType && typeof ad.asType === "function") ? ad.asType().responsiveSearchAd() : null;
+    if (!rsa) return true;
+    const liveHeadlines = extractAssetTexts(rsa.getHeadlines());
+    const liveDescriptions = extractAssetTexts(rsa.getDescriptions());
+    const cfgHeadlines = extractAssetTexts(config.headlines);
+    const cfgDescriptions = extractAssetTexts(config.descriptions);
+    if (liveHeadlines.length !== cfgHeadlines.length || liveDescriptions.length !== cfgDescriptions.length) {
+      return false;
+    }
+    for (let i = 0; i < cfgHeadlines.length; i++) {
+      if (liveHeadlines[i] !== cfgHeadlines[i]) return false;
+    }
+    for (let i = 0; i < cfgDescriptions.length; i++) {
+      if (liveDescriptions[i] !== cfgDescriptions[i]) return false;
+    }
+    return true;
+  } catch (e) {
+    return true;
+  }
+}
+
+function syncResponsiveSearchAd(adGroup, adGroupName, config) {
+  if (!adGroup || !config || !config.url) return;
+  try {
+    const adsIterator = adGroup.ads()
+      .withCondition("Type = RESPONSIVE_SEARCH_AD")
+      .withCondition("Status = ENABLED")
+      .get();
+    const existingAds = [];
+    let hasExactMatch = false;
+    while (adsIterator.hasNext()) {
+      const ad = adsIterator.next();
+      if (!hasExactMatch && rsaMatchesConfig(ad, config)) {
+        hasExactMatch = true;
+      } else {
+        existingAds.push(ad);
+      }
+    }
+    if (hasExactMatch && existingAds.length === 0) {
+      return;
+    }
+    if (!hasExactMatch) {
+      const op = adGroup.newAd().responsiveSearchAdBuilder()
+        .withFinalUrl(config.url)
+        .withHeadlines(config.headlines)
+        .withDescriptions(config.descriptions)
+        .build();
+      const succeeded = !op || typeof op.isSuccessful !== "function" || op.isSuccessful();
+      if (!succeeded) {
+        Logger.log("Warning: New RSA build failed for " + adGroupName + "; keeping existing RSA active.");
+        return;
+      }
+      Logger.log(">>> Created/updated dedicated RSA ad for " + adGroupName + " -> " + config.url);
+    }
+    for (let i = 0; i < existingAds.length; i++) {
+      existingAds[i].pause();
+      Logger.log(">>> Paused outdated RSA in " + adGroupName);
+    }
+  } catch (adErr) {
+    Logger.log("Notice syncing RSA for " + adGroupName + ": " + adErr);
+  }
+}
+
 function getOrCreateAdGroup(campaign, adGroupName, config) {
   const cpc = (config && config.cpc) ? config.cpc : 4.00;
   const agIterator = campaign.adGroups().withCondition("Name = '" + adGroupName + "'").get();
@@ -404,22 +673,6 @@ function getOrCreateAdGroup(campaign, adGroupName, config) {
     const builder = campaign.newAdGroupBuilder().withName(adGroupName).withCpc(cpc);
     const operation = builder.build();
     const newAdGroup = (typeof operation.getResult === "function") ? operation.getResult() : operation;
-
-    if (newAdGroup && config && config.url) {
-      try {
-        const adsIterator = newAdGroup.ads().withCondition("Type = RESPONSIVE_SEARCH_AD").withCondition("Status = ENABLED").get();
-        if (!adsIterator.hasNext()) {
-          newAdGroup.newAd().responsiveSearchAdBuilder()
-            .withFinalUrl(config.url)
-            .withHeadlines(config.headlines)
-            .withDescriptions(config.descriptions)
-            .build();
-          Logger.log(">>> Created dedicated RSA ad for " + adGroupName + " -> " + config.url);
-        }
-      } catch (adErr) {
-        Logger.log("Notice creating starter RSA for " + adGroupName + ": " + adErr);
-      }
-    }
     return newAdGroup;
   } catch (e) {
     Logger.log("Error creating ad group " + adGroupName + ": " + e);

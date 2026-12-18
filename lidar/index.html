@@ -10,7 +10,7 @@
     <title>Drone LiDAR Terrain &amp; Elevation Mapping | Texas &amp; Western Louisiana</title>
     <meta name="description" content="Drone LiDAR mapping in Texas &amp; Western Louisiana: classified LAZ, DEM, contours, QA report. NAD83(2011)/NAVD88. $15/acre package, $2,250 minimum.">
     <meta name="keywords"
-        content="LiDAR drone services Texas, drone LiDAR mapping Houston, aerial LiDAR survey Texas, Western Louisiana LiDAR, DJI Zenmuse L3, bare-earth DEM, classified point cloud LAZ, topographic contours DXF, Spring TX drone LiDAR">
+        content="LiDAR drone services Texas, drone LiDAR mapping Houston, aerial LiDAR mapping Texas, Western Louisiana LiDAR, DJI Zenmuse L3, bare-earth DEM, classified point cloud LAZ, topographic contours DXF, Spring TX drone LiDAR">
     <link rel="canonical" href="https://corvuslabs.org/lidar">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.ico">
@@ -40,7 +40,7 @@
       "@type": "ProfessionalService",
       "@id": "https://corvuslabs.org/#organization",
       "name": "Corvus Labs LLC",
-      "url": "https://corvuslabs.org/lidar",
+      "url": "https://corvuslabs.org/",
       "telephone": "+1-302-601-1586",
       "email": "curtis@corvuslabs.org",
       "logo": "https://corvuslabs.org/favicon.png",
@@ -118,7 +118,7 @@
         "@id": "https://corvuslabs.org/#organization"
       },
       "serviceType": "Aerial LiDAR Mapping",
-      "description": "Drone LiDAR terrain and elevation mapping with 250+ pts/m² density and up to 16 returns per pulse. Classified point cloud, bare-earth DEM, CAD contours and QA report, controlled to NAD83(2011) / NAVD88.",
+      "description": "Drone LiDAR terrain and elevation mapping with 23+ pts/sq ft density and up to 16 returns per pulse. Classified point cloud, bare-earth DEM, CAD contours and QA report, controlled to NAD83(2011) / NAVD88.",
       "offers": {
         "@type": "Offer",
         "name": "Promotional Aerial LiDAR Package",
@@ -290,7 +290,7 @@
                         <div class="pricing-title-group">
                             <span class="badge">Promotional package</span>
                             <h3>Aerial LiDAR Package</h3>
-                            <p>250+ pts/m² density. Classified LAZ, DEM, contours and QA report.</p>
+                            <p>23+ pts/sq ft density. Classified LAZ, DEM, contours and QA report.</p>
                         </div>
                         <div class="price-badge-box">
                             <div class="price-val">$15 <span>/ acre</span></div>
@@ -357,7 +357,7 @@
                 <div class="metric-label">RMSEz, example project checkpoints</div>
             </div>
             <div class="metric-card">
-                <div class="metric-val">250+ pts/m²</div>
+                <div class="metric-val">23+ pts/sq ft</div>
                 <div class="metric-label">Point density</div>
             </div>
             <div class="metric-card">
@@ -431,7 +431,7 @@
                 </div>
                 <span class="service-format">LAZ</span>
                 <h3>Classified Point Cloud</h3>
-                <p>250+ pts/m², up to 16 returns per pulse. ASPRS classes for ground, vegetation and other.</p>
+                <p>23+ pts/sq ft, up to 16 returns per pulse. ASPRS classes for ground, vegetation and other.</p>
             </div>
 
             <div class="service-card glass-panel">
@@ -837,23 +837,34 @@
                         <input type="text" id="input_8" name="q8_name" data-field-key="name" class="jf-input" placeholder="Your name" required aria-required="true" />
                     </div>
 
-                    <div class="jf-field">
-                        <label class="jf-label" for="input_9">Job title</label>
-                        <input type="text" id="input_9" name="q9_jobTitle" data-field-key="jobTitle" class="jf-input"
-                            placeholder="e.g. Project Manager, Civil Engineer" />
+                    <div class="jf-row">
+                        <div class="jf-field">
+                            <label class="jf-label" for="input_9">Job title</label>
+                            <input type="text" id="input_9" name="q9_jobTitle" data-field-key="jobTitle" class="jf-input"
+                                placeholder="e.g. Project Manager, Civil Engineer" />
+                        </div>
+
+                        <div class="jf-field">
+                            <label class="jf-label" for="input_11">Company</label>
+                            <input type="text" id="input_11" name="q11_company" data-field-key="company" class="jf-input"
+                                placeholder="Company or organization" />
+                        </div>
                     </div>
 
-                    <div class="jf-field">
-                        <label class="jf-label" for="input_11">Company</label>
-                        <input type="text" id="input_11" name="q11_company" data-field-key="company" class="jf-input"
-                            placeholder="Company or organization" />
-                    </div>
+                    <div class="jf-row">
+                        <div class="jf-field">
+                            <label class="jf-label" for="lidar_email">Email <span class="jf-req" aria-hidden="true">*</span></label>
+                            <input type="email" id="lidar_email" name="lidarEmailHelper" data-field-key="email" class="jf-input"
+                                placeholder="you@company.com" autocomplete="email" required aria-required="true" />
+                        </div>
 
-                    <div class="jf-field">
-                        <label class="jf-label" for="input_12">Phone or email <span class="jf-req" aria-hidden="true">*</span></label>
-                        <input type="text" id="input_12" name="q12_phoneNumber" data-field-key="contact" class="jf-input"
-                            placeholder="Phone or email" required aria-required="true" />
+                        <div class="jf-field">
+                            <label class="jf-label" for="lidar_phone">Phone (optional)</label>
+                            <input type="tel" id="lidar_phone" name="lidarPhoneHelper" data-field-key="phone" class="jf-input"
+                                placeholder="(713) 555-0199" autocomplete="tel" />
+                        </div>
                     </div>
+                    <input type="hidden" id="input_12" name="q12_phoneNumber" data-field-key="contact" value="" />
 
                     <div class="jf-field">
                         <label class="jf-label" for="input_4">Project location <span class="jf-req" aria-hidden="true">*</span></label>

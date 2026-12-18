@@ -140,7 +140,6 @@
 "dji agras mapping"
 "variable rate drone mapping"
 "texas ag drone"
-"multispectral drone mapping"
 "ndvi crop health drone"
 "precision ag drone mapping"
 
@@ -223,4 +222,29 @@
 "pine plantation inventory"
 "timber stand inventory"
 "tree inventory acreage"
+
+# ========================================================
+# AD_GROUP: Home Builders
+# Destination: https://corvuslabs.org/homebuilders
+# ========================================================
+"home builder drone"
+"homebuilder drone"
+"drone for home builders"
+"home builder drone mapping"
+"homebuilder drone photography"
+"residential construction drone"
+"foundation drone inspection"
+"slab drone documentation"
+"concrete pour drone video"
+"pre pour drone documentation"
+"rebar drone mapping"
+"subdivision drone mapping"
+"subdivision construction drone"
+"residential builder drone services"
+"construction progress drone houston"
+"construction progress drone texas"
+"home builder aerial progress"
+"lot grading drone mapping"
+"custom home builder drone"
+"new home construction drone"
 

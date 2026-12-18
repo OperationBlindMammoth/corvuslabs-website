@@ -193,7 +193,11 @@
       if (travelLineRow) travelLineRow.hidden = true;
       if (totalValEl) totalValEl.textContent = "—";
       if (perAcreEl) perAcreEl.textContent = "";
-      setStateBox(acreageStateBox, raw === "" ? "Enter your acreage as a number, like 240." : "Enter your acreage as a number, like 240.", "warn");
+      setStateBox(
+        acreageStateBox,
+        raw === "" ? "Enter your acreage as a number, like 240." : "Enter a positive acreage greater than zero, like 240.",
+        "warn"
+      );
     } else if (res.isCustomAcreage) {
       if (lidarLineVal) lidarLineVal.textContent = "Custom quote";
       if (travelLineRow) travelLineRow.hidden = !(res.distanceMiles !== null && (res.travelFee > 0 || res.customTravel));
@@ -332,7 +336,8 @@
         var place = a.city || a.town || a.village || a.hamlet || "";
         var county = a.county || "";
         var st = a.state || "";
-        var parts = [place, county, st === "Texas" ? "TX" : st].filter(Boolean);
+        var stAbbr = st === "Texas" ? "TX" : (st === "Louisiana" ? "LA" : st);
+        var parts = [place, county, stAbbr].filter(Boolean);
         if (parts.length) {
           state.pinLabel = parts.join(", ");
           if (state.lastResult) syncFormFields(state.lastResult);
@@ -345,7 +350,7 @@
     if (!searchInput) return;
     var q = searchInput.value.trim();
     if (!q) return;
-    var queryWithState = /,\s*(tx|texas|la|louisiana)/i.test(q) ? q : q + ", Texas";
+    var queryWithState = /\b(tx|texas|la|louisiana)\b/i.test(q) ? q : q + ", Texas";
     if (searchStatus) searchStatus.textContent = "Searching…";
 
     fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=" + encodeURIComponent(queryWithState))
@@ -405,6 +410,7 @@
     if (requestBtn) {
       requestBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
     }
+    window.dispatchEvent(new Event("scroll"));
     if (isOpen && shouldFocus && nameInput && typeof nameInput.focus === "function") {
       window.setTimeout(function () {
         try { nameInput.focus({ preventScroll: true }); } catch (e) { nameInput.focus(); }
@@ -477,10 +483,8 @@
         summaryLines.push("Estimated total: " + hiddenTotal.value);
       }
       if (summaryLines.length) {
+        form.setAttribute("data-original-details", userNote);
         formDetailsTextarea.value = (userNote ? userNote + "\n\n" : "") + "--- Timber Estimator Summary ---\n" + summaryLines.join("\n");
-        window.setTimeout(function () {
-          formDetailsTextarea.value = userNote;
-        }, 0);
       }
     }, true);
   }

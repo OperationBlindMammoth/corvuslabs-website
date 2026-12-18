@@ -476,6 +476,19 @@
             margin-bottom: 20px;
         }
 
+        .jf-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 560px) {
+            .jf-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
         .jf-label {
             display: block;
             margin-bottom: 8px;

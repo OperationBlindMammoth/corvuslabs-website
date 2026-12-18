@@ -6,7 +6,7 @@
  * 2. In Google Ads, create a "Submit lead form" website conversion action and copy:
  *      - Your Google Ads tag ID (AW-XXXXXXXXXX)
  *      - Your Quote Conversion Label (the string after the slash in AW-XXXXXXXXXX/AbCdEf...)
- * 3. Paste those values below, commit, and push — all 7 pages on corvuslabs.org activate automatically.
+ * 3. Paste those values below, commit, and push — all 10 pages on corvuslabs.org activate automatically.
  *
  * TIP: Add ?corvus_debug=1 to any page URL to inspect every tracked funnel & conversion event
  * in your browser's DevTools Console before/after going live.

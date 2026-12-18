@@ -61,9 +61,15 @@ drone jammer
 "drone crop dusting"
 "agricultural spraying service"
 "hire drone sprayer"
-spray
+"drone for spraying"
+"drones that spray"
+"ag spray drone"
+"spray drone price"
+"spray drones for sale"
+"buy spray drone"
+"crop sprayer for sale"
+"sprayer drone price"
 spraying
-sprayer
 
 # Employment & Education
 jobs
@@ -82,7 +88,9 @@ wedding
 realtor
 real estate photos
 shingle repair
-roof leak
+"roof leak repair"
+"fix roof leak"
+"residential roof leak"
 residential roofer
 hail damage claim
 
@@ -94,6 +102,7 @@ rental
 dji store
 matrice 4e
 matrice 4t
+"dji thermal"
 "thermal imaging camera"
 "cost of lidar drone"
 allterra

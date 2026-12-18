@@ -18,6 +18,7 @@ from google.analytics.data_v1beta.types import (
     Dimension,
     Filter,
     FilterExpression,
+    FilterExpressionList,
     Metric,
     OrderBy,
     RunReportRequest,
@@ -89,28 +90,74 @@ def print_table(title, headers, rows):
         print(fmt.format(*[str(x) for x in r]))
 
 
+PROD_HOST_FILTER = FilterExpression(
+    filter=Filter(
+        field_name="hostName",
+        in_list_filter=Filter.InListFilter(values=["corvuslabs.org", "www.corvuslabs.org"]),
+    )
+)
+
+EXCLUDE_DEBUG_LANDING = FilterExpression(
+    not_expression=FilterExpression(
+        filter=Filter(
+            field_name="landingPagePlusQueryString",
+            string_filter=Filter.StringFilter(
+                match_type=Filter.StringFilter.MatchType.CONTAINS,
+                value="corvus_debug=1",
+            ),
+        )
+    )
+)
+
+EXCLUDE_DEBUG_PAGE_LOC = FilterExpression(
+    not_expression=FilterExpression(
+        filter=Filter(
+            field_name="pageLocation",
+            string_filter=Filter.StringFilter(
+                match_type=Filter.StringFilter.MatchType.CONTAINS,
+                value="corvus_debug=1",
+            ),
+        )
+    )
+)
+
+
+def combine_filters(*expressions):
+    active = [e for e in expressions if e is not None]
+    if not active:
+        return None
+    if len(active) == 1:
+        return active[0]
+    return FilterExpression(and_group=FilterExpressionList(expressions=active))
+
+
 def main():
     days = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 30
+    include_dev = "--include-dev" in sys.argv
+    session_base_filter = None if include_dev else combine_filters(PROD_HOST_FILTER, EXCLUDE_DEBUG_LANDING)
+    scope_note = "ALL hosts (incl. localhost/127.0.0.1 & debug)" if include_dev else "corvuslabs.org production only (excl. localhost & ?corvus_debug=1)"
     client = get_client()
-    print(f"Corvus Labs GA4 Audit — Property {GA4_PROPERTY_ID} (Last {days} days)")
+    print(f"Corvus Labs GA4 Audit — Property {GA4_PROPERTY_ID} (Last {days} days | {scope_note})")
 
     # 1. Traffic by Channel
     resp = run_report(
         client, days,
         dimensions=["sessionDefaultChannelGroup"],
         metrics=["sessions", "totalUsers", "engagedSessions", "keyEvents"],
+        dim_filter=session_base_filter,
         order_metric="sessions",
     )
     rows = [[r.dimension_values[0].value, *[m.value for m in r.metric_values]] for r in resp.rows]
     print_table("Traffic by Channel", ["Channel", "Sessions", "Users", "Engaged", "Key Events"], rows)
 
     # 2. Quote Funnel Events
-    ev_filter = FilterExpression(
+    ev_only = FilterExpression(
         filter=Filter(
             field_name="eventName",
             in_list_filter=Filter.InListFilter(values=FUNNEL_EVENTS),
         )
     )
+    ev_filter = ev_only if include_dev else combine_filters(PROD_HOST_FILTER, EXCLUDE_DEBUG_PAGE_LOC, ev_only)
     resp = run_report(
         client, days,
         dimensions=["eventName"],
@@ -126,6 +173,7 @@ def main():
         client, days,
         dimensions=["landingPagePlusQueryString"],
         metrics=["sessions", "bounceRate", "averageSessionDuration", "keyEvents"],
+        dim_filter=session_base_filter,
         limit=15,
         order_metric="sessions",
     )
@@ -138,6 +186,41 @@ def main():
         keys = r.metric_values[3].value
         rows.append([lp, sessions, bounce, dur, keys])
     print_table("Top Landing Pages", ["Landing Page", "Sessions", "Bounce", "Avg Dur", "Key Events"], rows)
+
+    # 4. Paid Search Term & Geo Breakdown
+    paid_only = FilterExpression(
+        filter=Filter(
+            field_name="sessionDefaultChannelGroup",
+            string_filter=Filter.StringFilter(value="Paid Search"),
+        )
+    )
+    paid_filter = paid_only if include_dev else combine_filters(PROD_HOST_FILTER, EXCLUDE_DEBUG_LANDING, paid_only)
+    resp = run_report(
+        client, days,
+        dimensions=["sessionCampaignName", "sessionManualTerm", "region", "landingPage"],
+        metrics=["sessions", "engagedSessions", "averageSessionDuration", "keyEvents"],
+        dim_filter=paid_filter,
+        limit=25,
+        order_metric="sessions",
+    )
+    rows = [
+        [
+            r.dimension_values[0].value[:24],
+            r.dimension_values[1].value[:30],
+            r.dimension_values[2].value[:18],
+            r.dimension_values[3].value[:20],
+            r.metric_values[0].value,
+            r.metric_values[1].value,
+            f"{float(r.metric_values[2].value):.0f}s",
+            r.metric_values[3].value,
+        ]
+        for r in resp.rows
+    ]
+    print_table(
+        "Paid Search Breakdown",
+        ["Campaign", "Keyword (utm_term)", "Region", "Landing Page", "Sess", "Eng", "Avg Dur", "Keys"],
+        rows,
+    )
 
 
 if __name__ == "__main__":

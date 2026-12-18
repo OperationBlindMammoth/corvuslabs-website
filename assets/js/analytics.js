@@ -14,7 +14,16 @@
   var isValidGa4 = /^G-[A-Z0-9]{4,}$/i.test(ga4Id);
   var isValidAds = /^AW-\d{6,}$/i.test(adsId);
 
-  var debugMode = Boolean(cfg.enableDebugLogging) || /[?&]corvus_debug=1(?:&|$)/.test(window.location.search);
+  var debugParam = /[?&]corvus_debug=1(?:&|$)/.test(window.location.search);
+  var debugMode = Boolean(cfg.enableDebugLogging) || debugParam;
+  var hostname = (window.location && window.location.hostname ? window.location.hostname : "").toLowerCase();
+  var isLocalEnv =
+    window.location.protocol === "file:" ||
+    hostname === "" ||
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "[::1]" ||
+    /\.local$/.test(hostname);
 
   function debugLog() {
     if (!debugMode || typeof console === "undefined" || typeof console.log !== "function") return;
@@ -92,9 +101,11 @@
   var attribution = captureAttribution();
   debugLog("Attribution:", attribution);
 
-  // ── 2. Load Google Tag (gtag.js) into <head> when configured ──
-  var primaryTagId = isValidGa4 ? ga4Id : (isValidAds ? adsId : "");
-  if (primaryTagId) {
+  // ── 2. Load Google Tag (gtag.js) into <head> when configured (production hosts only) ──
+  var primaryTagId = !isLocalEnv ? (isValidGa4 ? ga4Id : (isValidAds ? adsId : "")) : "";
+  if (isLocalEnv) {
+    debugLog("Local/dev host detected (" + (hostname || window.location.protocol) + ") — live GA4 & Google Ads network hits suppressed.");
+  } else if (primaryTagId) {
     var scriptEl = document.createElement("script");
     scriptEl.async = true;
     scriptEl.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(primaryTagId);
@@ -103,10 +114,10 @@
     window.gtag("js", new Date());
 
     if (isValidGa4) {
-      window.gtag("config", ga4Id, {
-        send_page_view: true
-      });
-      debugLog("Configured GA4:", ga4Id);
+      var ga4Config = { send_page_view: true };
+      if (debugParam) ga4Config.debug_mode = true;
+      window.gtag("config", ga4Id, ga4Config);
+      debugLog("Configured GA4:", ga4Id, ga4Config);
     }
 
     if (isValidAds) {
@@ -184,6 +195,7 @@
 
   function trackEvent(eventName, params) {
     var payload = Object.assign({}, getAttributionParams(), params || {});
+    if (debugParam) payload.debug_mode = true;
     debugLog("Event:", eventName, payload);
     if (primaryTagId && typeof window.gtag === "function") {
       window.gtag("event", eventName, payload);
@@ -235,8 +247,8 @@
       currency: "USD"
     });
 
-    // 4. Direct Google Ads Conversion Tag (Primary bidding signal)
-    if (isValidAds && quoteLabel) {
+    // 4. Direct Google Ads Conversion Tag (Primary bidding signal — suppressed on local/dev or ?corvus_debug=1 QA tests)
+    if (primaryTagId && isValidAds && quoteLabel && !debugParam) {
       var sendTo = adsId + "/" + quoteLabel;
       var adsPayload = {
         send_to: sendTo,
@@ -248,6 +260,8 @@
       if (typeof window.gtag === "function") {
         window.gtag("event", "conversion", adsPayload);
       }
+    } else if (debugParam || isLocalEnv) {
+      debugLog("Suppressed live Google Ads conversion hit during debug/local test.");
     }
   }
 
@@ -257,7 +271,7 @@
       event_label: pageTag || "home",
       cta_location: locationLabel || "page"
     });
-    if (isValidAds && callLabel && typeof window.gtag === "function") {
+    if (primaryTagId && isValidAds && callLabel && !debugParam && typeof window.gtag === "function") {
       var callPayload = {
         send_to: adsId + "/" + callLabel,
         value: 75,

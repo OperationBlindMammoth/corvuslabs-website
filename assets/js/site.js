@@ -240,18 +240,33 @@
     };
   };
 
+  var syncCombinedContactField = function (form) {
+    if (!form) return;
+    var contactInput = form.querySelector('input[type="hidden"][data-field-key="contact"]');
+    if (!contactInput) return;
+    var emailVal = readFieldValue(form, "email");
+    var phoneVal = readFieldValue(form, "phone");
+    if (emailVal || phoneVal) {
+      contactInput.value = [emailVal, phoneVal].filter(Boolean).join(" | ");
+    }
+  };
+
   var buildMailtoFallback = function (form, source) {
+    syncCombinedContactField(form);
     var lines = ["Corvus Labs Quote Request (" + source + ")", "----------------------------------------"];
     var fullName = readFieldValue(form, "name") || [readFieldValue(form, "firstName"), readFieldValue(form, "lastName")].filter(Boolean).join(" ");
+    var emailVal = readFieldValue(form, "email");
+    var phoneVal = readFieldValue(form, "phone");
+    var contactVal = (emailVal || phoneVal) ? "" : readFieldValue(form, "contact");
     var pairs = [
       ["Inquiry Type", readFieldValue(form, "whichBest")],
       ["Name", fullName],
-      ["Email", readFieldValue(form, "email")],
-      ["Phone", readFieldValue(form, "phone")],
+      ["Email", emailVal],
+      ["Phone", phoneVal],
       ["Preferred Contact", readFieldValue(form, "preferredMethod")],
       ["Job Title", readFieldValue(form, "jobTitle")],
       ["Company", readFieldValue(form, "company")],
-      ["Phone / Email", readFieldValue(form, "contact")],
+      ["Phone / Email", contactVal],
       ["Service Type", readFieldValue(form, "serviceType")],
       ["Location", readFieldValue(form, "location")],
       ["Approximate Size / Acreage", readFieldValue(form, "size") || readFieldValue(form, "acreage")],
@@ -538,9 +553,15 @@
         }
       }
 
+      syncCombinedContactField(form);
       var leadData = extractLeadUserData(form);
       var formData = new FormData(form);
       if (sourceInput) sourceInput.value = originalSourceVal;
+
+      var detailsEl = form.querySelector('[data-field-key="details"]');
+      var originalDetailsVal = detailsEl && form.getAttribute("data-original-details") !== null
+        ? form.getAttribute("data-original-details")
+        : null;
 
       fetch(endpoint, {
         method: "POST",
@@ -548,6 +569,10 @@
         mode: "no-cors"
       })
         .then(function () {
+          if (detailsEl && originalDetailsVal !== null) {
+            detailsEl.value = originalDetailsVal;
+            form.removeAttribute("data-original-details");
+          }
           funnel.markSubmitted();
           anyFormSubmitted = true;
           var mobileBar = document.getElementById("corvusMobileQuoteBar");
@@ -598,6 +623,10 @@
             '</div>';
           notice.classList.add("visible");
           notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          if (detailsEl && originalDetailsVal !== null) {
+            detailsEl.value = originalDetailsVal;
+            form.removeAttribute("data-original-details");
+          }
         })
         .finally(function () {
           isSubmitting = false;
@@ -694,17 +723,29 @@
   var quoteSection = document.getElementById("contact") || document.getElementById("demo");
   if (quoteSection && typeof document.createElement === "function") {
     var isDemoPage = pageTag === "multispectral";
+    var isTimberPage = pageTag === "timber";
+    var mobileTitle = isDemoPage
+      ? "Free 50-Acre Demo"
+      : (isTimberPage ? "Instant Timber Price" : "Need a Drone Quote?");
+    var mobileSub = isTimberPage
+      ? "Written quote in 1 business day"
+      : "Reply in 2–4 business hours";
+    var mobileCtaHref = isTimberPage ? "#estimate" : "#" + quoteSection.id;
+    var mobileCtaLabel = isDemoPage
+      ? "Claim Demo"
+      : (isTimberPage ? "Get Price" : "Get a Quote");
     var bar = document.createElement("div");
     bar.id = "corvusMobileQuoteBar";
     bar.className = "corvus-mobile-quote-bar";
     bar.innerHTML =
       '<div class="corvus-mobile-quote-meta">' +
-        '<strong>' + (isDemoPage ? "Free 50-Acre Demo" : "Need a Drone Quote?") + '</strong>' +
-        '<span>Reply in 2–4 business hours</span>' +
+        '<strong>' + mobileTitle + '</strong>' +
+        '<span>' + mobileSub + '</span>' +
       '</div>' +
-      '<a href="#' + quoteSection.id + '" class="corvus-mobile-quote-cta">' + (isDemoPage ? "Claim Demo" : "Get a Quote") + '</a>';
+      '<a href="' + mobileCtaHref + '" class="corvus-mobile-quote-cta">' + mobileCtaLabel + '</a>';
     document.body.appendChild(bar);
 
+    var targetScrollSection = (isTimberPage && document.getElementById("estimate")) || quoteSection;
     var barLink = bar.querySelector("a");
     if (barLink) {
       barLink.addEventListener("click", function (ev) {
@@ -714,19 +755,25 @@
           event_label: pageTag,
           cta_location: "mobile_sticky_bar",
           cta_text: (barLink.textContent || "").trim(),
-          target_section: quoteSection.id
+          target_section: targetScrollSection.id
         });
-        quoteSection.scrollIntoView({ behavior: "smooth" });
+        targetScrollSection.scrollIntoView({ behavior: "smooth" });
         window.setTimeout(function () {
-          focusFirstFormField(quoteSection);
+          focusFirstFormField(targetScrollSection);
         }, 420);
       });
     }
 
     var formVisible = false;
     var footerVisible = false;
+    var isObservedFormRendered = function () {
+      var innerForm = quoteSection.querySelector("form");
+      if (!innerForm) return true;
+      return innerForm.offsetParent !== null;
+    };
     var updateMobileBar = function () {
-      if (anyFormSubmitted || formVisible || footerVisible) {
+      var activeFormInView = formVisible && isObservedFormRendered();
+      if (anyFormSubmitted || activeFormInView || footerVisible) {
         bar.classList.remove("visible");
         return;
       }

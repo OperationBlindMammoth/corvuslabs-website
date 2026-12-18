@@ -6,7 +6,7 @@ All tracking IDs live in **one file**:
 
 - `assets/js/analytics-config.js`
 
-Once you paste your IDs there and push to GitHub, **all 7 pages** (`/`, `/lidar`, `/thermal`, `/photogrammetry`, `/inspection`, `/multispectral`, `/video`) activate automatically.
+Once you paste your IDs there and push to GitHub, **all 10 pages** (`/`, `/lidar`, `/thermal`, `/photogrammetry`, `/inspection`, `/multispectral`, `/video`, `/homebuilders`, `/vineyards`, `/timber`) activate automatically.
 
 ---
 
@@ -34,9 +34,9 @@ Once you paste your IDs there and push to GitHub, **all 7 pages** (`/`, `/lidar`
    - **Goal and action optimization:** `Submit lead form`
    - **Optimization option:** **Primary action used for bidding optimization**
    - **Conversion name:** `Corvus Quote Form Submission`
-   - **Value:** `Use different values for each conversion` (default fallback: `150` USD — our site automatically sends `$250` for LiDAR, `$150` for Home/Thermal/Photogrammetry/Inspection, `$100` for Multispectral/Video, or you can adjust them in `assets/js/analytics-config.js`)
+   - **Value:** `Use different values for each conversion` (default fallback: `150` USD — our site automatically sends `$250` for LiDAR/Timber, `$200` for Vineyards, `$150` for Home/Homebuilders/Thermal/Photogrammetry/Inspection, `$100` for Multispectral/Video, or you can adjust them in `assets/js/analytics-config.js`)
    - **Count:** **One** *(Important for lead gen — prevents a user hitting "Submit Another Request" from inflating ad conversion counts)*
-   - **Click-through conversion window:** `30 days` (or `90 days` for commercial B2B surveys with longer decision cycles)
+   - **Click-through conversion window:** `30 days` (or `90 days` for commercial B2B mapping projects with longer decision cycles)
    - **Attribution:** **Data-driven**
 4. Click **Save and continue** → choose **Use Google tag** → click **See event snippet**.
 5. Look for the `send_to` value, which looks like `AW-1234567890/AbCdEfGhIjKlMnOpQr`:
@@ -93,7 +93,10 @@ Because `analytics.js` persists `gclid` and `utm_*` across page navigation and a
 
 ### 2. Match Ad Groups to Dedicated Landing Pages (Never Send All Ads to `/`)
 Sending high-intent searchers straight to the matching service page converts 2–3× better than sending everyone to the homepage:
-- **Aerial LiDAR / Topo / Forestry** → `https://corvuslabs.org/lidar`
+- **Aerial LiDAR / Terrain Mapping** → `https://corvuslabs.org/lidar`
+- **LiDAR Timber Inventory & Estimator** → `https://corvuslabs.org/timber`
+- **Vineyard Viticulture & Pre-Planting LiDAR** → `https://corvuslabs.org/vineyards`
+- **Home Builder Slab Documentation** → `https://corvuslabs.org/homebuilders`
 - **Thermal Roof / Solar / Electrical IR** → `https://corvuslabs.org/thermal`
 - **Photogrammetry / Cut-Fill / Stockpiles** → `https://corvuslabs.org/photogrammetry`
 - **Tower / Roof / Industrial Visual Inspection** → `https://corvuslabs.org/inspection`

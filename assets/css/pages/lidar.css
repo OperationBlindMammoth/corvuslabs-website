@@ -1757,3 +1757,389 @@
     .contact-section .jotform-card { padding: 22px 16px; }
     .section-header h2 { font-size: 1.8rem; }
 }
+
+/* Interactive Two-Scope LiDAR Quote Calculator */
+.lidar-calc-wrap {
+    width: 100%;
+    max-width: 1100px;
+    margin: 28px auto 0;
+}
+
+.lidar-calc-card {
+    background: rgba(15, 22, 36, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(0, 255, 136, 0.25);
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lidar-calc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 24px;
+}
+
+.lidar-calc-top .badge {
+    margin-bottom: 10px;
+}
+
+.lidar-calc-top h2 {
+    font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+    margin-bottom: 6px;
+}
+
+.lidar-calc-top p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+}
+
+.lidar-calc-timber-link {
+    font-size: 0.86rem;
+    color: var(--accent-blue);
+    text-decoration: none;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    padding: 8px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lidar-calc-timber-link:hover {
+    background: rgba(0, 229, 255, 0.12);
+    border-color: var(--accent-blue);
+}
+
+.lidar-calc-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.lidar-calc-step {
+    margin-bottom: 20px;
+}
+
+.lidar-calc-label {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.lidar-scope-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.lidar-scope-btn {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 14px 15px;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.lidar-scope-btn:hover {
+    border-color: rgba(0, 255, 136, 0.55);
+    background: rgba(0, 255, 136, 0.06);
+}
+
+.lidar-scope-btn.is-active {
+    border-color: var(--accent-green);
+    background: rgba(0, 255, 136, 0.11);
+    box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.15);
+}
+
+.lidar-scope-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--accent-green);
+    margin-bottom: 4px;
+}
+
+.lidar-scope-title {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.lidar-scope-sub {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.38;
+}
+
+.lidar-calc-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.lidar-calc-input {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(7, 11, 20, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+}
+
+.lidar-calc-input:focus {
+    outline: none;
+    border-color: var(--accent-green);
+    box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15);
+}
+
+.lidar-calc-helper {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.lidar-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.lidar-preset-chip {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #cbd5e1;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.lidar-preset-chip:hover {
+    border-color: var(--accent-green);
+    color: #ffffff;
+    background: rgba(0, 255, 136, 0.1);
+}
+
+.lidar-calc-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    font-size: 0.87rem;
+    color: #e2e8f0;
+}
+
+.lidar-calc-toggle input[type="checkbox"] {
+    margin-top: 3px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent-green);
+    flex-shrink: 0;
+}
+
+.lidar-calc-toggle small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    margin-top: 2px;
+}
+
+.lidar-tier-ref {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(0, 229, 255, 0.06);
+    border: 1px solid rgba(0, 229, 255, 0.18);
+}
+
+.lidar-tier-ref strong {
+    color: #e2e8f0;
+}
+
+.lidar-calc-result {
+    background: rgba(8, 13, 24, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.lidar-calc-res-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.lidar-calc-res-header h3 {
+    font-size: 1.05rem;
+    color: #ffffff;
+}
+
+.lidar-calc-scope-pill {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--accent-green);
+    background: rgba(0, 255, 136, 0.12);
+    border: 1px solid rgba(0, 255, 136, 0.35);
+    border-radius: 999px;
+    padding: 4px 10px;
+}
+
+.lidar-calc-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.09);
+}
+
+.lidar-calc-line strong {
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.lidar-calc-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 14px;
+    padding-top: 10px;
+}
+
+.lidar-calc-total-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.lidar-calc-total-val {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent-green);
+    line-height: 1.1;
+}
+
+.lidar-calc-per-acre {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 6px 0 12px;
+}
+
+.lidar-calc-retainer {
+    font-size: 0.82rem;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+}
+
+.lidar-calc-retainer strong {
+    color: var(--accent-blue);
+}
+
+.lidar-calc-deliverables-title {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.lidar-calc-deliverables {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+}
+
+.lidar-calc-deliverables li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.83rem;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.lidar-calc-deliverables li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--accent-green);
+    font-weight: 700;
+}
+
+.lidar-calc-cta {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1rem;
+}
+
+.lidar-calc-feedback {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--accent-green);
+}
+
+.lidar-calc-disclaimer {
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+    .lidar-calc-grid {
+        grid-template-columns: 1fr;
+    }
+    .lidar-calc-card {
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .lidar-scope-grid,
+    .lidar-calc-row {
+        grid-template-columns: 1fr;
+    }
+}

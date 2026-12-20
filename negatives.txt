@@ -82,6 +82,10 @@ course
 training
 part 107 test
 study guide
+outage
+lineman
+"downed power line"
+"electric bill"
 
 # Residential / Consumer Photo & Low-Budget Personal Video
 wedding

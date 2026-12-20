@@ -39,6 +39,12 @@
 "aerial lidar mapping"
 "drone topographic survey"
 "commercial drone survey company"
+"utility corridor lidar"
+"powerline corridor lidar"
+"right of way lidar mapping"
+"utility easement drone mapping"
+"powerline vegetation management drone"
+"transmission line lidar mapping"
 
 # ========================================================
 # AD_GROUP: Construction Earthwork

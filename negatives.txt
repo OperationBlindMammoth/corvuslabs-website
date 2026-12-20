@@ -138,6 +138,8 @@ unboxing
 "property lines"
 "land surveyor"
 "land surveyors"
+"property survey"
+"property surveyor"
 "civil engineering drawing"
 "plan and elevation"
 geotechnical
@@ -156,6 +158,7 @@ geotechnical
 [survey companies near me]
 [surveying companies near me]
 [survey companies houston]
+[aerial photography]
 
 # Public GIS Data & Free Downloads
 usgs

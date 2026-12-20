@@ -103,9 +103,6 @@
 "thermal roof inspection drone"
 "drone infrared inspection"
 "infrared drone inspection"
-"solar panel drone inspection"
-"drone solar inspection"
-"solar panel drone thermal inspection"
 "aerial thermal inspection"
 "aerial thermal imaging"
 "commercial aerial thermography"
@@ -118,8 +115,26 @@
 "houston thermal drone"
 "drone thermal roof inspection"
 "commercial drone infrared inspection"
-"solar panel thermal drone inspection"
 "aerial thermography inspection"
+
+# ========================================================
+# AD_GROUP: Solar Thermal Inspection
+# Destination: https://corvuslabs.org/solar
+# ========================================================
+"solar panel drone inspection"
+"drone solar inspection"
+"solar panel drone thermal inspection"
+"solar panel thermal drone inspection"
+"solar farm drone inspection"
+"solar farm thermal inspection"
+"commercial solar thermal inspection"
+"utility scale solar inspection"
+"solar array thermography"
+"pv thermal drone inspection"
+"iec 62446-3 drone inspection"
+"solar panel hotspot inspection"
+"solar hail damage drone inspection"
+"drone thermography solar farm"
 
 # ========================================================
 # AD_GROUP: Multispectral Ag
@@ -163,6 +178,12 @@
 "aerial inspection services"
 "powerline drone inspection"
 "industrial drone inspection"
+"wind turbine drone inspection"
+"wind turbine blade inspection drone"
+"flare stack drone inspection"
+"oil and gas drone inspection"
+"storage tank drone inspection"
+"refinery drone inspection"
 
 # ========================================================
 # AD_GROUP: Aerial Videography & FPV

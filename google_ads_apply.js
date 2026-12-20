@@ -1,6 +1,6 @@
 /**
  * Corvus Labs LLC (corvuslabs.org) - Google Ads GitHub Bridge & Applier (Step 2 of 2)
- * Last Updated: 2026-12-17 7:35 PM CST
+ * Last Updated: 2026-12-19 9:30 PM CST
  *
  * SCHEDULE IN GOOGLE ADS: Daily at ~7:00 PM
  *
@@ -62,14 +62,34 @@ const AD_GROUP_CONFIGS = {
       "Drone Thermal Roof Inspection",
       "Commercial Aerial Thermography",
       "Detect Roof Moisture & Leaks",
-      "Solar Panel Thermal Drone",
+      "Level 1 Certified Analysis",
       "Radiometric FLIR Drone Scans",
       "Houston Thermal Drone Scans",
       "FAA Part 107 Certified"
     ],
     descriptions: [
-      "Radiometric thermal imaging to detect roof moisture, heat loss, and electrical faults.",
+      "Level 1 certified radiometric thermal imaging for roof moisture, heat loss & electrical.",
       "Calibrated aerial infrared imaging across Greater Houston & SE Texas. Request a quote."
+    ]
+  },
+  "Solar Thermal Inspection": {
+    cpc: 4.25,
+    url: "https://corvuslabs.org/solar",
+    headlines: [
+      "Solar Farm Thermal Inspection",
+      "Level 1 Certified Analysis",
+      "IEC 62446-3 Compliant Scans",
+      "Commercial Solar From $750",
+      "C&I & Utility Solar Arrays",
+      "Greater Houston & Gulf Coast",
+      "Post-Hail Solar Inspections",
+      "Fast 24-48 Hr Thermal Reports",
+      "Corvus Labs Thermal Drones"
+    ],
+    descriptions: [
+      "Radiometric drone thermal reports for Texas solar farms & C&I arrays. Level 1 certified.",
+      "IEC 62446-3 compliant capture, hotspot CSV & GeoTIFF. Quotes in 2-4 business hours.",
+      "Commercial solar arrays from $750 within 100 miles of Houston. Utility quoted per MW."
     ]
   },
   "Multispectral Ag": {
@@ -95,6 +115,8 @@ const AD_GROUP_CONFIGS = {
     headlines: [
       "Commercial Drone Inspection",
       "Roof & Tower Drone Audits",
+      "Wind Blade & Flare Inspections",
+      "48MP Optical Zoom Inspections",
       "Infrastructure Drone Audits",
       "Greater Houston & SE Texas",
       "Corvus Labs Drone Services",
@@ -102,8 +124,8 @@ const AD_GROUP_CONFIGS = {
       "Fast 24-Hr Photo Delivery"
     ],
     descriptions: [
-      "Safe, fast aerial drone inspections for commercial roofs, towers, powerlines, and sites.",
-      "High-resolution 20MP+ imagery and GPS-tagged PDF reports across Houston and SE Texas."
+      "Safe, fast aerial inspections for roofs, towers, wind blades, flare stacks & tanks.",
+      "48MP zoom imagery, radiometric thermal & GPS-tagged PDF reports across Texas & Gulf Coast."
     ]
   },
   "Aerial Videography & FPV": {

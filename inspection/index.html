@@ -66,7 +66,7 @@
         "@id": "https://corvuslabs.org/#organization"
       },
       "serviceType": "Aerial Inspection",
-      "description": "Drone inspection of rooftops, towers, powerlines and industrial facilities across Greater Houston, East & Central Texas, and Western Louisiana, with GPS-tagged, annotated reports."
+      "description": "Drone inspection of rooftops, towers, powerlines, wind turbine blades, oil and gas flare stacks, and industrial facilities across Greater Houston, the Texas Gulf Coast, East & Central Texas, and Western Louisiana, using 48 MP optical-zoom and radiometric thermal sensors."
     },
     {
       "@type": "FAQPage",
@@ -76,7 +76,7 @@
           "name": "What resolution imagery will I receive?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Photos are 20 MP or larger. For towers and close-proximity work we use optical zoom to capture detail at a safe standoff distance. Every image carries GPS coordinates and a timestamp."
+            "text": "Photos are 48 MP high-resolution visual frames with 7× optical (up to 112× hybrid) zoom and a laser rangefinder rated to ~5,900 ft, letting us capture fine detail at a safe standoff distance. Every image carries GPS coordinates and a timestamp."
           }
         },
         {
@@ -93,6 +93,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. For roofs and electrical equipment we can capture visual and thermal in the same flight, so you can review wear and hotspots together. See thermal inspection for deliverables."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you handle wind turbine and oil & gas site requirements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wind turbines are inspected while parked and locked out/tagged out (LOTO) at a safe optical-zoom standoff. For onshore oil and gas sites, we coordinate site safety orientations and inspect flare tips, tanks and substations visually and with radiometric LWIR thermal. Note: LWIR thermal detects heat and liquid-level anomalies and does not perform optical gas imaging (OGI) for methane plumes."
           }
         }
       ]
@@ -122,6 +130,7 @@
         <div class="nav-dropdown">
             <button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Solutions <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
             <div class="nav-dropdown-menu" role="menu">
+                <a href="/solar" role="menuitem">Solar Inspections</a>
                 <a href="/homebuilders" role="menuitem">Home Builders</a>
                 <a href="/vineyards" role="menuitem">Vineyards</a>
                 <a href="/timber" role="menuitem">Timber Inventory</a>
@@ -162,6 +171,7 @@
     <a href="/multispectral" class="nav-link">Multispectral / Ag</a>
     <a href="/video" class="nav-link">Videography &amp; FPV</a>
     <div class="drawer-group-label">Solutions</div>
+    <a href="/solar" class="nav-link drawer-sub-link">Solar Inspections</a>
     <a href="/homebuilders" class="nav-link drawer-sub-link">Home Builders</a>
     <a href="/vineyards" class="nav-link drawer-sub-link">Vineyard Mapping</a>
     <a href="/timber" class="nav-link drawer-sub-link">Timber Inventory</a>
@@ -201,7 +211,7 @@
         <h2>What every report includes</h2>
     </div>
     <div class="why-drone-grid">
-        <div class="why-drone-card"><div class="wi"><svg class="md-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg></div><h3>GPS-tagged, timestamped imagery</h3><p>20 MP+ photos with location and time on every frame.</p></div>
+        <div class="why-drone-card"><div class="wi"><svg class="md-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg></div><h3>48 MP optical zoom &amp; GPS</h3><p>48 MP visual with 7&times; optical (112&times; hybrid) zoom &amp; ~5,900 ft laser rangefinder.</p></div>
         <div class="why-drone-card"><div class="wi"><svg class="md-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></div><h3>Annotated deficiencies</h3><p>Findings marked on the image, with location and notes.</p></div>
         <div class="why-drone-card"><div class="wi"><svg class="md-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div><h3>Work-order-ready PDF</h3><p>Formatted for your work-order system.</p></div>
         <div class="why-drone-card"><div class="wi"><svg class="md-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg></div><h3>Cloud delivery within 24 hours</h3><p>Secure download link for the report and full image set.</p></div>
@@ -248,11 +258,32 @@
                 </ul>
             </div>
             <div class="service-card">
-                <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M100-100v-447.54l240-102.07v79.23l200-80V-540h320v440H100Zm60-60h640v-320H480v-82l-200 80v-78l-120 53v347Zm284.62-89.23h70.76v-141.54h-70.76v141.54Zm-160 0h70.76v-141.54h-70.76v141.54Zm320 0h70.76v-141.54h-70.76v141.54ZM860-540H697.69l40-304.61h84.62L860-540ZM160-160h640-640Z"/></svg></div>
-                <h3>Industrial &amp; Construction</h3>
-                <p>Scheduled exterior inspection of industrial facilities and active construction sites.</p>
+                <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-400q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm-40-200v-240q0-33 23.5-56.5T520-920q22 0 38.5 11.5T582-878l18 68q4 14-1.5 27.5T580-760l-60 40v120h-80Zm80 280h-80v240h80v-240Zm80-120v-80h240q33 0 56.5 23.5T920-440q0 22-11.5 38.5T878-378l-68 18q-14 4-27.5-1.5T760-380l-40-60H600Zm-240 0v80H120q-33 0-56.5-23.5T40-440q0-22 11.5-38.5T82-502l68-18q14-4 27.5 1.5T200-500l40 60h120Z"/></svg></div>
+                <h3>Wind Turbine Blade &amp; Nacelle Inspection</h3>
+                <p>Standoff blade and nacelle documentation for coastal onshore wind farms along Wharton, Matagorda and Texas Gulf Coast corridors.</p>
                 <ul>
-                    <li>Tank, vessel and stack exterior inspections</li>
+                    <li>Leading-edge erosion, gelcoat cracks and trailing-edge splits</li>
+                    <li>Lightning receptor pitting and post-storm checks</li>
+                    <li>48 MP / 7&times; optical zoom; optional diagnostic thermal</li>
+                    <li>Flown with parked/LOTO turbines at safe standoff</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M100-100v-447.54l240-102.07v79.23l200-80V-540h320v440H100Zm60-60h640v-320H480v-82l-200 80v-78l-120 53v347Zm284.62-89.23h70.76v-141.54h-70.76v141.54Zm-160 0h70.76v-141.54h-70.76v141.54Zm320 0h70.76v-141.54h-70.76v141.54ZM860-540H697.69l40-304.61h84.62L860-540ZM160-160h640-640Z"/></svg></div>
+                <h3>Oil, Gas &amp; Industrial Facilities</h3>
+                <p>Standoff visual and radiometric thermal inspection for live flare stacks, storage tanks and onshore energy sites without shutdowns.</p>
+                <ul>
+                    <li>Live flare stack tips, pilot lights and guy wires</li>
+                    <li>Tank, vessel, piping and substation exterior thermal</li>
+                    <li>Site safety orientation ready (LWIR thermal only; no OGI methane imaging)</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M160-120v-80h640v80H160Zm80-160v-480h80v120h120v-120h80v120h120v-120h80v480H240Zm80-80h320v-200H320v200Z"/></svg></div>
+                <h3>Active Construction &amp; Elevated Structures</h3>
+                <p>Scheduled exterior inspection of multi-story structures, tower cranes and active commercial construction sites.</p>
+                <ul>
+                    <li>Concrete pours, column formwork and safety netting reviews</li>
                     <li>Construction milestone documentation</li>
                     <li>Repeat flights for progress records</li>
                 </ul>
@@ -293,8 +324,8 @@
                 <h2>Service Area</h2>
                 <p>Flight crews in Spring (North Houston) and Huntsville, TX, serving Greater Houston, East &amp; Central Texas, and Western Louisiana. Mobilization is quoted per project.</p>
                 <div class="coverage-group">
-                    <span class="coverage-label">Greater Houston &amp; East Texas</span>
-                    <div class="coverage-cities"><span class="city-chip">Houston</span><span class="city-chip">Spring</span><span class="city-chip">The Woodlands</span><span class="city-chip">Conroe</span><span class="city-chip">Huntsville</span><span class="city-chip">Beaumont</span><span class="city-chip">Lufkin</span><span class="city-chip">Bryan-College Station</span></div>
+                    <span class="coverage-label">Greater Houston &amp; Gulf Coast</span>
+                    <div class="coverage-cities"><span class="city-chip">Houston</span><span class="city-chip">Spring</span><span class="city-chip">The Woodlands</span><span class="city-chip">Conroe</span><span class="city-chip">Huntsville</span><span class="city-chip">Fort Bend</span><span class="city-chip">Brazoria</span><span class="city-chip">Wharton</span><span class="city-chip">Matagorda</span><span class="city-chip">Beaumont</span><span class="city-chip">Lufkin</span><span class="city-chip">Bryan-College Station</span></div>
                 </div>
                 <div class="coverage-group">
                     <span class="coverage-label">Central, North Texas &amp; Western Louisiana</span>
@@ -309,9 +340,10 @@
     <div class="section-inner">
         <div class="section-header"><h2>Inspection FAQ</h2></div>
         <div class="faq-list">
-            <details class="faq-item"><summary class="faq-question">What resolution imagery will I receive?<span class="faq-icon">+</span></summary><div class="faq-answer">Photos are 20 MP or larger. For towers and close-proximity work we use optical zoom to capture detail at a safe standoff distance. Every image carries GPS coordinates and a timestamp.</div></details>
+            <details class="faq-item"><summary class="faq-question">What resolution imagery will I receive?<span class="faq-icon">+</span></summary><div class="faq-answer">Photos are 48 MP high-resolution visual frames with 7&times; optical (up to 112&times; hybrid) zoom and a laser rangefinder rated to ~5,900 ft, letting us capture fine detail at a safe standoff distance. Every image carries GPS coordinates and a timestamp.</div></details>
             <details class="faq-item"><summary class="faq-question">Can a drone inspect an energized electrical structure?<span class="faq-icon">+</span></summary><div class="faq-answer">Yes. We fly at a safe standoff distance and no one approaches energized equipment. For combined thermal and visual electrical inspection, a dual-sensor payload captures both in one flight.</div></details>
             <details class="faq-item"><summary class="faq-question">Can you add thermal to a visual inspection?<span class="faq-icon">+</span></summary><div class="faq-answer">Yes. For roofs and electrical equipment we can capture visual and thermal in the same flight, so you can review wear and hotspots together. See <a href="/thermal">thermal inspection</a> for deliverables.</div></details>
+            <details class="faq-item"><summary class="faq-question">How do you handle wind turbine and oil &amp; gas site requirements?<span class="faq-icon">+</span></summary><div class="faq-answer">Wind turbines are inspected while parked and locked out/tagged out (LOTO) at a safe optical-zoom standoff. For onshore oil and gas sites, we coordinate site safety orientations and inspect flare tips, tanks and substations visually and with radiometric LWIR thermal. Note: LWIR thermal detects heat and liquid-level anomalies and does not perform optical gas imaging (OGI) for methane plumes.</div></details>
         </div>
     </div>
 </section>
@@ -381,7 +413,7 @@
                 <img src="/assets/img/corvus-mark-dark.png" alt="Corvus Labs emblem" width="46" height="30">
                 <span>CORVUS LABS</span>
             </a><p>Commercial drone inspection across Greater Houston, East &amp; Central Texas, and Western Louisiana. FAA Part 107 pilots. Flight crews in Spring and Huntsville, TX. Insured: $1M liability, certificate of insurance on request.</p><p style="margin-top:10px;"><a href="tel:3026011586" style="color:var(--accent);text-decoration:none;">(302) 601-1586</a><br><a href="mailto:cchandler@corvuslabs.org?subject=Corvus%20Labs%20Aerial%20Inspection%20Quote" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;">cchandler@corvuslabs.org</a><br><a href="mailto:curtis@corvuslabs.org" style="color:var(--text-muted);text-decoration:none;font-size:0.85rem;">curtis@corvuslabs.org</a></p></div>
-        <div class="footer-col"><h4>Services</h4><ul><li><a href="/lidar">Aerial LiDAR</a></li><li><a href="/thermal">Thermal Inspection</a></li><li><a href="/photogrammetry">Photogrammetry</a></li><li><a href="/inspection">Aerial Inspection</a></li><li><a href="/multispectral">Multispectral / Ag</a></li><li><a href="/homebuilders">Home Builders</a></li><li><a href="/vineyards">Vineyard Mapping</a></li><li><a href="/timber">Timber Inventory</a></li><li><a href="/video">Videography &amp; FPV</a></li></ul></div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="/lidar">Aerial LiDAR</a></li><li><a href="/thermal">Thermal Inspection</a></li><li><a href="/solar">Solar Inspections</a></li><li><a href="/photogrammetry">Photogrammetry</a></li><li><a href="/inspection">Aerial Inspection</a></li><li><a href="/multispectral">Multispectral / Ag</a></li><li><a href="/homebuilders">Home Builders</a></li><li><a href="/vineyards">Vineyard Mapping</a></li><li><a href="/timber">Timber Inventory</a></li><li><a href="/video">Videography &amp; FPV</a></li></ul></div>
         <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="/">Home</a></li><li><a href="#services">Applications</a></li><li><a href="#contact">Get a Quote</a></li><li><a href="tel:3026011586">(302) 601-1586</a></li></ul></div>
     </div>
     <div class="footer-bottom"><div>&copy; 2026 Corvus Labs LLC. All rights reserved.</div><div>Spring &amp; Huntsville, TX &bull; Aerial Inspection &bull; FAA Part 107</div></div>

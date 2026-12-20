@@ -277,3 +277,43 @@
 "custom home builder drone"
 "new home construction drone"
 
+# ========================================================
+# AD_GROUP: Christmas Tree Inventory
+# Destination: https://corvuslabs.org/christmas-trees
+# ========================================================
+"christmas tree farm inventory"
+"christmas tree drone inventory"
+"christmas tree drone mapping"
+"christmas tree count drone"
+"drone christmas tree counting"
+"christmas tree plantation mapping"
+"christmas tree height measurement"
+"christmas tree farm drone"
+"christmas tree farm mapping"
+"count christmas trees drone"
+"christmas tree inventory service"
+"christmas tree farm thermal"
+"christmas tree multispectral"
+"christmas tree drone"
+
+# ========================================================
+# AD_GROUP: Commercial Tree Nurseries
+# Destination: https://corvuslabs.org/nurseries
+# ========================================================
+"tree nursery drone inventory"
+"wholesale nursery drone mapping"
+"tree farm inventory drone"
+"tree nursery drone counting"
+"commercial tree nursery inventory"
+"nursery tree counting drone"
+"field grown tree inventory"
+"tree farm drone mapping"
+"nursery stock inventory drone"
+"container nursery drone mapping"
+"nursery irrigation thermal drone"
+"tree nursery thermal inspection"
+"wholesale tree farm drone"
+"drone tree counting service"
+"automated tree counting drone"
+"nursery crop inventory drone"
+

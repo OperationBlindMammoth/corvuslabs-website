@@ -207,7 +207,6 @@ timber stock
 timber reit
 timber investment
 minecraft
-christmas tree
 
 # Residential Solar, Wind Turbine & Oil/Gas Job Exclusions
 "residential solar"
@@ -231,3 +230,28 @@ christmas tree
 "wind blade"
 "oil rig jobs"
 "offshore jobs"
+
+# Christmas Tree Retail Shopper & Garden Center Exclusions
+"choose and cut"
+"christmas tree near me"
+"christmas tree farm near me"
+"buy christmas tree"
+"christmas tree prices"
+"christmas tree lot"
+"artificial christmas tree"
+"fake christmas tree"
+"pre lit"
+"ornaments"
+"tree stand"
+"tree delivery"
+"tree disposal"
+"tree recycling"
+"hayride"
+"santa"
+"pumpkin patch"
+"nursery near me"
+"garden center"
+"plant nursery near me"
+"buy trees near me"
+"landscape installation"
+"retail nursery"

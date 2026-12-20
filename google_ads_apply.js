@@ -1,6 +1,6 @@
 /**
  * Corvus Labs LLC (corvuslabs.org) - Google Ads GitHub Bridge & Applier (Step 2 of 2)
- * Last Updated: 2026-12-19 10:25 PM CST
+ * Last Updated: 2026-12-20 04:45 PM CST
  *
  * SCHEDULE IN GOOGLE ADS: Daily at ~7:00 PM
  *
@@ -177,6 +177,7 @@ const AD_GROUP_CONFIGS = {
   "Timber Inventory": {
     cpc: 4.00,
     url: "https://corvuslabs.org/timber",
+    adGroupNegatives: ["christmas tree", "tree nursery"],
     headlines: [
       "LiDAR Timber Inventory",
       "Count Every Tree on Your Land",
@@ -226,6 +227,59 @@ const AD_GROUP_CONFIGS = {
       "First photogrammetry mission is free. 2D map, 3D model, and elevation in 2 business days.",
       "Building side-by-side lots? Save 50% on each extra house flown in the same site visit.",
       "No travel fee within 1 hour of Spring & Huntsville, TX. Book with 24 hours notice."
+    ]
+  },
+  "Christmas Tree Inventory": {
+    cpc: 3.00,
+    url: "https://corvuslabs.org/christmas-trees",
+    headlines: [
+      "Christmas Tree Drone Inventory",
+      "Heights Accurate to 3 Inches",
+      "Half-Foot Tree Height Counts",
+      "Count Every Tree in 1 Day",
+      "Skip Expensive LiDAR Costs",
+      "98%+ Automated Tree Detection",
+      "From $750 Up to 10 Acres",
+      "Pricing: $500 Plus $25/Acre",
+      "Post-Harvest Replant Gap Maps",
+      "Free Travel Within 100 Miles",
+      "Texas Christmas Tree Mapping",
+      "Excel Inventory in 48-72 Hrs",
+      "Corvus Labs Drone Mapping",
+      "FAA Part 107 Certified"
+    ],
+    descriptions: [
+      "Drone photogrammetry accurate within 3 inches for Texas Christmas tree farms.",
+      "Count 98%+ of trees from 1.5 ft up without LiDAR prices. Excel data in 48-72 hrs.",
+      "$500 plus $25/acre ($750 min up to 10 ac). Free travel within 100 miles of Houston.",
+      "Half-foot height counts before pre-cut orders and post-harvest replant gap maps."
+    ]
+  },
+  "Commercial Tree Nurseries": {
+    cpc: 3.50,
+    url: "https://corvuslabs.org/nurseries",
+    headlines: [
+      "Tree Nursery Drone Inventory",
+      "Field-Grown Nursery Counting",
+      "Heights Accurate to 3 Inches",
+      "Block-by-Block Stock Audits",
+      "Thermal Drip-Line Audits",
+      "Level 1 Certified Thermal",
+      "Mortality & Pulled-Stock Gaps",
+      "Pricing: $500 Plus $25/Acre",
+      "From $750 Up to 10 Acres",
+      "98%+ Automated Tree Detection",
+      "Free Travel Within 100 Miles",
+      "Texas Wholesale Tree Nurseries",
+      "Excel Inventory in 48-72 Hrs",
+      "Corvus Labs Drone Mapping",
+      "FAA Part 107 & $1M Insured"
+    ],
+    descriptions: [
+      "Replace weeks of clipboard counting with drone block audits accurate within 3 inches.",
+      "Height and crown grading, mortality gap maps and Level 1 thermal drip-line scans.",
+      "$500 plus $25/acre ($750 min). Volume quotes above 150 ac. Free travel 100 miles.",
+      "Built for Texas wholesale field-grown and container nurseries. Fast 48-72 hr files."
     ]
   }
 };
@@ -518,6 +572,9 @@ function syncPositiveKeywordsFromGitHub(ss) {
       if (adGroup && desiredKeywordsByAdGroup[agName]) {
         pausedKwCount += pauseRemovedKeywordsInAdGroup(adGroup, agName, desiredKeywordsByAdGroup[agName], sheet);
       }
+      if (adGroup && agConfig && Array.isArray(agConfig.adGroupNegatives) && agConfig.adGroupNegatives.length) {
+        syncAdGroupNegatives(adGroup, agName, agConfig.adGroupNegatives);
+      }
       if (agConfig && agConfig.cpc) {
         alignKeywordBids(targetCampaign, agName, agConfig.cpc);
       }
@@ -694,6 +751,20 @@ function syncResponsiveSearchAd(adGroup, adGroupName, config) {
   } catch (adErr) {
     Logger.log("Notice syncing RSA for " + adGroupName + ": " + adErr);
   }
+}
+
+function syncAdGroupNegatives(adGroup, adGroupName, desiredNegatives) {
+  let added = 0;
+  for (let i = 0; i < desiredNegatives.length; i++) {
+    const spec = desiredNegatives[i];
+    try {
+      adGroup.createNegativeKeyword(spec);
+      added++;
+    } catch (e) {
+      // Ignore if already added
+    }
+  }
+  Logger.log(">>> Synced " + added + "/" + desiredNegatives.length + " ad-group negative(s) on " + adGroupName);
 }
 
 function getOrCreateAdGroup(campaign, adGroupName, config) {

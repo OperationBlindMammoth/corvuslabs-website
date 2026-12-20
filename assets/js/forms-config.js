@@ -1,14 +1,14 @@
 /**
  * Corvus Labs LLC — Centralized 3-Form Jotform & Contact Configuration
  * Mirrors the upgraded 3-form architecture on densmoredroneservices.com:
- *   1. generalQuoteFormId      -> /, /thermal, /photogrammetry, /inspection, /video, /homebuilders, /vineyards, /timber
+ *   1. generalQuoteFormId      -> /, /thermal, /solar, /photogrammetry, /inspection, /video, /homebuilders, /vineyards, /timber, /christmas-trees, /nurseries
  *   2. lidarQuoteFormId        -> /lidar (dedicated LiDAR mapping & KMZ upload form)
  *   3. multispectralDemoFormId -> /multispectral (native 50-acre demo form)
  *
  * HOW TO ACTIVATE LIVE JOTFORMS:
  * 1. Clone your 3 Densmore Jotforms in Jotform (see JOTFORM_SETUP.md).
  * 2. Replace the 3 placeholder strings below with your new numeric Jotform IDs.
- * 3. Commit & push — all 10 pages switch to live Jotform submission automatically.
+ * 3. Commit & push — all 13 pages switch to live Jotform submission automatically.
  */
 window.CORVUS_FORMS_CONFIG = {
   generalQuoteFormId: "263305935268059",

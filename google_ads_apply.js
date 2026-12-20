@@ -1,6 +1,6 @@
 /**
  * Corvus Labs LLC (corvuslabs.org) - Google Ads GitHub Bridge & Applier (Step 2 of 2)
- * Last Updated: 2026-12-19 9:30 PM CST
+ * Last Updated: 2026-12-19 10:25 PM CST
  *
  * SCHEDULE IN GOOGLE ADS: Daily at ~7:00 PM
  *
@@ -63,6 +63,7 @@ const AD_GROUP_CONFIGS = {
       "Commercial Aerial Thermography",
       "Detect Roof Moisture & Leaks",
       "Level 1 Certified Analysis",
+      "Level 1 Thermal Roof Scans",
       "Radiometric FLIR Drone Scans",
       "Houston Thermal Drone Scans",
       "FAA Part 107 Certified"
@@ -78,6 +79,7 @@ const AD_GROUP_CONFIGS = {
     headlines: [
       "Solar Farm Thermal Inspection",
       "Level 1 Certified Analysis",
+      "Level 1 Solar Thermography",
       "IEC 62446-3 Compliant Scans",
       "Commercial Solar From $750",
       "C&I & Utility Solar Arrays",
@@ -115,7 +117,7 @@ const AD_GROUP_CONFIGS = {
     headlines: [
       "Commercial Drone Inspection",
       "Roof & Tower Drone Audits",
-      "Wind Blade & Flare Inspections",
+      "Roofs, Towers & Flare Stacks",
       "48MP Optical Zoom Inspections",
       "Infrastructure Drone Audits",
       "Greater Houston & SE Texas",
@@ -124,7 +126,7 @@ const AD_GROUP_CONFIGS = {
       "Fast 24-Hr Photo Delivery"
     ],
     descriptions: [
-      "Safe, fast aerial inspections for roofs, towers, wind blades, flare stacks & tanks.",
+      "Safe, fast aerial inspections for commercial roofs, towers, flare stacks & industrial.",
       "48MP zoom imagery, radiometric thermal & GPS-tagged PDF reports across Texas & Gulf Coast."
     ]
   },

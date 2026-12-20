@@ -178,8 +178,6 @@
 "aerial inspection services"
 "powerline drone inspection"
 "industrial drone inspection"
-"wind turbine drone inspection"
-"wind turbine blade inspection drone"
 "flare stack drone inspection"
 "oil and gas drone inspection"
 "storage tank drone inspection"

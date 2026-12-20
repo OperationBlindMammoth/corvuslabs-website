@@ -209,7 +209,7 @@ timber investment
 minecraft
 christmas tree
 
-# Residential Solar, DIY Wind & Oil/Gas Job Exclusions
+# Residential Solar, Wind Turbine & Oil/Gas Job Exclusions
 "residential solar"
 "home solar"
 "house solar"
@@ -226,7 +226,8 @@ christmas tree
 "solar generator"
 "portable solar"
 "solar kit"
-"wind turbine for home"
-"mini wind turbine"
+"wind turbine"
+"wind farm"
+"wind blade"
 "oil rig jobs"
 "offshore jobs"

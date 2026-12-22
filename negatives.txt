@@ -134,6 +134,14 @@ manual
 firmware
 unboxing
 "best drones"
+[thermal drone]
+[thermal drones]
+[lidar drone]
+[lidar drones]
+geophysical
+"transit level"
+"kerr surveying"
+"tdb solutions"
 
 # Legal Land Surveying / Boundary Surveys & CAD Plans (Remote sensing, not PLS-sealed boundary surveys or CAD drafting)
 "alta survey"
@@ -184,6 +192,21 @@ lidar america
 [lidar map]
 geostationary
 lightning mapper
+satellite
+esri
+arcgis
+"google earth"
+"google maps"
+"world lidar"
+"my area"
+"lidar map"
+"lidar maps"
+"topographic map"
+"aerial map"
+"aerial maps"
+"view maps"
+"on a map"
+[lidar imagery]
 
 # Timber Inventory Exclusions (Arborist, Tree Removal, Lumber, Real Estate/REIT, Gaming)
 job

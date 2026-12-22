@@ -1,6 +1,6 @@
 /**
  * Corvus Labs LLC (corvuslabs.org) - Google Ads GitHub Bridge & Applier (Step 2 of 2)
- * Last Updated: 2026-12-20 04:45 PM CST
+ * Last Updated: 2026-12-22 5:45 PM CST
  *
  * SCHEDULE IN GOOGLE ADS: Daily at ~7:00 PM
  *
@@ -346,12 +346,16 @@ function syncLocationsFromGitHub() {
     }
     if (!canonicalNames.length) return;
 
+    const existingLocs = [];
     const existingIds = new Set();
     const locIter = targetCampaign.targeting().targetedLocations().get();
     while (locIter.hasNext()) {
-      existingIds.add(Number(locIter.next().getId()));
+      const loc = locIter.next();
+      existingLocs.push(loc);
+      existingIds.add(Number(loc.getId()));
     }
 
+    const desiredGeoIds = new Set();
     let addedCount = 0;
     let matchedCount = 0;
     const chunkSize = 40;
@@ -372,6 +376,7 @@ function syncLocationsFromGitHub() {
           const cname = gtc.canonicalName || gtc.canonical_name || "";
           if (geoId) {
             matchedCount++;
+            desiredGeoIds.add(geoId);
             if (!existingIds.has(geoId)) {
               targetCampaign.addLocation(geoId);
               existingIds.add(geoId);
@@ -384,7 +389,52 @@ function syncLocationsFromGitHub() {
         Logger.log("Notice querying geo_target_constant chunk: " + qErr);
       }
     }
-    Logger.log(">>> Location sync complete: matched " + matchedCount + "/" + canonicalNames.length + " locations; " + addedCount + " new locations added to " + targetCampaign.getName());
+
+    // Remove out-of-footprint locations (e.g., United States 2840 or state-wide targets)
+    // Safety guard: only prune when at least 100 locations matched from GitHub
+    let removedCount = 0;
+    if (desiredGeoIds.size >= 100) {
+      for (let j = 0; j < existingLocs.length; j++) {
+        const loc = existingLocs[j];
+        const locId = Number(loc.getId());
+        if (!desiredGeoIds.has(locId)) {
+          try {
+            const locName = (typeof loc.getName === "function") ? loc.getName() : String(locId);
+            loc.remove();
+            removedCount++;
+            Logger.log(">>> Removed out-of-footprint location: " + locName + " (" + locId + ")");
+          } catch (remLocErr) {
+            Logger.log("Notice removing location " + locId + ": " + remLocErr);
+          }
+        }
+      }
+    } else {
+      Logger.log("Notice: skipped stale-location removal because only " + desiredGeoIds.size + " locations matched.");
+    }
+
+    // Enforce PRESENCE-only geo targeting (prevent out-of-state "interest" clicks)
+    try {
+      const customerId = AdsApp.currentAccount().getCustomerId().replace(/-/g, "");
+      const campRes = "customers/" + customerId + "/campaigns/" + targetCampaign.getId();
+      const mRes = AdsApp.mutate({
+        campaignOperation: {
+          update: {
+            resourceName: campRes,
+            geoTargetTypeSetting: { positiveGeoTargetType: "PRESENCE" }
+          },
+          updateMask: "geo_target_type_setting.positive_geo_target_type"
+        }
+      });
+      if (mRes && typeof mRes.isSuccessful === "function" && !mRes.isSuccessful()) {
+        Logger.log("Notice setting PRESENCE geo target type: " + mRes.getErrors().join(" | "));
+      } else {
+        Logger.log(">>> Enforced campaign Location Option: PRESENCE only.");
+      }
+    } catch (geoOptErr) {
+      Logger.log("Notice setting PRESENCE geo target type: " + geoOptErr);
+    }
+
+    Logger.log(">>> Location sync complete: matched " + matchedCount + "/" + canonicalNames.length + " locations; added " + addedCount + "; removed " + removedCount + " out-of-footprint location(s) on " + targetCampaign.getName());
   } catch (err) {
     Logger.log("Notice syncing locations from GitHub: " + err);
   }
@@ -580,16 +630,26 @@ function syncPositiveKeywordsFromGitHub(ss) {
       }
     }
 
-    // Pause orphaned default starter Ad Group ("Ad group 1") if present so stale ads cannot serve
+    // Pause orphaned default starter Ad Group ("Ad group 1") and any enabled keywords inside it
     try {
       const orphanIter = targetCampaign.adGroups()
         .withCondition("Name = 'Ad group 1'")
-        .withCondition("Status = ENABLED")
         .get();
       while (orphanIter.hasNext()) {
         const orphanAg = orphanIter.next();
-        orphanAg.pause();
-        Logger.log(">>> Paused orphaned starter ad group: " + orphanAg.getName());
+        if (typeof orphanAg.isEnabled === "function" && orphanAg.isEnabled()) {
+          orphanAg.pause();
+          Logger.log(">>> Paused orphaned starter ad group: " + orphanAg.getName());
+        }
+        const orphanKwIter = orphanAg.keywords().withCondition("Status = ENABLED").get();
+        let orphanKwPaused = 0;
+        while (orphanKwIter.hasNext()) {
+          orphanKwIter.next().pause();
+          orphanKwPaused++;
+        }
+        if (orphanKwPaused > 0) {
+          Logger.log(">>> Paused " + orphanKwPaused + " stale keyword(s) inside " + orphanAg.getName());
+        }
       }
     } catch (oErr) {
       Logger.log("Notice checking orphaned starter ad group: " + oErr);

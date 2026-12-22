@@ -1,14 +1,50 @@
 /**
- * Corvus Labs LLC — LiDAR Timber Inventory Estimator & 100-Mile Huntsville Radius Map
+ * Corvus Labs LLC — LiDAR Timber Inventory Estimator & 100-Mile Huntsville/Spring Radius Map
  */
 (function () {
   "use strict";
 
   var HUNTSVILLE = { lat: 30.7235, lon: -95.5508 };
+  var SPRING = { lat: 30.0799, lon: -95.4172 };
   var FREE_RADIUS_MI = 100;
   var MAX_AUTO_TRAVEL_MI = 300;
-  var TRAVEL_RATE_PER_EXCESS_MI = 5;
+  var TRAVEL_RATE_PER_EXCESS_MI = 2.5;
   var METERS_PER_MILE = 1609.344;
+
+  var TOWN_FALLBACK = {
+    "huntsville": [30.7235, -95.5508, "Huntsville, Walker County, TX"],
+    "spring": [30.0799, -95.4172, "Spring, Harris County, TX"],
+    "conroe": [30.3119, -95.4560, "Conroe, Montgomery County, TX"],
+    "the woodlands": [30.1658, -95.4613, "The Woodlands, Montgomery County, TX"],
+    "lufkin": [31.3382, -94.7291, "Lufkin, Angelina County, TX"],
+    "nacogdoches": [31.6035, -94.6555, "Nacogdoches, Nacogdoches County, TX"],
+    "livingston": [30.7110, -94.9330, "Livingston, Polk County, TX"],
+    "crockett": [31.3182, -95.4566, "Crockett, Houston County, TX"],
+    "jasper": [30.9202, -93.9966, "Jasper, Jasper County, TX"],
+    "woodville": [30.7752, -94.4155, "Woodville, Tyler County, TX"],
+    "beaumont": [30.0802, -94.1266, "Beaumont, Jefferson County, TX"],
+    "tyler": [32.3513, -95.3011, "Tyler, Smith County, TX"],
+    "longview": [32.5007, -94.7405, "Longview, Gregg County, TX"],
+    "marshall": [32.5449, -94.3674, "Marshall, Harrison County, TX"],
+    "texarkana": [33.4418, -94.0477, "Texarkana, Bowie County, TX"],
+    "palestine": [31.7621, -95.6308, "Palestine, Anderson County, TX"],
+    "center": [31.7955, -94.1791, "Center, Shelby County, TX"],
+    "carthage": [32.1574, -94.3374, "Carthage, Panola County, TX"],
+    "liberty": [30.0580, -94.7955, "Liberty, Liberty County, TX"],
+    "cleveland": [30.3413, -95.0855, "Cleveland, Liberty County, TX"],
+    "coldspring": [30.5916, -95.1288, "Coldspring, San Jacinto County, TX"],
+    "trinity": [30.9455, -95.3755, "Trinity, Trinity County, TX"],
+    "madisonville": [30.9499, -95.9116, "Madisonville, Madison County, TX"],
+    "bryan": [30.6744, -96.3700, "Bryan, Brazos County, TX"],
+    "college station": [30.6280, -96.3344, "College Station, Brazos County, TX"],
+    "deridder": [30.8463, -93.2891, "DeRidder, Beauregard Parish, LA"],
+    "leesville": [31.1435, -93.2607, "Leesville, Vernon Parish, LA"],
+    "many": [31.5688, -93.4841, "Many, Sabine Parish, LA"],
+    "lake charles": [30.2266, -93.2174, "Lake Charles, Calcasieu Parish, LA"],
+    "natchitoches": [31.7607, -93.0863, "Natchitoches, Natchitoches Parish, LA"],
+    "alexandria": [31.3113, -92.4451, "Alexandria, Rapides Parish, LA"],
+    "shreveport": [32.5252, -93.7502, "Shreveport, Caddo Parish, LA"]
+  };
 
   var acresInput = document.getElementById("estAcres");
   var searchInput = document.getElementById("mapSearchInput");
@@ -78,12 +114,14 @@
     var customTravel = false;
 
     if (pinLat !== null && pinLon !== null) {
-      distanceMiles = Math.round(haversineMiles(HUNTSVILLE.lat, HUNTSVILLE.lon, pinLat, pinLon));
+      var distHuntsville = haversineMiles(HUNTSVILLE.lat, HUNTSVILLE.lon, pinLat, pinLon);
+      var distSpring = haversineMiles(SPRING.lat, SPRING.lon, pinLat, pinLon);
+      distanceMiles = Math.round(Math.min(distHuntsville, distSpring));
       if (distanceMiles > MAX_AUTO_TRAVEL_MI) {
         customTravel = true;
       } else if (distanceMiles > FREE_RADIUS_MI) {
         excessMiles = distanceMiles - FREE_RADIUS_MI;
-        travelFee = excessMiles * TRAVEL_RATE_PER_EXCESS_MI;
+        travelFee = Math.round(excessMiles * TRAVEL_RATE_PER_EXCESS_MI);
       }
     }
 
@@ -170,7 +208,7 @@
         formSummaryPill.hidden = false;
         var bits = [res.acres.toLocaleString("en-US") + " acres"];
         if (res.distanceMiles !== null) {
-          bits.push(res.distanceMiles + " mi from Huntsville");
+          bits.push(res.distanceMiles + " mi from Huntsville/Spring");
         }
         if (res.isCustomAcreage || res.customTravel) {
           bits.push("Estimated total: Custom quote");
@@ -202,25 +240,25 @@
       if (lidarLineVal) lidarLineVal.textContent = "Custom quote";
       if (travelLineRow) travelLineRow.hidden = !(res.distanceMiles !== null && (res.travelFee > 0 || res.customTravel));
       if (res.customTravel && travelLineLabel && travelLineVal) {
-        travelLineLabel.textContent = "Travel (" + res.distanceMiles + " miles from Huntsville):";
+        travelLineLabel.textContent = "Travel (" + res.distanceMiles + " miles from Huntsville/Spring):";
         travelLineVal.textContent = "Custom quote";
       } else if (res.travelFee > 0 && travelLineLabel && travelLineVal) {
-        travelLineLabel.textContent = "Travel (" + res.excessMiles + " miles beyond our 100-mile zone × $5):";
+        travelLineLabel.textContent = "Travel (" + res.excessMiles + " miles beyond our 100-mile zone × $2.50):";
         travelLineVal.textContent = formatUsd(res.travelFee);
       }
       if (totalValEl) totalValEl.textContent = "Custom quote";
       if (perAcreEl) perAcreEl.textContent = "";
-      setStateBox(acreageStateBox, "Tracts over 2,500 acres get a custom quote. Tell us about your property and we'll respond within one business day.", "ok");
+      setStateBox(acreageStateBox, "Tracts over 2,500 acres get a custom quote. Tell us about your property and we'll respond within 2–4 business hours.", "ok");
     } else {
       if (lidarLineVal) lidarLineVal.textContent = formatUsd(res.lidarTotal);
       if (res.customTravel) {
         if (travelLineRow) travelLineRow.hidden = false;
-        if (travelLineLabel) travelLineLabel.textContent = "Travel (" + res.distanceMiles + " miles from Huntsville):";
+        if (travelLineLabel) travelLineLabel.textContent = "Travel (" + res.distanceMiles + " miles from Huntsville/Spring):";
         if (travelLineVal) travelLineVal.textContent = "Custom quote";
         if (totalValEl) totalValEl.textContent = formatUsd(res.lidarTotal) + " + travel";
       } else if (res.travelFee > 0) {
         if (travelLineRow) travelLineRow.hidden = false;
-        if (travelLineLabel) travelLineLabel.textContent = "Travel (" + res.excessMiles + " miles beyond our 100-mile zone × $5):";
+        if (travelLineLabel) travelLineLabel.textContent = "Travel (" + res.excessMiles + " miles beyond our 100-mile zone × $2.50):";
         if (travelLineVal) travelLineVal.textContent = formatUsd(res.travelFee);
         if (totalValEl) totalValEl.textContent = formatUsd(res.grandTotal);
       } else {
@@ -245,7 +283,7 @@
     } else if (res.travelFee > 0) {
       setStateBox(
         travelStateBox,
-        "Your property is " + res.distanceMiles + " miles from Huntsville, so a travel fee of " + formatUsd(res.travelFee) + " applies for the " + res.excessMiles + " miles past our 100-mile zone.",
+        "Your property is " + res.distanceMiles + " miles from Huntsville/Spring, so a travel fee of " + formatUsd(res.travelFee) + " applies for the " + res.excessMiles + " miles past our 100-mile zone.",
         "warn"
       );
     } else {
@@ -301,16 +339,23 @@
       maxZoom: 18
     }).addTo(map);
 
-    // 100-mile free radius ring centered on Huntsville
+    // 100-mile free radius rings centered on Huntsville and Spring
     window.L.circle([HUNTSVILLE.lat, HUNTSVILLE.lon], {
       radius: FREE_RADIUS_MI * METERS_PER_MILE,
       color: "#16a34a",
       weight: 2,
       fillColor: "#22c55e",
-      fillOpacity: 0.14
+      fillOpacity: 0.12
+    }).addTo(map);
+    window.L.circle([SPRING.lat, SPRING.lon], {
+      radius: FREE_RADIUS_MI * METERS_PER_MILE,
+      color: "#16a34a",
+      weight: 2,
+      fillColor: "#22c55e",
+      fillOpacity: 0.08
     }).addTo(map);
 
-    // Huntsville base marker
+    // Huntsville & Spring base markers
     window.L.circleMarker([HUNTSVILLE.lat, HUNTSVILLE.lon], {
       radius: 6,
       color: "#064e3b",
@@ -318,6 +363,13 @@
       fillColor: "#22c55e",
       fillOpacity: 1
     }).addTo(map).bindTooltip("Corvus Labs — Huntsville, TX (100-mi center)");
+    window.L.circleMarker([SPRING.lat, SPRING.lon], {
+      radius: 6,
+      color: "#064e3b",
+      weight: 2,
+      fillColor: "#22c55e",
+      fillOpacity: 1
+    }).addTo(map).bindTooltip("Corvus Labs — Spring, TX (100-mi center)");
 
     map.on("click", function (ev) {
       state.userEditedFormLocation = false;
@@ -346,29 +398,51 @@
       .catch(function () {});
   }
 
+  function lookupFallbackTown(q) {
+    var norm = q.toLowerCase().replace(/,\s*(tx|texas|la|louisiana)\b/g, "").replace(/\b(county|parish)\b/g, "").trim();
+    if (TOWN_FALLBACK[norm]) return TOWN_FALLBACK[norm];
+    var keys = Object.keys(TOWN_FALLBACK);
+    for (var i = 0; i < keys.length; i++) {
+      if (norm === keys[i] || norm.indexOf(keys[i]) === 0) return TOWN_FALLBACK[keys[i]];
+    }
+    return null;
+  }
+
   function runLocationSearch() {
     if (!searchInput) return;
     var q = searchInput.value.trim();
     if (!q) return;
-    var queryWithState = /\b(tx|texas|la|louisiana)\b/i.test(q) ? q : q + ", Texas";
+    var fallbackHit = lookupFallbackTown(q);
     if (searchStatus) searchStatus.textContent = "Searching…";
 
-    fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=" + encodeURIComponent(queryWithState))
+    fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-100.5,33.7,-91.5,27.5&bounded=0&q=" + encodeURIComponent(q))
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (rows) {
-        if (!rows || !rows.length) {
-          if (searchStatus) searchStatus.textContent = "No match found. Try a Texas town or county, or click the map.";
+        if (rows && rows.length) {
+          var hit = rows[0];
+          var lat = parseFloat(hit.lat);
+          var lon = parseFloat(hit.lon);
+          var shortName = (hit.display_name || q).split(",").slice(0, 3).join(",").trim();
+          if (searchStatus) searchStatus.textContent = "Pinned: " + shortName;
+          state.userEditedFormLocation = false;
+          placePin(lat, lon, shortName, true);
           return;
         }
-        var hit = rows[0];
-        var lat = parseFloat(hit.lat);
-        var lon = parseFloat(hit.lon);
-        var shortName = (hit.display_name || q).split(",").slice(0, 3).join(",").trim();
-        if (searchStatus) searchStatus.textContent = "Pinned: " + shortName;
-        state.userEditedFormLocation = false;
-        placePin(lat, lon, shortName, true);
+        if (fallbackHit) {
+          if (searchStatus) searchStatus.textContent = "Pinned: " + fallbackHit[2];
+          state.userEditedFormLocation = false;
+          placePin(fallbackHit[0], fallbackHit[1], fallbackHit[2], true);
+          return;
+        }
+        if (searchStatus) searchStatus.textContent = "No match found. Try a TX or LA town/county, or click the map.";
       })
       .catch(function () {
+        if (fallbackHit) {
+          if (searchStatus) searchStatus.textContent = "Pinned: " + fallbackHit[2];
+          state.userEditedFormLocation = false;
+          placePin(fallbackHit[0], fallbackHit[1], fallbackHit[2], true);
+          return;
+        }
         if (searchStatus) searchStatus.textContent = "Search unavailable right now. Click directly on the map to drop your pin.";
       });
   }
@@ -475,7 +549,7 @@
       if (state.pinLat !== null && state.pinLon !== null) {
         summaryLines.push("Dropped pin: " + state.pinLat.toFixed(5) + ", " + state.pinLon.toFixed(5));
         if (res && res.distanceMiles !== null) {
-          summaryLines.push("Distance from Huntsville: " + res.distanceMiles + " mi");
+          summaryLines.push("Distance from Huntsville/Spring: " + res.distanceMiles + " mi");
           summaryLines.push("Travel fee: " + (res.customTravel ? "Custom quote (>300 mi)" : formatUsd(res.travelFee)));
         }
       }
@@ -489,6 +563,13 @@
     }, true);
   }
 
-  initMap();
-  renderEstimate();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      initMap();
+      renderEstimate();
+    });
+  } else {
+    initMap();
+    renderEstimate();
+  }
 })();

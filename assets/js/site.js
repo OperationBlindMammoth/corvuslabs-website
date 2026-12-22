@@ -32,6 +32,14 @@
     return "page";
   };
 
+  var prefersReducedMotion = function () {
+    return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  };
+
+  var scrollBehavior = function () {
+    return prefersReducedMotion() ? "auto" : "smooth";
+  };
+
   var focusFirstFormField = function (target) {
     if (!target) return;
     var field = target.querySelector(
@@ -49,15 +57,38 @@
   // ── 1. Mobile Navigation Drawer ──
   var mobileNavToggle = document.getElementById("mobileNavToggle");
   var mobileNavDrawer = document.getElementById("mobileNavDrawer");
+  var closeMobileDrawer = function (returnFocus) {
+    if (!mobileNavDrawer || !mobileNavDrawer.classList.contains("open")) return;
+    mobileNavDrawer.classList.remove("open");
+    if (mobileNavToggle) {
+      mobileNavToggle.setAttribute("aria-expanded", "false");
+      if (returnFocus && typeof mobileNavToggle.focus === "function") {
+        mobileNavToggle.focus();
+      }
+    }
+  };
   if (mobileNavToggle && mobileNavDrawer) {
-    mobileNavToggle.addEventListener("click", function () {
+    mobileNavToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
       var isOpen = mobileNavDrawer.classList.toggle("open");
       mobileNavToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (isOpen) {
+        var firstLink = mobileNavDrawer.querySelector("a, button");
+        if (firstLink && typeof firstLink.focus === "function") {
+          window.setTimeout(function () {
+            try { firstLink.focus({ preventScroll: true }); } catch (err) { firstLink.focus(); }
+          }, 40);
+        }
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (!mobileNavDrawer.classList.contains("open")) return;
+      if (mobileNavDrawer.contains(e.target) || mobileNavToggle.contains(e.target)) return;
+      closeMobileDrawer(false);
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && mobileNavDrawer.classList.contains("open")) {
-        mobileNavDrawer.classList.remove("open");
-        mobileNavToggle.setAttribute("aria-expanded", "false");
+        closeMobileDrawer(true);
       }
     });
   }
@@ -108,13 +139,8 @@
       }
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth" });
-        if (mobileNavDrawer && mobileNavDrawer.classList.contains("open")) {
-          mobileNavDrawer.classList.remove("open");
-          if (mobileNavToggle) {
-            mobileNavToggle.setAttribute("aria-expanded", "false");
-          }
-        }
+        target.scrollIntoView({ behavior: scrollBehavior() });
+        closeMobileDrawer(false);
         if (targetId === "#contact" || targetId === "#demo") {
           window.setTimeout(function () {
             focusFirstFormField(target);
@@ -407,7 +433,7 @@
     panel.setAttribute("aria-live", "polite");
     var headingText = isDemo ? "Demo Request Received!" : (isTimber ? "Thanks, we've got it." : "Request Received!");
     var bodyHtml = isTimber
-      ? "<p>We'll review your property and send your written quote within <strong>one business day</strong>. In the meantime, if you have a plat, deed map, or appraisal-district map, reply to the confirmation email with the file attached.</p>"
+      ? "<p>We'll review your property and send your written quote within <strong>2–4 business hours</strong>. In the meantime, if you have a plat, deed map, or appraisal-district map, reply to the confirmation email with the file attached.</p>"
       : "<p>Thank you for reaching out to Corvus Labs. Our flight operations team has your details and will follow up within <strong>2–4 business hours</strong>.</p>";
     var metaHtml = isTimber
       ? '<p class="corvus-success-meta">Questions? Call <a href="' + phoneHref + '">' + phoneDisplay + '</a> or email <a href="mailto:' + primaryEmail + '">' + primaryEmail + '</a>.</p>'
@@ -437,7 +463,7 @@
         if (notice) notice.classList.remove("visible");
         panel.remove();
         form.style.display = "";
-        form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        form.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
       });
     }
 
@@ -445,12 +471,132 @@
     if (topBtn) {
       topBtn.addEventListener("click", function (ev) {
         ev.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
       });
     }
 
-    panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    panel.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
   };
+
+  // ── 3b. Quick-Quote Modal (for instant above-the-fold conversion on service pages & home) ──
+  var quickQuoteDialog = null;
+  var hasContactSection = Boolean(document.getElementById("contact"));
+  if (hasContactSection && pageTag !== "multispectral" && typeof document.createElement === "function") {
+    var SERVICE_MAP = {
+      lidar: "Aerial LiDAR Scanning",
+      timber: "Aerial LiDAR Scanning",
+      thermal: "Thermal Inspection (Roof, Solar, Electrical)",
+      solar: "Thermal Inspection (Roof, Solar, Electrical)",
+      photogrammetry: "Photogrammetry / 2D Orthomosaic & Earthwork",
+      homebuilders: "Photogrammetry / 2D Orthomosaic & Earthwork",
+      "christmas-trees": "Photogrammetry / 2D Orthomosaic & Earthwork",
+      nurseries: "Photogrammetry / 2D Orthomosaic & Earthwork",
+      inspection: "Aerial Visual Inspection",
+      vineyards: "Multispectral / Ag Mapping",
+      video: "Aerial Videography & FPV",
+      home: "Not Sure — Need a Recommendation"
+    };
+    var mappedService = SERVICE_MAP[pageTag] || "Not Sure — Need a Recommendation";
+
+    quickQuoteDialog = document.createElement("dialog");
+    quickQuoteDialog.id = "corvusQuickQuoteDialog";
+    quickQuoteDialog.className = "corvus-quick-quote-dialog";
+    quickQuoteDialog.setAttribute("aria-labelledby", "corvusQuickQuoteTitle");
+    quickQuoteDialog.innerHTML =
+      '<div class="corvus-qq-head">' +
+        '<div>' +
+          '<h3 id="corvusQuickQuoteTitle">Get a 2–4 Hour Quote</h3>' +
+          '<p>Quick 4-field request — no spam, direct to our Spring &amp; Huntsville flight crew.</p>' +
+        '</div>' +
+        '<button type="button" class="corvus-qq-close" id="corvusQuickQuoteClose" aria-label="Close quote modal">&times;</button>' +
+      '</div>' +
+      '<form id="quick-quote-form" action="#contact" method="post" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="on" data-corvus-form="general" data-source="' + pageTag + '_modal">' +
+        '<input type="hidden" name="formID" value="">' +
+        '<input type="hidden" name="q6_sourcePage" data-field-key="sourcePage" value="' + pageTag + ' (quick-quote modal)">' +
+        '<input type="hidden" name="q10_serviceType" data-field-key="serviceType" value="' + mappedService + '">' +
+        '<input type="hidden" name="uploadServerUrl" value="https://upload.jotform.com/upload">' +
+        '<input type="hidden" class="simple_spc" name="simple_spc" value="">' +
+        '<div class="corvus-qq-group">' +
+          '<label for="qq_name">Name *</label>' +
+          '<input type="text" id="qq_name" name="q3_name" data-field-key="name" placeholder="Your name" required>' +
+        '</div>' +
+        '<div class="corvus-qq-row">' +
+          '<div class="corvus-qq-group">' +
+            '<label for="qq_email">Email *</label>' +
+            '<input type="email" id="qq_email" name="q4_email" data-field-key="email" placeholder="you@company.com" required>' +
+          '</div>' +
+          '<div class="corvus-qq-group">' +
+            '<label for="qq_phone">Phone (optional)</label>' +
+            '<input type="tel" id="qq_phone" name="q5_phoneNumber[full]" data-field-key="phone" placeholder="(936) 555-0199">' +
+          '</div>' +
+        '</div>' +
+        '<div class="corvus-qq-group">' +
+          '<label for="qq_details">City, Approx. Size &amp; Project Details *</label>' +
+          '<textarea id="qq_details" name="q9_projectDetails" data-field-key="details" placeholder="Where is the site, roughly how large, and what do you need?" required></textarea>' +
+        '</div>' +
+        '<div style="display:none">Should be Empty: <input type="text" name="website" value=""></div>' +
+        '<button type="submit" class="corvus-qq-submit" id="quick-quote-submit">Send Quick Quote Request</button>' +
+        '<div class="corvus-qq-foot">' +
+          '<a href="#contact" id="corvusQqFullFormLink">Need detailed options or boundary upload? Jump to full form &darr;</a>' +
+        '</div>' +
+      '</form>';
+    document.body.appendChild(quickQuoteDialog);
+
+    var openQuickQuote = function (triggerEl) {
+      if (!quickQuoteDialog || typeof quickQuoteDialog.showModal !== "function") return false;
+      closeMobileDrawer(false);
+      trackEvent("quote_cta_click", {
+        event_category: "Quote Funnel",
+        event_label: pageTag,
+        cta_location: inferCtaLocation(triggerEl) + "_modal",
+        cta_text: (triggerEl && triggerEl.textContent ? triggerEl.textContent : "Get a Quote").trim().slice(0, 60),
+        target_section: "quick_quote_modal"
+      });
+      if (!quickQuoteDialog.open) quickQuoteDialog.showModal();
+      var firstField = quickQuoteDialog.querySelector("#qq_name");
+      if (firstField && typeof firstField.focus === "function") {
+        window.setTimeout(function () {
+          try { firstField.focus({ preventScroll: true }); } catch (err) { firstField.focus(); }
+        }, 60);
+      }
+      return true;
+    };
+
+    var qqCloseBtn = document.getElementById("corvusQuickQuoteClose");
+    if (qqCloseBtn) {
+      qqCloseBtn.addEventListener("click", function () {
+        if (quickQuoteDialog.open) quickQuoteDialog.close();
+      });
+    }
+    quickQuoteDialog.addEventListener("click", function (ev) {
+      if (ev.target === quickQuoteDialog && quickQuoteDialog.open) {
+        quickQuoteDialog.close();
+      }
+    });
+    var qqJumpLink = document.getElementById("corvusQqFullFormLink");
+    if (qqJumpLink) {
+      qqJumpLink.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        if (quickQuoteDialog.open) quickQuoteDialog.close();
+        var contactEl = document.getElementById("contact");
+        if (contactEl) {
+          contactEl.scrollIntoView({ behavior: scrollBehavior() });
+          window.setTimeout(function () { focusFirstFormField(contactEl); }, 420);
+        }
+      });
+    }
+
+    // Wire desktop header "Get a Quote" button to open modal
+    document.querySelectorAll('header .nav-btn[href="#contact"]').forEach(function (btn) {
+      btn.addEventListener("click", function (ev) {
+        if (typeof quickQuoteDialog.showModal === "function") {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          openQuickQuote(btn);
+        }
+      }, true);
+    });
+  }
 
   var anyFormSubmitted = false;
 
@@ -527,7 +673,7 @@
             '<a class="corvus-notice-btn secondary" href="' + (cfg.contactPhoneHref || "tel:3026011586") + '">Call ' + (cfg.contactPhoneDisplay || "(302) 601-1586") + '</a>' +
           '</div>';
         notice.classList.add("visible");
-        notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        notice.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
         return;
       }
 
@@ -622,7 +768,7 @@
               '<a class="corvus-notice-btn secondary" href="' + (cfg.contactPhoneHref || "tel:3026011586") + '">Call ' + (cfg.contactPhoneDisplay || "(302) 601-1586") + '</a>' +
             '</div>';
           notice.classList.add("visible");
-          notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          notice.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
           if (detailsEl && originalDetailsVal !== null) {
             detailsEl.value = originalDetailsVal;
             form.removeAttribute("data-original-details");
@@ -749,6 +895,20 @@
     var barLink = bar.querySelector("a");
     if (barLink) {
       barLink.addEventListener("click", function (ev) {
+        if (quickQuoteDialog && typeof quickQuoteDialog.showModal === "function" && pageTag !== "multispectral" && pageTag !== "lidar" && pageTag !== "timber") {
+          ev.preventDefault();
+          trackEvent("quote_cta_click", {
+            event_category: "Quote Funnel",
+            event_label: pageTag,
+            cta_location: "mobile_sticky_bar",
+            cta_text: (barLink.textContent || "").trim(),
+            target_section: "quick_quote_modal"
+          });
+          if (!quickQuoteDialog.open) quickQuoteDialog.showModal();
+          var qName = quickQuoteDialog.querySelector("#qq_name");
+          if (qName) window.setTimeout(function () { try { qName.focus({ preventScroll: true }); } catch (err) { qName.focus(); } }, 60);
+          return;
+        }
         ev.preventDefault();
         trackEvent("quote_cta_click", {
           event_category: "Quote Funnel",
@@ -757,7 +917,7 @@
           cta_text: (barLink.textContent || "").trim(),
           target_section: targetScrollSection.id
         });
-        targetScrollSection.scrollIntoView({ behavior: "smooth" });
+        targetScrollSection.scrollIntoView({ behavior: scrollBehavior() });
         window.setTimeout(function () {
           focusFirstFormField(targetScrollSection);
         }, 420);
@@ -849,17 +1009,56 @@
   }
 
   document.querySelectorAll("[data-tab-group]").forEach(function (container) {
-    var buttons = container.querySelectorAll("[role='tab']");
+    var buttons = Array.prototype.slice.call(container.querySelectorAll("[role='tab']"));
     var panels = container.querySelectorAll("[role='tabpanel']");
-    buttons.forEach(function (tabBtn) {
+    var activateTab = function (tabBtn, moveFocus) {
+      var targetId = tabBtn.getAttribute("aria-controls");
+      buttons.forEach(function (b) {
+        var selected = b === tabBtn;
+        b.setAttribute("aria-selected", selected ? "true" : "false");
+        b.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+      panels.forEach(function (panel) {
+        panel.hidden = panel.id !== targetId;
+      });
+      if (moveFocus && typeof tabBtn.focus === "function") tabBtn.focus();
+    };
+    buttons.forEach(function (tabBtn, idx) {
+      tabBtn.setAttribute("tabindex", tabBtn.getAttribute("aria-selected") === "true" ? "0" : "-1");
       tabBtn.addEventListener("click", function () {
-        var targetId = tabBtn.getAttribute("aria-controls");
-        buttons.forEach(function (b) {
-          b.setAttribute("aria-selected", b === tabBtn ? "true" : "false");
-        });
-        panels.forEach(function (panel) {
-          panel.hidden = panel.id !== targetId;
-        });
+        activateTab(tabBtn, false);
+      });
+      tabBtn.addEventListener("keydown", function (e) {
+        var nextIdx = idx;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % buttons.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + buttons.length) % buttons.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = buttons.length - 1;
+        else return;
+        e.preventDefault();
+        activateTab(buttons[nextIdx], true);
+      });
+    });
+  });
+
+  // ── 5. Click-to-Play YouTube Facades ──
+  document.querySelectorAll("[data-yt-facade]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var videoId = btn.getAttribute("data-yt-facade") || "";
+      if (!/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) return;
+      var title = btn.getAttribute("data-yt-title") || "Corvus Labs aerial video";
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
+      iframe.title = title;
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+      btn.parentNode.replaceChild(iframe, btn);
+      trackEvent("video_play", {
+        event_category: "Engagement",
+        event_label: pageTag,
+        video_id: videoId,
+        video_title: title.slice(0, 80)
       });
     });
   });

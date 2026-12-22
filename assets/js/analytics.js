@@ -17,13 +17,8 @@
   var debugParam = /[?&]corvus_debug=1(?:&|$)/.test(window.location.search);
   var debugMode = Boolean(cfg.enableDebugLogging) || debugParam;
   var hostname = (window.location && window.location.hostname ? window.location.hostname : "").toLowerCase();
-  var isLocalEnv =
-    window.location.protocol === "file:" ||
-    hostname === "" ||
-    hostname === "localhost" ||
-    hostname === "127.0.0.1" ||
-    hostname === "[::1]" ||
-    /\.local$/.test(hostname);
+  var isProdHost = hostname === "corvuslabs.org" || hostname === "www.corvuslabs.org";
+  var isLocalEnv = !isProdHost;
 
   function debugLog() {
     if (!debugMode || typeof console === "undefined" || typeof console.log !== "function") return;
@@ -104,7 +99,7 @@
   // ── 2. Load Google Tag (gtag.js) into <head> when configured (production hosts only) ──
   var primaryTagId = !isLocalEnv ? (isValidGa4 ? ga4Id : (isValidAds ? adsId : "")) : "";
   if (isLocalEnv) {
-    debugLog("Local/dev host detected (" + (hostname || window.location.protocol) + ") — live GA4 & Google Ads network hits suppressed.");
+    debugLog("Non-production host detected (" + (hostname || window.location.protocol) + ") — live GA4 & Google Ads network hits suppressed.");
   } else if (primaryTagId) {
     var scriptEl = document.createElement("script");
     scriptEl.async = true;

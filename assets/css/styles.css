@@ -1141,3 +1141,365 @@ header .nav-dropdown-menu a.active {
 .mobile-nav-drawer .drawer-sub-link {
     padding-left: 14px !important;
 }
+
+/* ── QUICK-QUOTE MODAL DIALOG ── */
+dialog.corvus-quick-quote-dialog {
+    width: min(92vw, 520px);
+    max-height: 92vh;
+    margin: auto;
+    padding: 26px 26px 22px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(11, 15, 25, 0.98);
+    color: #f8fafc;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+dialog.corvus-quick-quote-dialog::backdrop {
+    background: rgba(4, 7, 13, 0.8);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.corvus-qq-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.corvus-qq-head h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 4px 0;
+}
+
+.corvus-qq-head p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #94a3b8;
+    line-height: 1.45;
+}
+
+.corvus-qq-close {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.corvus-qq-close:hover,
+.corvus-qq-close:focus-visible {
+    background: rgba(255, 255, 255, 0.14);
+    outline: 2px solid var(--accent, #00e5ff);
+    outline-offset: 2px;
+}
+
+.corvus-qq-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.corvus-qq-group {
+    margin-bottom: 14px;
+}
+
+.corvus-qq-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 6px;
+}
+
+.corvus-qq-group input,
+.corvus-qq-group textarea {
+    width: 100%;
+    padding: 10px 13px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.corvus-qq-group input:focus,
+.corvus-qq-group textarea:focus {
+    outline: none;
+    border-color: var(--accent, #00ff88);
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.16);
+}
+
+.corvus-qq-group textarea {
+    min-height: 82px;
+    resize: vertical;
+}
+
+.corvus-qq-submit {
+    width: 100%;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 9px;
+    background: var(--accent, var(--accent-green, #00ff88));
+    color: #06101e;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.corvus-qq-submit:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.corvus-qq-submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+.corvus-qq-foot {
+    text-align: center;
+    margin-top: 12px;
+}
+
+.corvus-qq-foot a {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    text-decoration: none;
+}
+
+.corvus-qq-foot a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+    dialog.corvus-quick-quote-dialog {
+        padding: 20px 18px 18px;
+    }
+    .corvus-qq-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── CLICK-TO-PLAY YOUTUBE FACADES ── */
+.yt-facade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: #0b0f19;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.yt-facade img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.88;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.yt-facade:hover img,
+.yt-facade:focus-visible img {
+    transform: scale(1.03);
+    opacity: 1;
+}
+
+.yt-facade-play {
+    position: relative;
+    z-index: 2;
+    width: 68px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(11, 15, 25, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.yt-facade:hover .yt-facade-play,
+.yt-facade:focus-visible .yt-facade-play {
+    background: #ef4444;
+    border-color: #ef4444;
+    transform: scale(1.06);
+}
+
+.yt-facade-play::after {
+    content: "";
+    display: block;
+    margin-left: 4px;
+    border-style: solid;
+    border-width: 10px 0 10px 18px;
+    border-color: transparent transparent transparent #ffffff;
+}
+
+/* ── FOUNDER / FLIGHT CREW BIO CARDS ── */
+.crew-block {
+    max-width: 1140px;
+    margin: 44px auto 0;
+}
+
+.crew-heading {
+    text-align: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--text-main, #ffffff);
+    margin: 0 0 8px;
+}
+
+.crew-sub {
+    text-align: center;
+    font-size: 0.94rem;
+    color: var(--text-muted, #a0aec0);
+    margin: 0 0 24px;
+}
+
+.crew-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.crew-card {
+    background: rgba(25, 33, 48, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 24px 26px;
+}
+
+.crew-role {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--corvus-amber, #f59e0b);
+    margin-bottom: 6px;
+}
+
+.crew-card h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin: 0 0 8px;
+}
+
+.crew-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted, #a0aec0);
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+.crew-card a {
+    font-size: 0.85rem;
+    color: var(--accent, var(--accent-green, #00e5ff));
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.crew-card a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .crew-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── GLOBAL ACCESSIBILITY: REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ── PREVIEW BANNER (only shown on preview builds) ── */
+.corvus-preview-banner {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    z-index: 2000;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.96);
+    color: #0b0f19;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.corvus-preview-banner a {
+    color: #0b0f19;
+    text-decoration: underline;
+}
+
+.corvus-preview-banner button {
+    border: 0;
+    background: rgba(11, 15, 25, 0.16);
+    color: #0b0f19;
+    border-radius: 999px;
+    width: 20px;
+    height: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+}
+
+@media (max-width: 1080px) {
+    .corvus-preview-banner {
+        bottom: auto;
+        top: 66px;
+        left: 10px;
+        right: 10px;
+        justify-content: space-between;
+        border-radius: 10px;
+    }
+}

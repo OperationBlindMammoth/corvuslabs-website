@@ -252,10 +252,13 @@
                 }
 
                 if (form) {
+                    var managedValues = {};
+                    SCOPE_DATA.standard.formDeliverables.forEach(function (v) { managedValues[v] = true; });
+                    SCOPE_DATA.engineering.formDeliverables.forEach(function (v) { managedValues[v] = true; });
                     var boxes = form.querySelectorAll('input[name="q7_whatData[]"]');
                     boxes.forEach(function (cb) {
-                        if (meta.formDeliverables.indexOf(cb.value) !== -1) {
-                            cb.checked = true;
+                        if (managedValues[cb.value]) {
+                            cb.checked = meta.formDeliverables.indexOf(cb.value) !== -1;
                         }
                     });
                 }

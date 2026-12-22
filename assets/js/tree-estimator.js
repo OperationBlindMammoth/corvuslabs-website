@@ -149,15 +149,19 @@
         sizeField.value = currentState.acres + " acres (~" + currentState.miles + " mi from Huntsville/Spring)";
       }
       if (detailsField) {
-        var summary = [
+        var summaryLines = [
+          "[Tree Estimator]",
           "Online estimate: " + (currentState.customQuote ? "Custom Quote" : fmtUsdExact(currentState.total)),
           "Planted acreage: " + currentState.acres + " ac",
           "Approx. distance: " + currentState.miles + " mi"
         ];
-        if (addThermal && addThermal.checked) summary.push("Add-on: Midday Thermal Irrigation Audit");
-        if (addLidar && addLidar.checked) summary.push("Add-on: Aerial LiDAR (closed canopy / wooded expansion)");
-        if (addOrtho && addOrtho.checked) summary.push("Add-on: Standalone High-Res RGB Orthomosaic GeoTIFF (taxable line item)");
-        detailsField.value = summary.join(" | ");
+        if (addThermal && addThermal.checked) summaryLines.push("Add-on: Midday Thermal Irrigation Audit");
+        if (addLidar && addLidar.checked) summaryLines.push("Add-on: Aerial LiDAR (closed canopy / wooded expansion)");
+        if (addOrtho && addOrtho.checked) summaryLines.push("Add-on: Standalone High-Res RGB Orthomosaic GeoTIFF (taxable line item)");
+        var summaryBlock = summaryLines.join("\n");
+        var existing = detailsField.value.trim();
+        var cleaned = existing.replace(/\[Tree Estimator\][\s\S]*?(?:\n\n|$)/, "").trim();
+        detailsField.value = cleaned ? (summaryBlock + "\n\n" + cleaned) : summaryBlock;
       }
 
       if (feedbackEl) {

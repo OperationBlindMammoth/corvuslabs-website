@@ -4,7 +4,7 @@ This website mirrors the upgraded **3-form architecture** on `densmoredroneservi
 
 - `assets/js/forms-config.js`
 
-You do **not** need to edit any of the 10 HTML pages when activating your live Jotforms.
+You do **not** need to edit any of the 13 service pages when activating your live Jotforms.
 
 ---
 
@@ -12,7 +12,7 @@ You do **not** need to edit any of the 10 HTML pages when activating your live J
 
 | Config Key (`assets/js/forms-config.js`) | Pages Powered | Clone From (Densmore) | Purpose |
 | :--- | :--- | :--- | :--- |
-| `generalQuoteFormId` | `/`, `/thermal`, `/photogrammetry`, `/inspection`, `/video`, `/homebuilders`, `/vineyards`, `/timber` | `263305935268059` (*Start Your Drone Project*) | General commercial quotes with split Name/Email/Phone, 7-option Service Type dropdown (pre-selected per page), and hidden `Source Page`. |
+| `generalQuoteFormId` | `/`, `/thermal`, `/solar`, `/photogrammetry`, `/inspection`, `/video`, `/homebuilders`, `/vineyards`, `/timber`, `/christmas-trees`, `/nurseries` | `263305935268059` (*Start Your Drone Project*) | General commercial quotes with split Name/Email/Phone, 7-option Service Type dropdown (pre-selected per page), and hidden `Source Page`. |
 | `lidarQuoteFormId` | `/lidar` | `262507242410042` (*Quick LiDAR Quote*) | Dedicated LiDAR mapping form with KMZ/SHP/DXF boundary upload, acreage, and 7 LiDAR deliverables. |
 | `multispectralDemoFormId` | `/multispectral` | `260397075726061` (*Free 50-Acre Demo*) | Native background-submitted form for precision agriculture demo scheduling. |
 
@@ -31,4 +31,4 @@ Cloning inside Jotform preserves **every internal `qN_...` field ID** automatica
 4. Clone **`260397075726061`** → rename to **Corvus Labs — 50-Acre Multispectral Demo**:
    - Update notification emails to `cchandler@corvuslabs.org` and `curtis@corvuslabs.org`, and update branding to **Corvus Labs LLC**.
    - Copy the new 15-digit Form ID into `multispectralDemoFormId`.
-5. Paste all 3 numeric IDs into `assets/js/forms-config.js`, commit, and push — all 10 pages go live immediately.
+5. Paste all 3 numeric IDs into `assets/js/forms-config.js`, commit, and push — all 13 service pages go live immediately.

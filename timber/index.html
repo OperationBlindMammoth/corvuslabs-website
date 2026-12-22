@@ -17,13 +17,13 @@
     <meta property="og:url" content="https://corvuslabs.org/timber">
     <meta property="og:title" content="LiDAR Timber Inventory in East Texas | Corvus Labs">
     <meta property="og:description" content="Count every tree on your land with aerial LiDAR. Whole-tract timber inventory from $3,250 up to 150 acres, priced by the acre. Instant online estimate.">
-    <meta property="og:image" content="https://corvuslabs.org/assets/img/corvus-og-card.png">
+    <meta property="og:image" content="https://corvuslabs.org/assets/img/hero-lidar.webp">
     <meta property="og:site_name" content="Corvus Labs">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://corvuslabs.org/timber">
     <meta name="twitter:title" content="LiDAR Timber Inventory in East Texas | Corvus Labs">
     <meta name="twitter:description" content="Count every tree on your land with aerial LiDAR. Whole-tract timber inventory from $3,250 up to 150 acres, priced by the acre. Instant online estimate.">
-    <meta name="twitter:image" content="https://corvuslabs.org/assets/img/corvus-og-card.png">
+    <meta name="twitter:image" content="https://corvuslabs.org/assets/img/hero-lidar.webp">
 
     <script type="application/ld+json">
 {
@@ -158,10 +158,10 @@
         },
         {
           "@type": "Question",
-          "name": "What does it cost if my land is far from Huntsville?",
+          "name": "What does it cost if my land is far from Huntsville or Spring?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nothing extra within 100 miles. Beyond that, $5 for each mile past the 100-mile line. The estimator calculates it when you drop a pin."
+            "text": "Nothing extra within 100 miles of Huntsville or Spring, TX. Beyond that, $2.50 for each mile past the 100-mile line. The estimator calculates it when you drop a pin."
           }
         },
         {
@@ -188,7 +188,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <link rel="stylesheet" href="/assets/css/pages/timber.css">
     <link rel="stylesheet" href="/assets/css/styles.css">
@@ -278,6 +278,8 @@
 
 <!-- ── HERO ── -->
 <section class="hero">
+    <img src="/assets/img/hero-lidar.webp" alt="Aerial LiDAR tree canopy and bare-earth terrain model across East Texas timberland" class="hero-bg" fetchpriority="high" width="1920" height="880">
+    <div class="hero-overlay"></div>
     <div class="hero-container">
         <div class="badge">LiDAR Timber &amp; Terrain Inventory</div>
         <h1>Know exactly what <span>timber you have.</span></h1>
@@ -497,8 +499,8 @@
                     <p>Your inventory has to be objective. If our fee depended on how much timber we found, you would have no reason to trust the number. A fixed price per acre also keeps the data usable by your forester, CPA, lender, or appraiser.</p>
                 </div>
                 <div class="pricing-note-card">
-                    <h3>Travel within 100 miles of Huntsville is included</h3>
-                    <p>Beyond that you pay only for the extra distance, $5 for each mile past the 100-mile line. The map in the estimator shows the line and calculates your fee when you drop a pin.</p>
+                    <h3>Travel within 100 miles of Huntsville &amp; Spring is included</h3>
+                    <p>Beyond that you pay only for the extra distance, $2.50 for each mile past the 100-mile line. The map in the estimator shows both circles and calculates your fee when you drop a pin.</p>
                 </div>
             </div>
         </div>
@@ -527,7 +529,7 @@
 
                 <div class="est-step">
                     <span class="est-step-label">2. Where is it? Click the map to drop a pin.</span>
-                    <p class="est-step-sub">The shaded circle is our 100-mile no-travel-fee zone around Huntsville.</p>
+                    <p class="est-step-sub">The shaded circles mark our 100-mile no-travel-fee zone around Huntsville &amp; Spring, TX.</p>
                     <div class="map-search-row">
                         <input type="text" id="mapSearchInput" class="map-search-input" placeholder="Search a town, county, or address" aria-label="Search a town, county, or address">
                         <button type="button" id="mapSearchBtn" class="map-search-btn">Find on Map</button>
@@ -548,7 +550,7 @@
                     <strong id="estLidarVal">$4,600</strong>
                 </div>
                 <div class="est-line" id="estTravelRow" hidden>
-                    <span id="estTravelLabel">Travel (0 miles beyond our 100-mile zone &times; $5):</span>
+                    <span id="estTravelLabel">Travel (0 miles beyond our 100-mile zone &times; $2.50):</span>
                     <strong id="estTravelVal">$0</strong>
                 </div>
 
@@ -710,51 +712,51 @@
         </div>
         <div class="faq-list">
             <details class="faq-item">
-                <summary class="faq-question">Is this a timber appraisal?<span class="faq-icon">+</span></summary>
+                <summary class="faq-question">Is this a timber appraisal?<span class="faq-icon" aria-hidden="true">+</span></summary>
                 <div class="faq-answer">No. It tells you what is standing and where. It does not put a dollar value on it. Many owners give the inventory to their consulting forester, CPA, or licensed appraiser, who can use it as a starting point.</div>
             </details>
             <details class="faq-item">
-                <summary class="faq-question">How accurate are the tree counts and volumes?<span class="faq-icon">+</span></summary>
+                <summary class="faq-question">How accurate are the tree counts and volumes?<span class="faq-icon" aria-hidden="true">+</span></summary>
                 <div class="faq-answer">Counts come from direct LiDAR detection of tree crowns. Trees under the canopy of taller trees can be missed. Trunk diameter, tons, and board feet are modeled from tree height and crown size, so they are estimates. We describe the accuracy of every project in the report.</div>
             </details>
             <details class="faq-item">
-                <summary class="faq-question">Does it work on pine?<span class="faq-icon">+</span></summary>
+                <summary class="faq-question">Does it work on pine?<span class="faq-icon" aria-hidden="true">+</span></summary>
                 <div class="faq-answer">Yes. Pine plantations and mixed pine-hardwood stands both work well, and pines can be flown any time of year. For stands with a lot of hardwood, we'll tell you the best flight window.</div>
             </details>
             <details class="faq-item">
-                <summary class="faq-question">Can you tell me the species?<span class="faq-icon">+</span></summary>
+                <summary class="faq-question">Can you tell me the species?<span class="faq-icon" aria-hidden="true">+</span></summary>
                 <div class="faq-answer">We separate evergreen from hardwood stands. Species-level identification is better done on the ground. A forester can add a few plots to complement the inventory.</div>
             </details>
             <details class="faq-item">
-                <summary class="faq-question">Can I just get a price per tree?<span class="faq-icon">+</span></summary>
+                <summary class="faq-question">Can I just get a price per tree?<span class="faq-icon" aria-hidden="true">+</span></summary>
                 <div class="faq-answer">We price by the acre because it is predictable. The number of trees varies a lot from one stand to the next, and you shouldn't have to guess your bill.</div>
             </details>
             <details class="faq-item">
-                <summary class="faq-question">Why not charge a percentage of the timber value?<span class="faq-icon">+</span></summary>
+                <summary class="faq-question">Why not charge a percentage of the timber value?<span class="faq-icon" aria-hidden="true">+</span></summary>
                 <div class="faq-answer">Because it would give us a reason to inflate the number. An inventory has to be objective to be useful to your forester, CPA, lender, or appraiser.</div>
             </details>
             <details class="faq-item">
-                <summary class="faq-question">Do I have to be there when you fly?<span class="faq-icon">+</span></summary>
+                <summary class="faq-question">Do I have to be there when you fly?<span class="faq-icon" aria-hidden="true">+</span></summary>
                 <div class="faq-answer">No. We just need gate access and permission to travel the interior roads. We'll coordinate the day with you.</div>
             </details>
             <details class="faq-item">
-                <summary class="faq-question">How long does it take?<span class="faq-icon">+</span></summary>
+                <summary class="faq-question">How long does it take?<span class="faq-icon" aria-hidden="true">+</span></summary>
                 <div class="faq-answer">We typically fly within 1 to 3 weeks of booking, weather permitting, and deliver within 7 to 10 business days after the flight. We'll confirm the dates in your quote.</div>
             </details>
             <details class="faq-item">
-                <summary class="faq-question">What about my boundary?<span class="faq-icon">+</span></summary>
+                <summary class="faq-question">What about my boundary?<span class="faq-icon" aria-hidden="true">+</span></summary>
                 <div class="faq-answer">We fly a buffer around the boundary you give us. Any boundary lines in our maps come from your plat or county records and are approximate reference lines, not surveyed lines.</div>
             </details>
             <details class="faq-item">
-                <summary class="faq-question">What does it cost if my land is far from Huntsville?<span class="faq-icon">+</span></summary>
-                <div class="faq-answer">Nothing extra within 100 miles. Beyond that, $5 for each mile past the 100-mile line. The estimator calculates it when you drop a pin.</div>
+                <summary class="faq-question">What does it cost if my land is far from Huntsville or Spring?<span class="faq-icon" aria-hidden="true">+</span></summary>
+                <div class="faq-answer">Nothing extra within 100 miles of Huntsville or Spring, TX. Beyond that, $2.50 for each mile past the 100-mile line. The estimator calculates it when you drop a pin.</div>
             </details>
             <details class="faq-item">
-                <summary class="faq-question">How do I pay?<span class="faq-icon">+</span></summary>
+                <summary class="faq-question">How do I pay?<span class="faq-icon" aria-hidden="true">+</span></summary>
                 <div class="faq-answer">We'll confirm payment terms in your written quote.</div>
             </details>
             <details class="faq-item">
-                <summary class="faq-question">Will my data be shared?<span class="faq-icon">+</span></summary>
+                <summary class="faq-question">Will my data be shared?<span class="faq-icon" aria-hidden="true">+</span></summary>
                 <div class="faq-answer">No. Your inventory is for you. We don't resell it, and we don't publish it without your permission.</div>
             </details>
         </div>
@@ -765,7 +767,7 @@
 <section class="cta-band">
     <div class="section-inner">
         <h2>Ready to see what's on your land?</h2>
-        <p>Get your price in 30 seconds, or send us your property details and we'll quote it within one business day.</p>
+        <p>Get your price in 30 seconds, or send us your property details and we'll quote it within 2–4 business hours.</p>
         <div class="cta-group">
             <a href="#estimate" class="btn-primary">Get Your Instant Price</a>
             <a href="tel:3026011586" class="btn-secondary">Call (302) 601-1586</a>
@@ -778,7 +780,7 @@
     <div class="section-inner">
         <div class="section-header">
             <h2>Talk directly with our Huntsville team</h2>
-            <p>Share your property location and acreage and we'll send a written quote within one business day. If you have a plat, deed map, or appraisal-district map, we can confirm the boundary before we fly.</p>
+            <p>Share your property location and acreage and we'll send a written quote within 2–4 business hours. If you have a plat, deed map, or appraisal-district map, we can confirm the boundary before we fly.</p>
         </div>
         <div class="direct-contact-grid">
             <a href="tel:3026011586" class="direct-btn" id="timber-phone-cta">
@@ -849,7 +851,7 @@
                 <li><a href="#sample">Sample Charts</a></li>
                 <li><a href="#pricing">Pricing</a></li>
                 <li><a href="#faq">FAQ</a></li>
-                <li><a href="#contact">Get a Quote</a></li>
+                <li><a href="#contact">Get a Quote</a></li><li><a href="/privacy">Privacy Policy</a></li>
             </ul>
         </div>
     </div>
@@ -862,7 +864,7 @@
     </div>
 </footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 <script src="/assets/js/forms-config.js"></script>
 <script src="/assets/js/timber.js"></script>
 <script src="/assets/js/site.js"></script>

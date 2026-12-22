@@ -1,5 +1,6 @@
 /**
  * Corvus Labs LLC (corvuslabs.org) - Google Ads Data Exporter (Step 1 of 2)
+ * Last Updated: 2026-12-17 7:34 PM CST
  *
  * SCHEDULE IN GOOGLE ADS: Daily at ~5:00 PM
  *

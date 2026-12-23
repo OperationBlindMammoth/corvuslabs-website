@@ -277,12 +277,17 @@
     </div>
 </div>
 
-<!-- ── SERVICES GRID ── -->
-<section class="services-section" id="services">
+<!-- ── SERVICES & INDUSTRY SOLUTIONS (TABBED) ── -->
+<section class="services-section" id="services" data-tab-group>
     <div class="section-header">
-        <h2>Mapping, Inspection and Aerial Video from One Local Team</h2>
-        <p>Flown and processed in-house for engineers, contractors, property managers and landowners.</p>
+        <h2>Mapping, Inspection &amp; Aerial Video from One Local Team</h2>
+        <p>Browse core sensor services or jump straight to an industry package—flown and processed in-house.</p>
     </div>
+    <div class="corvus-section-tabs" role="tablist" aria-label="Browse services by sensor or industry">
+        <button type="button" class="corvus-tab-btn" role="tab" id="tab-core-services" aria-controls="core-services-panel" aria-selected="true">Core Services (6)</button>
+        <button type="button" class="corvus-tab-btn" role="tab" id="tab-industry-solutions" aria-controls="solutions" aria-selected="false">By Industry (6)</button>
+    </div>
+    <div id="core-services-panel" role="tabpanel" aria-labelledby="tab-core-services">
     <div class="services-grid">
 
         <a href="/lidar" class="service-card card-lidar">
@@ -328,15 +333,9 @@
         </a>
 
     </div>
-    <p class="services-help">Not sure which service you need? Describe the site in the <a href="#contact">quote form</a> and we will recommend one.</p>
-</section>
-
-<!-- ── SOLUTIONS BY INDUSTRY ── -->
-<section class="services-section" id="solutions">
-    <div class="section-header">
-        <h2>Built for Your Industry</h2>
-        <p>Packages that combine the right sensors for a specific kind of work.</p>
     </div>
+
+    <div id="solutions" role="tabpanel" aria-labelledby="tab-industry-solutions" hidden>
     <div class="services-grid">
 
         <a href="/solar" class="service-card card-thermal">
@@ -382,53 +381,35 @@
         </a>
 
     </div>
+    </div>
+    <p class="services-help">Not sure which service you need? Describe the site in the <a href="#contact">quote form</a> and we will recommend one.</p>
 </section>
 
-<!-- ── WHY CORVUS LABS ── -->
-<section class="why-section">
+<!-- ── FLIGHT CREW & CREDENTIALS ── -->
+<section class="why-section" id="crew">
     <div class="section-header">
-        <h2>Why Corvus Labs?</h2>
-        <p>Part 107 pilots, direct contact with your flight crew, and fast local turnaround.</p>
+        <h2>Your Local Texas Flight Crew</h2>
+        <p>Direct contact with the two Texas owners flying and processing your data—no call centers or out-of-state brokers.</p>
     </div>
-    <div class="why-grid" style="max-width:1140px; margin:0 auto;">
-        <div class="why-card">
-            <div class="why-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M438-351.85 650.15-564l-42.77-42.77L438-437.38l-84.77-84.77-42.77 42.77L438-351.85Zm42 251.08q-129.77-35.39-214.88-152.77Q180-370.92 180-516v-230.15l300-112.31 300 112.31V-516q0 145.08-85.12 262.46Q609.77-136.16 480-100.77Zm0-63.23q104-33 172-132t68-220v-189l-240-89.62L240-705v189q0 121 68 220t172 132Zm0-315.62Z"/></svg></div>
-            <h3>Part 107 and Insured</h3>
-            <p>Every mission is flown by FAA Part 107 pilots. Insured: $1M liability, certificate of insurance on request.</p>
+    <div class="crew-grid" style="max-width:1140px; margin:0 auto;">
+        <div class="crew-card">
+            <span class="crew-role">Managing Member &amp; CEO &bull; Service-Disabled Veteran</span>
+            <h4>Cody Chandler</h4>
+            <p>FAA Part 107 pilot and Level 1 Certified Thermographer. Reviews every turnkey radiometric roof, solar, electrical, and industrial thermal report in-house, and leads field operations out of Huntsville, TX.</p>
+            <a href="mailto:cchandler@corvuslabs.org?subject=Corvus%20Labs%20Drone%20Service%20Inquiry">cchandler@corvuslabs.org</a>
         </div>
-        <div class="why-card">
-            <div class="why-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M174.77-150.77v-92.31h122.46L194.46-579.39q-26.61-13.84-43.15-40.15t-16.54-58.15q0-45.77 32.12-77.89 32.11-32.11 77.88-32.11 37.85 0 66.23 22.5 28.38 22.5 38.85 57.5h137.23v-50q0-12.77 8.61-21.39 8.62-8.61 21.39-8.61 7.84 0 14.61 4t10.46 11.23v5.38l70.31-65.53q8.62-8.62 19.96-10.73 11.35-2.12 22.19 3.5l153.7 71.23q9.69 4.84 13.8 14.03 4.12 9.2-.11 18.27-4.85 9.7-14.04 12.43-9.19 2.73-18.27-1.5l-147.84-68.31-94.77 88v56l94.77 86L789.69-632q9.08-4.23 18.58-1.19 9.5 3.04 13.73 12.11 4.84 9.69.42 18.58-4.42 8.88-14.11 13.73l-153.7 72.46q-10.84 5.62-22.19 3.31-11.34-2.31-19.96-10.54l-70.31-64.77v5.39q-3.69 6-10.46 10.61-6.77 4.62-14.61 4.62-12.77 0-21.39-8.62-8.61-8.61-8.61-21.38v-50H349.85q-3 10.69-8.23 20.77-5.24 10.07-12.39 18.46l196.92 365.38h148.62v92.31h-500Zm105.42-491.5q14.58-14.58 14.58-35.42 0-20.85-14.58-35.43-14.57-14.57-35.42-14.57t-35.42 14.57q-14.58 14.58-14.58 35.43 0 20.84 14.58 35.42 14.57 14.58 35.42 14.58t35.42-14.58Zm79.04 399.19h98L280.62-571.54q-3.08 1.92-9.7 3.27-6.61 1.35-11.23.58l99.54 324.61Zm98 0Z"/></svg></div>
-            <h3>Professional Hardware</h3>
-            <p>Aerial LiDAR, RTK-corrected mapping cameras, radiometric thermal and multispectral sensors, flown and processed in-house.</p>
-        </div>
-        <div class="why-card">
-            <div class="why-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-164.16 152.31-418.77l49.08-37.69L480-240.77l278.61-215.69 49.08 37.69L480-164.16Zm0-177.38L152.31-596.15 480-850.77l327.69 254.62L480-341.54Zm0-254.61Zm0 178 230-178-230-178-230 178 230 178Z"/></svg></div>
-            <h3>Deliverable-Ready Files</h3>
-            <p>Georeferenced LAS/LAZ, GeoTIFF, DXF, SHP or annotated PDF, ready to load into your CAD, GIS or work-order workflow.</p>
-        </div>
-        <div class="why-card">
-            <div class="why-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M479.04-325.92q33.57-1.08 49.27-24.23l217.07-314.46-315.23 216.3q-23.53 15.7-25.42 48.27-1.88 32.58 19.42 53.89 21.31 21.3 54.89 20.23ZM480-780q57.08 0 106.96 14.96 49.89 14.96 96.35 45.27l-56.39 36.46q-34.15-18.15-70.8-27.42Q519.46-720 480-720q-133 0-226.5 93.5T160-400q0 42 11.5 83t32.5 77h552q23-38 33.5-79t10.5-85q0-36-8.88-72.88-8.89-36.89-27.43-70.04l36.46-56.39q29.62 48.54 44.43 97.12 14.8 48.58 15.42 100.96.61 54.31-12.23 102.65-12.85 48.35-38.69 94.58-7.93 13-22.31 20.5Q772.38-180 756-180H204q-16 0-30.19-7.69-14.19-7.7-22.89-21.85-22.92-40-36.92-87.23Q100-344 100-400q0-78.38 29.77-147.42 29.77-69.04 81.19-120.85 51.43-51.81 120.96-81.77Q401.46-780 480-780Zm4.31 295.69Z"/></svg></div>
-            <h3>Quotes in 2-4 Business Hours</h3>
-            <p>Send the site and scope for a custom quote. Most local projects are scheduled within the same week.</p>
+        <div class="crew-card">
+            <span class="crew-role">Technical Member, CTO &amp; Chief Scientist</span>
+            <h4>Curtis Densmore</h4>
+            <p>FAA Part 107 pilot leading aerial LiDAR, static GNSS/NOAA CORS geodetic control, photogrammetry, multispectral ag modeling, and automated tree-inventory pipelines out of Spring (North Houston), TX.</p>
+            <a href="mailto:curtis@corvuslabs.org?subject=Corvus%20Labs%20Drone%20Service%20Inquiry">curtis@corvuslabs.org</a>
         </div>
     </div>
-    <div class="crew-block">
-        <h3 class="crew-heading">Meet Your Flight Crew</h3>
-        <p class="crew-sub">Direct contact with the two Texas owners flying and processing your data—no call centers or out-of-state brokers.</p>
-        <div class="crew-grid">
-            <div class="crew-card">
-                <span class="crew-role">Managing Member &amp; CEO &bull; Service-Disabled Veteran</span>
-                <h4>Cody Chandler</h4>
-                <p>FAA Part 107 pilot and Level 1 Certified Thermographer. Reviews every turnkey radiometric roof, solar, electrical, and industrial thermal report in-house, and leads field operations out of Huntsville, TX.</p>
-                <a href="mailto:cchandler@corvuslabs.org?subject=Corvus%20Labs%20Drone%20Service%20Inquiry">cchandler@corvuslabs.org</a>
-            </div>
-            <div class="crew-card">
-                <span class="crew-role">Technical Member, CTO &amp; Chief Scientist</span>
-                <h4>Curtis Densmore</h4>
-                <p>FAA Part 107 pilot leading aerial LiDAR, static GNSS/NOAA CORS geodetic control, photogrammetry, multispectral ag modeling, and automated tree-inventory pipelines out of Spring (North Houston), TX.</p>
-                <a href="mailto:curtis@corvuslabs.org?subject=Corvus%20Labs%20Drone%20Service%20Inquiry">curtis@corvuslabs.org</a>
-            </div>
-        </div>
+    <div class="crew-creds-strip">
+        <span class="crew-cred-pill"><strong>Part 107 &amp; Insured</strong> &middot; $1M liability COI</span>
+        <span class="crew-cred-pill"><strong>In-House Sensors</strong> &middot; LiDAR, RTK, thermal &amp; multispectral</span>
+        <span class="crew-cred-pill"><strong>CAD/GIS &amp; PDF Ready</strong> &middot; LAS/LAZ, GeoTIFF, DXF, SHP</span>
+        <span class="crew-cred-pill"><strong>2–4 Hour Quotes</strong> &middot; Same-week local scheduling</span>
     </div>
 </section>
 
@@ -503,27 +484,32 @@
         <div class="coverage-text">
             <h2>Serving Texas &amp; Western Louisiana</h2>
             <p>Flight crews in Spring (North Houston) and Huntsville, TX, serving Greater Houston, East &amp; Central Texas, and Western Louisiana. Mobilization is quoted per project.</p>
-            <h3 class="coverage-group-label">Greater Houston &amp; East Texas</h3>
-            <div class="coverage-cities">
-                <span class="city-chip">Houston</span>
-                <span class="city-chip">Spring</span>
-                <span class="city-chip">The Woodlands</span>
-                <span class="city-chip">Conroe</span>
-                <span class="city-chip">Huntsville</span>
-                <span class="city-chip">Beaumont</span>
-                <span class="city-chip">Lufkin</span>
-                <span class="city-chip">Bryan-College Station</span>
-            </div>
-            <h3 class="coverage-group-label">Central, North Texas &amp; Western Louisiana</h3>
-            <div class="coverage-cities">
-                <span class="city-chip city-chip-ext">Austin</span>
-                <span class="city-chip city-chip-ext">San Antonio</span>
-                <span class="city-chip city-chip-ext">Waco</span>
-                <span class="city-chip city-chip-ext">Tyler</span>
-                <span class="city-chip city-chip-ext">Dallas-Fort Worth</span>
-                <span class="city-chip city-chip-ext">Corpus Christi</span>
-                <span class="city-chip city-chip-ext">Lake Charles, LA</span>
-            </div>
+            <details class="corvus-detail-toggle">
+                <summary>View all 15 cities covered across Texas &amp; Western Louisiana</summary>
+                <div class="corvus-detail-body">
+                    <h3 class="coverage-group-label">Greater Houston &amp; East Texas</h3>
+                    <div class="coverage-cities">
+                        <span class="city-chip">Houston</span>
+                        <span class="city-chip">Spring</span>
+                        <span class="city-chip">The Woodlands</span>
+                        <span class="city-chip">Conroe</span>
+                        <span class="city-chip">Huntsville</span>
+                        <span class="city-chip">Beaumont</span>
+                        <span class="city-chip">Lufkin</span>
+                        <span class="city-chip">Bryan-College Station</span>
+                    </div>
+                    <h3 class="coverage-group-label">Central, North Texas &amp; Western Louisiana</h3>
+                    <div class="coverage-cities">
+                        <span class="city-chip city-chip-ext">Austin</span>
+                        <span class="city-chip city-chip-ext">San Antonio</span>
+                        <span class="city-chip city-chip-ext">Waco</span>
+                        <span class="city-chip city-chip-ext">Tyler</span>
+                        <span class="city-chip city-chip-ext">Dallas-Fort Worth</span>
+                        <span class="city-chip city-chip-ext">Corpus Christi</span>
+                        <span class="city-chip city-chip-ext">Lake Charles, LA</span>
+                    </div>
+                </div>
+            </details>
         </div>
     </div>
 </section>

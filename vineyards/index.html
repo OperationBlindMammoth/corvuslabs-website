@@ -290,88 +290,88 @@
     </div>
 </section>
 
-<!-- ── CORE VITICULTURE CAPABILITIES ── -->
-<section style="border-top:1px solid var(--border-color);">
+<!-- ── CORE VITICULTURE CAPABILITIES & HARDWARE (TABBED) ── -->
+<section style="border-top:1px solid var(--border-color);" data-tab-group>
     <div class="section-inner">
         <div class="section-header">
-            <h2>Built for Wine Grapes</h2>
-            <p>Sensors, altitude and indices set for trellised vine rows.</p>
+            <h2>Built for Wine Grapes &amp; Ready for Your Workflow</h2>
+            <p>Sensors, flight altitude, and georeferenced formats set for trellised vine rows.</p>
         </div>
-        <div class="grid-2">
-            <div class="service-card">
-                <div class="card-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M21.18 8.02A10 10 0 0 0 15.98 2.82"/></svg>
-                </div>
-                <h3>NDRE Over Standard NDVI</h3>
-                <p>NDVI saturates in dense summer canopy; NDRE stays usable.</p>
-                <ul>
-                    <li>Row-masked zones separate vine rows from alley cover</li>
-                    <li>NDVI delivered alongside for comparison</li>
-                </ul>
-            </div>
+        <div class="corvus-section-tabs" role="tablist" aria-label="Vineyard capabilities and hardware">
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-vy-features" aria-controls="vineyard-features" aria-selected="true">Built for Wine Grapes (4)</button>
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-vy-specs" aria-controls="vineyard-specs" aria-selected="false">Sensors &amp; File Formats</button>
+        </div>
 
-            <div class="service-card">
-                <div class="card-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div id="vineyard-features" role="tabpanel" aria-labelledby="tab-vy-features">
+            <div class="grid-2">
+                <div class="service-card">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M21.18 8.02A10 10 0 0 0 15.98 2.82"/></svg>
+                    </div>
+                    <h3>NDRE Over Standard NDVI</h3>
+                    <p>NDVI saturates in dense summer canopy; NDRE stays usable.</p>
+                    <ul>
+                        <li>Row-masked zones separate vine rows from alley cover</li>
+                        <li>NDVI delivered alongside for comparison</li>
+                    </ul>
                 </div>
-                <h3>Scouting Maps</h3>
-                <p>Send ground crews to suspect GPS coordinates instead of walking every row.</p>
-                <ul>
-                    <li>Flags uneven vigor to scout; your viticulturist confirms the cause</li>
-                    <li>Time-stamped maps for comparing blocks across flights</li>
-                </ul>
-            </div>
 
-            <div class="service-card">
-                <div class="card-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+                <div class="service-card">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </div>
+                    <h3>Scouting Maps</h3>
+                    <p>Send ground crews to suspect GPS coordinates instead of walking every row.</p>
+                    <ul>
+                        <li>Flags uneven vigor to scout; your viticulturist confirms the cause</li>
+                        <li>Time-stamped maps for comparing blocks across flights</li>
+                    </ul>
                 </div>
-                <h3>Thermal Drip-Irrigation Audits</h3>
-                <p>Flag possible clogged emitters, line breaks and wet or dry pockets to check on the ground.</p>
-                <ul>
-                    <li>Radiometric thermal canopy temperature mapping</li>
-                    <li>Hot and cool zones to compare against your irrigation schedule</li>
-                </ul>
-            </div>
 
-            <div class="service-card">
-                <div class="card-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                <div class="service-card">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+                    </div>
+                    <h3>Thermal Drip-Irrigation Audits</h3>
+                    <p>Flag possible clogged emitters, line breaks and wet or dry pockets to check on the ground.</p>
+                    <ul>
+                        <li>Radiometric thermal canopy temperature mapping</li>
+                        <li>Hot and cool zones to compare against your irrigation schedule</li>
+                    </ul>
                 </div>
-                <h3>4K Estate &amp; Tasting-Room Add-On</h3>
-                <p>Capture marketing footage during a mapping visit while the light is right.</p>
-                <ul>
-                    <li>4K aerials over estate rows and crush pads</li>
-                    <li>Indoor FPV fly-throughs of barrel rooms</li>
-                </ul>
+
+                <div class="service-card">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                    </div>
+                    <h3>4K Estate &amp; Tasting-Room Add-On</h3>
+                    <p>Capture marketing footage during a mapping visit while the light is right.</p>
+                    <ul>
+                        <li>4K aerials over estate rows and crush pads</li>
+                        <li>Indoor FPV fly-throughs of barrel rooms</li>
+                    </ul>
+                </div>
             </div>
         </div>
-    </div>
-</section>
 
-<!-- ── DELIVERABLES & SENSORS ── -->
-<section class="equipment-section">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>Deliverables &amp; Flight Hardware</h2>
-            <p>Georeferenced files your viticulturist, agronomist or civil engineer can open immediately.</p>
-        </div>
-        <div class="equipment-grid">
-            <div class="equipment-card">
-                <h3>Sensors &amp; Field Specs</h3>
-                <div class="spec-row"><span class="spec-label">Multispectral Platform</span><span class="spec-val">DJI Mavic 3 Multispectral (4-Band + RGB)</span></div>
-                <div class="spec-row"><span class="spec-label">Spectral Indices</span><span class="spec-val">NDRE, NDVI, GNDVI, OSAVI</span></div>
-                <div class="spec-row"><span class="spec-label">Thermal Payload</span><span class="spec-val">Radiometric 640&times;512 LWIR (16-bit)</span></div>
-                <div class="spec-row"><span class="spec-label">Pre-Planting LiDAR</span><span class="spec-val">DJI Zenmuse L3 (up to 16 returns/pulse)</span></div>
-                <div class="spec-row"><span class="spec-label">Positioning</span><span class="spec-val">RTK / PPK georeferencing</span></div>
-            </div>
-            <div class="equipment-card">
-                <h3>Deliverable Formats Included</h3>
-                <div class="spec-row"><span class="spec-label">Stress &amp; Vigor Maps</span><span class="spec-val">GeoTIFF + Printable PDF Field Packets</span></div>
-                <div class="spec-row"><span class="spec-label">Harvest &amp; Scout Zones</span><span class="spec-val">Shapefiles (.SHP), KML &amp; KMZ Overlays</span></div>
-                <div class="spec-row"><span class="spec-label">Pre-Planting Terrain</span><span class="spec-val">LAS/LAZ, Bare-Earth DTM &amp; 1-ft Contours</span></div>
-                <div class="spec-row"><span class="spec-label">Turnaround</span><span class="spec-val">48-72 hr after flight</span></div>
-                <div class="spec-row"><span class="spec-label">Chemical Independence</span><span class="spec-val">Data only (no spraying or chemical sales)</span></div>
+        <div id="vineyard-specs" role="tabpanel" aria-labelledby="tab-vy-specs" hidden>
+            <div class="equipment-grid">
+                <div class="equipment-card">
+                    <h3>Sensors &amp; Field Specs</h3>
+                    <div class="spec-row"><span class="spec-label">Multispectral Platform</span><span class="spec-val">DJI Mavic 3 Multispectral (4-Band + RGB)</span></div>
+                    <div class="spec-row"><span class="spec-label">Spectral Indices</span><span class="spec-val">NDRE, NDVI, GNDVI, OSAVI</span></div>
+                    <div class="spec-row"><span class="spec-label">Thermal Payload</span><span class="spec-val">Radiometric 640&times;512 LWIR (16-bit)</span></div>
+                    <div class="spec-row"><span class="spec-label">Pre-Planting LiDAR</span><span class="spec-val">DJI Zenmuse L3 (up to 16 returns/pulse)</span></div>
+                    <div class="spec-row"><span class="spec-label">Positioning</span><span class="spec-val">RTK / PPK georeferencing</span></div>
+                </div>
+                <div class="equipment-card">
+                    <h3>Deliverable Formats Included</h3>
+                    <div class="spec-row"><span class="spec-label">Stress &amp; Vigor Maps</span><span class="spec-val">GeoTIFF + Printable PDF Field Packets</span></div>
+                    <div class="spec-row"><span class="spec-label">Harvest &amp; Scout Zones</span><span class="spec-val">Shapefiles (.SHP), KML &amp; KMZ Overlays</span></div>
+                    <div class="spec-row"><span class="spec-label">Pre-Planting Terrain</span><span class="spec-val">LAS/LAZ, Bare-Earth DTM &amp; 1-ft Contours</span></div>
+                    <div class="spec-row"><span class="spec-label">Turnaround</span><span class="spec-val">48-72 hr after flight</span></div>
+                    <div class="spec-row"><span class="spec-label">Chemical Independence</span><span class="spec-val">Data only (no spraying or chemical sales)</span></div>
+                </div>
             </div>
         </div>
     </div>

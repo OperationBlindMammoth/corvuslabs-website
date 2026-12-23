@@ -321,56 +321,61 @@
             </ul>
         </div>
 
-        <div class="compare-table-wrap">
-            <table class="compare-table">
-                <thead>
-                    <tr>
-                        <th>Factor</th>
-                        <th>Manual Walk-Through</th>
-                        <th class="highlight-col">Corvus RTK Photogrammetry (Recommended)</th>
-                        <th>Optional Aerial LiDAR</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Height Accuracy</td>
-                        <td>Subjective eye estimate or slow pole checks (clinometers avg. 40+ in error)</td>
-                        <td class="highlight-col"><strong>~2.5&ndash;3 in RMSE</strong> (peer-reviewed &amp; repeatable across flights)</td>
-                        <td>~1.6&ndash;2.5 in vertical precision through dense closed limbs</td>
-                    </tr>
-                    <tr>
-                        <td>Farm Coverage</td>
-                        <td>Usually 10&ndash;20% row sample</td>
-                        <td class="highlight-col"><strong>100% of every planted row</strong></td>
-                        <td>100% of rows plus understory bare earth</td>
-                    </tr>
-                    <tr>
-                        <td>Detection Floor</td>
-                        <td>Sees newly planted plugs up close</td>
-                        <td class="highlight-col"><strong>Established trees from 1.5 ft+</strong> + mature-row gap locations</td>
-                        <td>Established trees from 1.5 ft+ in closed canopy</td>
-                    </tr>
-                    <tr>
-                        <td>Typical Turnaround</td>
-                        <td>Days of crew labor + spreadsheet entry</td>
-                        <td class="highlight-col"><strong>48&ndash;72 hours</strong> (Excel, CSV, PDF maps &amp; GIS)</td>
-                        <td>3&ndash;5 business days (higher processing load)</td>
-                    </tr>
-                    <tr>
-                        <td>Typical 10&ndash;40 Ac Cost</td>
-                        <td>Hidden crew wages &amp; missed weekends</td>
-                        <td class="highlight-col"><strong>$750 &ndash; $1,500</strong> ($500 + $25/ac, $750 min)</td>
-                        <td>Quoted separately (higher mobilization cost)</td>
-                    </tr>
-                    <tr>
-                        <td>Best Use Case</td>
-                        <td>Spot-checking year-1 seedling plugs</td>
-                        <td class="highlight-col"><strong>Open-row Christmas tree farms &amp; annual inventory</strong></td>
-                        <td>Overgrown blocks where lower branches touch row-to-row, or wooded expansion tracts</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <details class="corvus-detail-toggle" style="max-width:none;margin-bottom:20px;">
+            <summary>Compare Corvus RTK Photogrammetry vs. Manual Walk-Through &amp; Aerial LiDAR</summary>
+            <div class="corvus-detail-body" style="padding:0;">
+                <div class="compare-table-wrap" style="margin:0;border:0;border-radius:0;">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Factor</th>
+                                <th>Manual Walk-Through</th>
+                                <th class="highlight-col">Corvus RTK Photogrammetry (Recommended)</th>
+                                <th>Optional Aerial LiDAR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Height Accuracy</td>
+                                <td>Subjective eye estimate or slow pole checks (clinometers avg. 40+ in error)</td>
+                                <td class="highlight-col"><strong>~2.5&ndash;3 in RMSE</strong> (peer-reviewed &amp; repeatable across flights)</td>
+                                <td>~1.6&ndash;2.5 in vertical precision through dense closed limbs</td>
+                            </tr>
+                            <tr>
+                                <td>Farm Coverage</td>
+                                <td>Usually 10&ndash;20% row sample</td>
+                                <td class="highlight-col"><strong>100% of every planted row</strong></td>
+                                <td>100% of rows plus understory bare earth</td>
+                            </tr>
+                            <tr>
+                                <td>Detection Floor</td>
+                                <td>Sees newly planted plugs up close</td>
+                                <td class="highlight-col"><strong>Established trees from 1.5 ft+</strong> + mature-row gap locations</td>
+                                <td>Established trees from 1.5 ft+ in closed canopy</td>
+                            </tr>
+                            <tr>
+                                <td>Typical Turnaround</td>
+                                <td>Days of crew labor + spreadsheet entry</td>
+                                <td class="highlight-col"><strong>48&ndash;72 hours</strong> (Excel, CSV, PDF maps &amp; GIS)</td>
+                                <td>3&ndash;5 business days (higher processing load)</td>
+                            </tr>
+                            <tr>
+                                <td>Typical 10&ndash;40 Ac Cost</td>
+                                <td>Hidden crew wages &amp; missed weekends</td>
+                                <td class="highlight-col"><strong>$750 &ndash; $1,500</strong> ($500 + $25/ac, $750 min)</td>
+                                <td>Quoted separately (higher mobilization cost)</td>
+                            </tr>
+                            <tr>
+                                <td>Best Use Case</td>
+                                <td>Spot-checking year-1 seedling plugs</td>
+                                <td class="highlight-col"><strong>Open-row Christmas tree farms &amp; annual inventory</strong></td>
+                                <td>Overgrown blocks where lower branches touch row-to-row, or wooded expansion tracts</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </details>
 
         <div class="honesty-callout">
             <strong>Straight Talk on Year-1 Seedlings:</strong> Automated photogrammetry counts established trees from <strong>1.5 ft tall and up</strong> (recovering young trees down to ~18 inches when flown nadir). Newly planted year-1 plugs (<strong>6&ndash;14 in tall</strong>) blend into mowed grass and are not counted individually&mdash;however, we map every open gap in mature rows so you know exactly how many replacement seedlings to order and where to plant them.
@@ -551,40 +556,36 @@
             <strong>Non-Survey Notice:</strong> Agricultural tree inventory and elevation planning maps only; not a legal land survey under Texas Occupations Code Ch. 1071. Field outlines reflect approximate client-supplied or appraisal-district boundaries.
         </div>
 
+        <details class="corvus-detail-toggle" style="max-width:none;">
+            <summary>View full sensor &amp; deliverable file-format specs</summary>
+            <div class="corvus-detail-body">
+                <div class="equipment-grid">
+                    <div class="equipment-card">
+                        <h3>Aerial Sensors &amp; Field Setup</h3>
+                        <div class="spec-row"><span class="spec-label">Primary Inventory Payload</span><span class="spec-val">RTK Nadir Photogrammetry &amp; 4-Band Multispectral</span></div>
+                        <div class="spec-row"><span class="spec-label">Ground Sampling Distance</span><span class="spec-val">~0.8&ndash;1.1 in/px at nadir</span></div>
+                        <div class="spec-row"><span class="spec-label">Positioning</span><span class="spec-val">RTK / PPK centimeter-class base station</span></div>
+                        <div class="spec-row"><span class="spec-label">Optional Thermal Payload</span><span class="spec-val">640&times;512 Radiometric LWIR (Level 1 Reviewed)</span></div>
+                        <div class="spec-row"><span class="spec-label">Optional Closed-Canopy Payload</span><span class="spec-val">Multi-Return Aerial LiDAR (5&ndash;16 returns/pulse)</span></div>
+                    </div>
+                    <div class="equipment-card">
+                        <h3>Included Files</h3>
+                        <div class="spec-row"><span class="spec-label">Spreadsheet Inventory</span><span class="spec-val">Excel (.XLSX) &amp; CSV (half-foot bins + GPS coords)</span></div>
+                        <div class="spec-row"><span class="spec-label">Printable Report</span><span class="spec-val">PDF Map Packet with Height Histogram &amp; Row Maps</span></div>
+                        <div class="spec-row"><span class="spec-label">GIS / Mapping Layer</span><span class="spec-val">GeoPackage (.GPKG) / KML Overlay + DSM Elevation</span></div>
+                        <div class="spec-row"><span class="spec-label">Optional Crop Reflectance</span><span class="spec-val">NDVI / NDRE 16-ft Grid GeoTIFF &amp; PDF</span></div>
+                        <div class="spec-row"><span class="spec-label">Turnaround</span><span class="spec-val">48&ndash;72 hours after flight</span></div>
+                    </div>
+                </div>
+            </div>
+        </details>
+
         <div class="sibling-banner">
             <div>
                 <h3>Operate a Commercial Wholesale Field-Grown or Container Tree Nursery?</h3>
                 <p>See our dedicated commercial nursery page for block-by-block stock audits, crown-width grading, mortality gaps, and Level 1 thermal drip-line inspections.</p>
             </div>
             <a href="/nurseries">Explore Commercial Nurseries &rarr;</a>
-        </div>
-    </div>
-</section>
-
-<!-- ── EQUIPMENT & DELIVERABLES ── -->
-<section class="equipment-section">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>Deliverables &amp; Flight Specs</h2>
-            <p>Actionable spreadsheets and map sheets built for growers, not GIS specialists.</p>
-        </div>
-        <div class="equipment-grid">
-            <div class="equipment-card">
-                <h3>Aerial Sensors &amp; Field Setup</h3>
-                <div class="spec-row"><span class="spec-label">Primary Inventory Payload</span><span class="spec-val">RTK Nadir Photogrammetry &amp; 4-Band Multispectral</span></div>
-                <div class="spec-row"><span class="spec-label">Ground Sampling Distance</span><span class="spec-val">~0.8&ndash;1.1 in/px at nadir</span></div>
-                <div class="spec-row"><span class="spec-label">Positioning</span><span class="spec-val">RTK / PPK centimeter-class base station</span></div>
-                <div class="spec-row"><span class="spec-label">Optional Thermal Payload</span><span class="spec-val">640&times;512 Radiometric LWIR (Level 1 Reviewed)</span></div>
-                <div class="spec-row"><span class="spec-label">Optional Closed-Canopy Payload</span><span class="spec-val">Multi-Return Aerial LiDAR (5&ndash;16 returns/pulse)</span></div>
-            </div>
-            <div class="equipment-card">
-                <h3>Included Files</h3>
-                <div class="spec-row"><span class="spec-label">Spreadsheet Inventory</span><span class="spec-val">Excel (.XLSX) &amp; CSV (half-foot bins + GPS coords)</span></div>
-                <div class="spec-row"><span class="spec-label">Printable Report</span><span class="spec-val">PDF Map Packet with Height Histogram &amp; Row Maps</span></div>
-                <div class="spec-row"><span class="spec-label">GIS / Mapping Layer</span><span class="spec-val">GeoPackage (.GPKG) / KML Overlay + DSM Elevation</span></div>
-                <div class="spec-row"><span class="spec-label">Optional Crop Reflectance</span><span class="spec-val">NDVI / NDRE 16-ft Grid GeoTIFF &amp; PDF</span></div>
-                <div class="spec-row"><span class="spec-label">Turnaround</span><span class="spec-val">48&ndash;72 hours after flight</span></div>
-            </div>
         </div>
     </div>
 </section>

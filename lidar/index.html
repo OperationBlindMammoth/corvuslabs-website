@@ -483,14 +483,19 @@
         </div>
     </section>
 
-    <section id="services" class="services">
+    <section id="services" class="services" data-tab-group>
         <div class="section-header">
             <span class="badge">Deliverables</span>
             <h2>LiDAR Deliverables</h2>
             <p>Open directly in Civil 3D, Carlson, MicroStation, QGIS and ArcGIS.</p>
         </div>
+        <div class="corvus-section-tabs" role="tablist" aria-label="LiDAR deliverable categories">
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-lidar-core" aria-controls="lidar-core-panel" aria-selected="true">Core Terrain &amp; CAD (4)</button>
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-lidar-specialty" aria-controls="lidar-specialty-panel" aria-selected="false">Earthwork, Forestry &amp; Corridors (3)</button>
+        </div>
 
-        <div class="grid-3">
+        <div id="lidar-core-panel" role="tabpanel" aria-labelledby="tab-lidar-core">
+        <div class="corvus-grid-2">
             <div class="service-card glass-panel">
                 <div class="icon-wrapper">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -545,7 +550,11 @@
                 <h3>Hydrology &amp; Drainage</h3>
                 <p>Flow accumulation, basins and drainage corridors derived from the DEM.</p>
             </div>
+        </div>
+        </div>
 
+        <div id="lidar-specialty-panel" role="tabpanel" aria-labelledby="tab-lidar-specialty" hidden>
+        <div class="grid-3">
             <div class="service-card glass-panel">
                 <div class="icon-wrapper">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -583,6 +592,7 @@
                 <h3>Utility Corridors &amp; Easements</h3>
                 <p>Bare-earth terrain, drainage, and canopy/encroachment planning models along powerline and ROW corridors (unsealed data; not a legal easement boundary survey).</p>
             </div>
+        </div>
         </div>
     </section>
 
@@ -691,32 +701,37 @@
             <div class="coverage-inner">
                 <div class="coverage-text">
                     <h2>Service Area</h2>
-                    <p>Flight crews in Spring (North Houston) and Huntsville, TX, serving Greater Houston, East &amp; Central Texas, and Western Louisiana. Mobilization is quoted per project.</p>
-                    <div class="coverage-group">
-                        <span class="coverage-label">Greater Houston &amp; East Texas</span>
-                        <div class="coverage-cities">
-                            <span class="city-chip">Houston</span>
-                            <span class="city-chip">Spring</span>
-                            <span class="city-chip">The Woodlands</span>
-                            <span class="city-chip">Conroe</span>
-                            <span class="city-chip">Huntsville</span>
-                            <span class="city-chip">Beaumont</span>
-                            <span class="city-chip">Lufkin</span>
-                            <span class="city-chip">Bryan-College Station</span>
+                    <p>Flight crews in Spring (North Houston) and Huntsville, TX, serving Greater Houston, East &amp; Central Texas, and Western Louisiana. No travel fee within 100 miles; beyond that $2.50/mile.</p>
+                    <details class="corvus-detail-toggle">
+                        <summary>View all 15 cities covered across Texas &amp; Western Louisiana</summary>
+                        <div class="corvus-detail-body">
+                            <div class="coverage-group">
+                                <span class="coverage-label">Greater Houston &amp; East Texas</span>
+                                <div class="coverage-cities">
+                                    <span class="city-chip">Houston</span>
+                                    <span class="city-chip">Spring</span>
+                                    <span class="city-chip">The Woodlands</span>
+                                    <span class="city-chip">Conroe</span>
+                                    <span class="city-chip">Huntsville</span>
+                                    <span class="city-chip">Beaumont</span>
+                                    <span class="city-chip">Lufkin</span>
+                                    <span class="city-chip">Bryan-College Station</span>
+                                </div>
+                            </div>
+                            <div class="coverage-group">
+                                <span class="coverage-label">Central, North Texas &amp; Western Louisiana</span>
+                                <div class="coverage-cities">
+                                    <span class="city-chip">Austin</span>
+                                    <span class="city-chip">San Antonio</span>
+                                    <span class="city-chip">Waco</span>
+                                    <span class="city-chip">Tyler</span>
+                                    <span class="city-chip">Dallas-Fort Worth</span>
+                                    <span class="city-chip">Corpus Christi</span>
+                                    <span class="city-chip">Lake Charles, LA</span>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="coverage-group">
-                        <span class="coverage-label">Central, North Texas &amp; Western Louisiana</span>
-                        <div class="coverage-cities">
-                            <span class="city-chip">Austin</span>
-                            <span class="city-chip">San Antonio</span>
-                            <span class="city-chip">Waco</span>
-                            <span class="city-chip">Tyler</span>
-                            <span class="city-chip">Dallas-Fort Worth</span>
-                            <span class="city-chip">Corpus Christi</span>
-                            <span class="city-chip">Lake Charles, LA</span>
-                        </div>
-                    </div>
+                    </details>
                 </div>
             </div>
         </div>

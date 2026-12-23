@@ -321,56 +321,61 @@
             </ul>
         </div>
 
-        <div class="compare-table-wrap">
-            <table class="compare-table">
-                <thead>
-                    <tr>
-                        <th>Factor</th>
-                        <th>Manual Clipboard Crews</th>
-                        <th class="highlight-col">Corvus RTK Photogrammetry (Standard)</th>
-                        <th>Optional Aerial LiDAR</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Height &amp; Crown Accuracy</td>
-                        <td>Visual grading prone to crew drift</td>
-                        <td class="highlight-col"><strong>~2.5&ndash;3 in height RMSE</strong> + automated crown-width polygons</td>
-                        <td>~1.6&ndash;2.5 in vertical precision through dense closed limbs</td>
-                    </tr>
-                    <tr>
-                        <td>Coverage &amp; Speed</td>
-                        <td>Weeks across 50&ndash;300 ac; goes stale mid-season</td>
-                        <td class="highlight-col"><strong>100% of every block</strong> flown in hours</td>
-                        <td>High-altitude 150+ ac capture &amp; wooded tracts</td>
-                    </tr>
-                    <tr>
-                        <td>Detection Floor</td>
-                        <td>Sees newly stuck liners up close</td>
-                        <td class="highlight-col"><strong>Established stock from 1.5 ft+</strong> + empty pulled-stock gaps</td>
-                        <td>Established stock in tightly closed canopies</td>
-                    </tr>
-                    <tr>
-                        <td>Drainage / Elevation</td>
-                        <td>Requires separate grading checks</td>
-                        <td class="highlight-col"><strong>DSM surface &amp; low-spot contours</strong> on open blocks</td>
-                        <td>True bare-earth DTM under heavy timber &amp; brush</td>
-                    </tr>
-                    <tr>
-                        <td>Pricing Structure</td>
-                        <td>Labor hours &amp; seasonal overtime</td>
-                        <td class="highlight-col"><strong>$500 + $25/ac</strong> ($750 min; volume quote 150+ ac)</td>
-                        <td>Custom quote based on acreage &amp; canopy</td>
-                    </tr>
-                    <tr>
-                        <td>Best Use Case</td>
-                        <td>Tagging caliper grade on individual specimen picks</td>
-                        <td class="highlight-col"><strong>Annual/seasonal block stock audits &amp; insurance docs</strong></td>
-                        <td>Closed canopy, 150+ ac efficiency, or wooded expansion land</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <details class="corvus-detail-toggle" style="max-width:none;margin-bottom:20px;">
+            <summary>Compare Corvus RTK Photogrammetry vs. Manual Crews &amp; Aerial LiDAR</summary>
+            <div class="corvus-detail-body" style="padding:0;">
+                <div class="compare-table-wrap" style="margin:0;border:0;border-radius:0;">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Factor</th>
+                                <th>Manual Clipboard Crews</th>
+                                <th class="highlight-col">Corvus RTK Photogrammetry (Standard)</th>
+                                <th>Optional Aerial LiDAR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Height &amp; Crown Accuracy</td>
+                                <td>Visual grading prone to crew drift</td>
+                                <td class="highlight-col"><strong>~2.5&ndash;3 in height RMSE</strong> + automated crown-width polygons</td>
+                                <td>~1.6&ndash;2.5 in vertical precision through dense closed limbs</td>
+                            </tr>
+                            <tr>
+                                <td>Coverage &amp; Speed</td>
+                                <td>Weeks across 50&ndash;300 ac; goes stale mid-season</td>
+                                <td class="highlight-col"><strong>100% of every block</strong> flown in hours</td>
+                                <td>High-altitude 150+ ac capture &amp; wooded tracts</td>
+                            </tr>
+                            <tr>
+                                <td>Detection Floor</td>
+                                <td>Sees newly stuck liners up close</td>
+                                <td class="highlight-col"><strong>Established stock from 1.5 ft+</strong> + empty pulled-stock gaps</td>
+                                <td>Established stock in tightly closed canopies</td>
+                            </tr>
+                            <tr>
+                                <td>Drainage / Elevation</td>
+                                <td>Requires separate grading checks</td>
+                                <td class="highlight-col"><strong>DSM surface &amp; low-spot contours</strong> on open blocks</td>
+                                <td>True bare-earth DTM under heavy timber &amp; brush</td>
+                            </tr>
+                            <tr>
+                                <td>Pricing Structure</td>
+                                <td>Labor hours &amp; seasonal overtime</td>
+                                <td class="highlight-col"><strong>$500 + $25/ac</strong> ($750 min; volume quote 150+ ac)</td>
+                                <td>Custom quote based on acreage &amp; canopy</td>
+                            </tr>
+                            <tr>
+                                <td>Best Use Case</td>
+                                <td>Tagging caliper grade on individual specimen picks</td>
+                                <td class="highlight-col"><strong>Annual/seasonal block stock audits &amp; insurance docs</strong></td>
+                                <td>Closed canopy, 150+ ac efficiency, or wooded expansion land</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </details>
 
         <div class="honesty-callout">
             <strong>Clear Detection Scope:</strong> Automated aerial counting resolves established B&amp;B and container trees from <strong>1.5 ft tall and up</strong>. Newly planted liners or plugs under 1.5 ft blend into ground cover and are not counted individually, though empty pulled-stock gaps in mature rows are mapped precisely. Optional RTK-rover check-tree QA verification can be added for formal commercial audits.
@@ -551,40 +556,36 @@
             <strong>Non-Survey Notice:</strong> Agricultural tree inventory and elevation planning maps only; not a legal land survey under Texas Occupations Code Ch. 1071. Field outlines reflect approximate client-supplied or appraisal-district boundaries.
         </div>
 
+        <details class="corvus-detail-toggle" style="max-width:none;">
+            <summary>View full sensor &amp; deliverable file-format specs</summary>
+            <div class="corvus-detail-body">
+                <div class="equipment-grid">
+                    <div class="equipment-card">
+                        <h3>Aerial Payloads &amp; Controls</h3>
+                        <div class="spec-row"><span class="spec-label">Primary Inventory Payload</span><span class="spec-val">RTK Nadir Photogrammetry &amp; 4-Band Multispectral</span></div>
+                        <div class="spec-row"><span class="spec-label">Thermal Irrigation Payload</span><span class="spec-val">640&times;512 Radiometric LWIR (Level 1 Reviewed)</span></div>
+                        <div class="spec-row"><span class="spec-label">Closed-Canopy / Expansion</span><span class="spec-val">Multi-Return Aerial LiDAR (5&ndash;16 returns/pulse)</span></div>
+                        <div class="spec-row"><span class="spec-label">Positioning</span><span class="spec-val">RTK / PPK centimeter-class base station</span></div>
+                        <div class="spec-row"><span class="spec-label">Optional Audit QA</span><span class="spec-val">RTK-rover check-tree calibration on request</span></div>
+                    </div>
+                    <div class="equipment-card">
+                        <h3>Deliverable Formats</h3>
+                        <div class="spec-row"><span class="spec-label">Block Stock Tables</span><span class="spec-val">Excel (.XLSX) &amp; CSV (block, height, crown width)</span></div>
+                        <div class="spec-row"><span class="spec-label">Executive Report</span><span class="spec-val">PDF Map Packet + Height &amp; Mortality Summaries</span></div>
+                        <div class="spec-row"><span class="spec-label">GIS &amp; Drainage Layers</span><span class="spec-val">GeoPackage / SHP / KML + DSM Contours</span></div>
+                        <div class="spec-row"><span class="spec-label">Thermal &amp; Reflectance</span><span class="spec-val">GPS Waypoint CSV + Temperature / NDRE GeoTIFF</span></div>
+                        <div class="spec-row"><span class="spec-label">Turnaround</span><span class="spec-val">48&ndash;72 hours (custom for 150+ ac LiDAR)</span></div>
+                    </div>
+                </div>
+            </div>
+        </details>
+
         <div class="sibling-banner">
             <div>
                 <h3>Grow Choose-and-Cut or Wholesale Christmas Trees?</h3>
                 <p>See our dedicated Christmas tree page with half-foot height bracket examples, post-harvest replant gap maps, and the named Family Roots TX case study.</p>
             </div>
             <a href="/christmas-trees">Explore Christmas Tree Farms &rarr;</a>
-        </div>
-    </div>
-</section>
-
-<!-- ── EQUIPMENT & DELIVERABLES ── -->
-<section class="equipment-section">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>Deliverables &amp; Sensor Architecture</h2>
-            <p>Clean spreadsheets and georeferenced GIS layers ready for production managers, wholesale sales desks, and irrigation crews.</p>
-        </div>
-        <div class="equipment-grid">
-            <div class="equipment-card">
-                <h3>Aerial Payloads &amp; Controls</h3>
-                <div class="spec-row"><span class="spec-label">Primary Inventory Payload</span><span class="spec-val">RTK Nadir Photogrammetry &amp; 4-Band Multispectral</span></div>
-                <div class="spec-row"><span class="spec-label">Thermal Irrigation Payload</span><span class="spec-val">640&times;512 Radiometric LWIR (Level 1 Reviewed)</span></div>
-                <div class="spec-row"><span class="spec-label">Closed-Canopy / Expansion</span><span class="spec-val">Multi-Return Aerial LiDAR (5&ndash;16 returns/pulse)</span></div>
-                <div class="spec-row"><span class="spec-label">Positioning</span><span class="spec-val">RTK / PPK centimeter-class base station</span></div>
-                <div class="spec-row"><span class="spec-label">Optional Audit QA</span><span class="spec-val">RTK-rover check-tree calibration on request</span></div>
-            </div>
-            <div class="equipment-card">
-                <h3>Deliverable Formats</h3>
-                <div class="spec-row"><span class="spec-label">Block Stock Tables</span><span class="spec-val">Excel (.XLSX) &amp; CSV (block, height, crown width)</span></div>
-                <div class="spec-row"><span class="spec-label">Executive Report</span><span class="spec-val">PDF Map Packet + Height &amp; Mortality Summaries</span></div>
-                <div class="spec-row"><span class="spec-label">GIS &amp; Drainage Layers</span><span class="spec-val">GeoPackage / SHP / KML + DSM Contours</span></div>
-                <div class="spec-row"><span class="spec-label">Thermal &amp; Reflectance</span><span class="spec-val">GPS Waypoint CSV + Temperature / NDRE GeoTIFF</span></div>
-                <div class="spec-row"><span class="spec-label">Turnaround</span><span class="spec-val">48&ndash;72 hours (custom for 150+ ac LiDAR)</span></div>
-            </div>
         </div>
     </div>
 </section>

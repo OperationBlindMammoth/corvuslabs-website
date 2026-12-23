@@ -290,130 +290,117 @@
     </div>
 </div>
 
-<!-- ── WHY BUILDERS USE IT ── -->
-<section>
+<!-- ── PACKAGE, BENEFITS & HOW IT WORKS (TABBED) ── -->
+<section data-tab-group>
     <div class="section-inner">
         <div class="section-header">
-            <h2>Why Builders Use It</h2>
-            <p>A dated, measurable record of every stage, without a trip to the site.</p>
+            <h2>Five Flights per House—From Grading to Cured Slab</h2>
+            <p>One flight at each foundation milestone, backed by measurable 2D maps and 3D models.</p>
         </div>
-        <div class="grid-2">
-            <div class="service-card">
-                <h3>A Record of Every Stage</h3>
-                <p>Grading, formwork, rebar, pour and cured slab, each captured and dated.</p>
-                <ul>
-                    <li>Back up draws and inspections</li>
-                    <li>Settle subcontractor questions with evidence</li>
-                    <li>Answer homeowner and warranty questions later</li>
-                </ul>
-            </div>
-            <div class="service-card">
-                <h3>Catch Problems Before Concrete</h3>
-                <p>Review formwork and rebar layout from a complete aerial model, not a handful of phone photos.</p>
-                <ul>
-                    <li>See the whole pad at once</li>
-                    <li>Compare stages side by side</li>
-                </ul>
-            </div>
-            <div class="service-card">
-                <h3>Measure From the Map</h3>
-                <p>Distances, areas and elevations come straight from your deliverables.</p>
-                <ul>
-                    <li>2D map, 3D model, DEM and DSM</li>
-                    <li>Everything delivered digitally</li>
-                </ul>
-            </div>
-            <div class="service-card">
-                <h3>Pour-Day Video</h3>
-                <p>A recorded, time-stamped pour for your files or for the homeowner.</p>
-                <ul>
-                    <li>Raw footage, edited clip, or both</li>
-                    <li>Whatever you'd like</li>
-                </ul>
-            </div>
+        <div class="corvus-section-tabs" role="tablist" aria-label="Home builder documentation details">
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-hb-stages" aria-controls="package" aria-selected="true">5 Flight Stages</button>
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-hb-why" aria-controls="why-builders" aria-selected="false">Why Builders Use It (4)</button>
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-hb-photo" aria-controls="how-it-works" aria-selected="false">How Photogrammetry Works</button>
         </div>
-    </div>
-</section>
 
-<!-- ── THE PACKAGE ── -->
-<section id="package" style="border-top:1px solid var(--border-color);">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>The Package: Five Flights per House</h2>
-            <p>One flight at each critical stage of the foundation.</p>
-        </div>
-        <div class="stage-grid">
-            <div class="stage-card">
-                <span class="stage-label">Stage 1</span>
-                <h3>Initial Site Grading</h3>
-                <p>The ground surface before work begins. Photogrammetry on cleared lots; LiDAR when the lot is covered in plants.</p>
-                <span class="method-tag">Photogrammetry</span>
-                <span class="method-tag lidar">or LiDAR if wooded</span>
-            </div>
-            <div class="stage-card">
-                <span class="stage-label">Stage 2</span>
-                <h3>Formwork</h3>
-                <p>Forms, edges and pad geometry, captured before rebar goes in.</p>
-                <span class="method-tag">Photogrammetry</span>
-            </div>
-            <div class="stage-card">
-                <span class="stage-label">Stage 3</span>
-                <h3>Rebar</h3>
-                <p>Rebar layout and spacing, documented before the concrete covers it forever.</p>
-                <span class="method-tag">Photogrammetry</span>
-            </div>
-            <div class="stage-card">
-                <span class="stage-label">Stage 4</span>
-                <h3>Pour</h3>
-                <p>The pour in progress, recorded on video.</p>
-                <span class="method-tag video">Video</span>
-            </div>
-            <div class="stage-card">
-                <span class="stage-label">Stage 5</span>
-                <h3>Cured Slab</h3>
-                <p>The finished slab surface, documented as built.</p>
-                <span class="method-tag">Photogrammetry</span>
+        <div id="package" role="tabpanel" aria-labelledby="tab-hb-stages">
+            <div class="stage-grid">
+                <div class="stage-card">
+                    <span class="stage-label">Stage 1</span>
+                    <h3>Initial Site Grading</h3>
+                    <p>The ground surface before work begins. Photogrammetry on cleared lots; LiDAR when the lot is covered in plants.</p>
+                    <span class="method-tag">Photogrammetry</span>
+                    <span class="method-tag lidar">or LiDAR if wooded</span>
+                </div>
+                <div class="stage-card">
+                    <span class="stage-label">Stage 2</span>
+                    <h3>Formwork</h3>
+                    <p>Forms, edges and pad geometry, captured before rebar goes in.</p>
+                    <span class="method-tag">Photogrammetry</span>
+                </div>
+                <div class="stage-card">
+                    <span class="stage-label">Stage 3</span>
+                    <h3>Rebar</h3>
+                    <p>Rebar layout and spacing, documented before the concrete covers it forever.</p>
+                    <span class="method-tag">Photogrammetry</span>
+                </div>
+                <div class="stage-card">
+                    <span class="stage-label">Stage 4</span>
+                    <h3>Pour</h3>
+                    <p>The pour in progress, recorded on video.</p>
+                    <span class="method-tag video">Video</span>
+                </div>
+                <div class="stage-card">
+                    <span class="stage-label">Stage 5</span>
+                    <h3>Cured Slab</h3>
+                    <p>The finished slab surface, documented as built.</p>
+                    <span class="method-tag">Photogrammetry</span>
+                </div>
             </div>
         </div>
+
+        <div id="why-builders" role="tabpanel" aria-labelledby="tab-hb-why" hidden>
+            <div class="grid-2">
+                <div class="service-card">
+                    <h3>A Record of Every Stage</h3>
+                    <p>Grading, formwork, rebar, pour and cured slab, each captured and dated.</p>
+                    <ul>
+                        <li>Back up draws and inspections</li>
+                        <li>Settle subcontractor questions with evidence</li>
+                        <li>Answer homeowner and warranty questions later</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>Catch Problems Before Concrete</h3>
+                    <p>Review formwork and rebar layout from a complete aerial model, not a handful of phone photos.</p>
+                    <ul>
+                        <li>See the whole pad at once</li>
+                        <li>Compare stages side by side</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>Measure From the Map</h3>
+                    <p>Distances, areas and elevations come straight from your deliverables.</p>
+                    <ul>
+                        <li>2D map, 3D model, DEM and DSM</li>
+                        <li>Everything delivered digitally</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>Pour-Day Video</h3>
+                    <p>A recorded, time-stamped pour for your files or for the homeowner.</p>
+                    <ul>
+                        <li>Raw footage, edited clip, or both</li>
+                        <li>Whatever you'd like</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="how-it-works" role="tabpanel" aria-labelledby="tab-hb-photo" hidden>
+            <div class="explainer-grid">
+                <div class="explainer-step">
+                    <div class="step-num">1</div>
+                    <h3>The drone takes hundreds of photos</h3>
+                    <p>It flies a planned grid over your site, capturing overlapping photos of every part of the pad from many angles.</p>
+                </div>
+                <div class="explainer-step">
+                    <div class="step-num">2</div>
+                    <h3>Software finds the same points</h3>
+                    <p>Matching the same spot across many photos lets software triangulate it, the same way your two eyes judge depth, to place each point in 3D space.</p>
+                </div>
+                <div class="explainer-step">
+                    <div class="step-num">3</div>
+                    <h3>Millions of points become a model</h3>
+                    <p>The result is a <strong>3D model</strong> you can rotate and measure, a 2D map like a photo-realistic plan view, and elevation models (DEM and DSM) of the ground and surface.</p>
+                </div>
+            </div>
+            <div class="explainer-detail">
+                <strong>Detail you can see.</strong> We fly low to capture detail down to roughly <strong>0.4 in per pixel</strong>. That's enough to clearly see rebar layout, form boards, stakes and utilities in the model. Because it's built from the photos themselves, what you see is what was actually on site that day.
+            </div>
+        </div>
+
         <p class="included-note"><strong>Every purchase includes all digital products:</strong> 2D map, 3D model, DEM, DSM and related files from every flight.</p>
-    </div>
-</section>
-
-<!-- ── HOW PHOTOGRAMMETRY WORKS ── -->
-<section id="how-it-works" style="border-top:1px solid var(--border-color);">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>How Photogrammetry Works</h2>
-            <p>Hundreds of overlapping photos become a 3D model you can rotate and measure.</p>
-        </div>
-        <div class="explainer-grid">
-            <div class="explainer-step">
-                <div class="step-num">1</div>
-                <h3>The drone takes hundreds of photos</h3>
-                <p>It flies a planned grid over your site, capturing overlapping photos of every part of the pad from many angles.</p>
-            </div>
-            <div class="explainer-step">
-                <div class="step-num">2</div>
-                <h3>Software finds the same points</h3>
-                <p>Matching the same spot across many photos lets software triangulate it, the same way your two eyes judge depth, to place each point in 3D space.</p>
-            </div>
-            <div class="explainer-step">
-                <div class="step-num">3</div>
-                <h3>Millions of points become a model</h3>
-                <p>The result is a <strong>3D model</strong> you can rotate and measure, a 2D map like a photo-realistic plan view, and elevation models (DEM and DSM) of the ground and surface.</p>
-            </div>
-        </div>
-        <div class="explainer-detail">
-            <strong>Detail you can see.</strong> We fly low to capture detail down to roughly <strong>0.4 in per pixel</strong>. That's enough to clearly see rebar layout, form boards, stakes and utilities in the model. Because it's built from the photos themselves, what you see is what was actually on site that day.
-        </div>
-        <!--
-            SAMPLE 3D MODEL SLOT (intentionally hidden until a real sample model exists).
-            When a model or screenshot is ready, add here, e.g.:
-            <div class="sample-model-slot">
-                <h3>Sample: formwork stage 3D model</h3>
-                ...embed or image...
-            </div>
-        -->
     </div>
 </section>
 
@@ -473,38 +460,43 @@
             <span class="fine-print">Proximity discounts apply only when the houses are essentially next to each other, can all be completed in the same day without another setup, and are all getting the same deliverables, because the discount comes from treating them as a set. We decide what counts as close proximity. Complex or unusual situations must be worked out ahead of time. One LiDAR deposit covers a same-day set.</span>
         </div>
 
-        <div class="tables-row">
-            <div class="price-table-wrap">
-                <table class="price-table">
-                    <caption>Price per flight</caption>
-                    <thead>
-                        <tr><th>Flight</th><th>Package</th><th>A la carte</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Photogrammetry or video</td><td><strong>$400</strong></td><td><strong>$500</strong></td></tr>
-                        <tr><td>LiDAR (wooded lot grading)</td><td><strong>$1,400</strong></td><td><strong>$1,500</strong></td></tr>
-                        <tr><td>Additional house, same-day set: photogrammetry or video</td><td><strong>$200</strong></td><td><strong>$250</strong></td></tr>
-                        <tr><td>Additional house, same-day set: LiDAR</td><td><strong>$700</strong></td><td><strong>$750</strong></td></tr>
-                    </tbody>
-                </table>
+        <details class="corvus-detail-toggle" style="max-width:none;">
+            <summary>View full per-flight &amp; multi-house rate tables</summary>
+            <div class="corvus-detail-body">
+                <div class="tables-row" style="margin-top:0;">
+                    <div class="price-table-wrap">
+                        <table class="price-table">
+                            <caption>Price per flight</caption>
+                            <thead>
+                                <tr><th>Flight</th><th>Package</th><th>A la carte</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Photogrammetry or video</td><td><strong>$400</strong></td><td><strong>$500</strong></td></tr>
+                                <tr><td>LiDAR (wooded lot grading)</td><td><strong>$1,400</strong></td><td><strong>$1,500</strong></td></tr>
+                                <tr><td>Additional house, same-day set: photogrammetry or video</td><td><strong>$200</strong></td><td><strong>$250</strong></td></tr>
+                                <tr><td>Additional house, same-day set: LiDAR</td><td><strong>$700</strong></td><td><strong>$750</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="price-table-wrap">
+                        <table class="price-table">
+                            <caption>Full package, per house</caption>
+                            <thead>
+                                <tr><th>Scenario</th><th>Total</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Cleared lot</td><td><strong>$2,000</strong></td></tr>
+                                <tr><td>Cleared lot, with free first mission</td><td><strong>$1,600</strong></td></tr>
+                                <tr><td>Wooded lot (LiDAR grading)</td><td><strong>$3,000</strong></td></tr>
+                                <tr><td>Wooded lot, with free photo or video mission</td><td><strong>$2,600</strong></td></tr>
+                                <tr><td>Each additional house in a same-day set, cleared</td><td><strong>$1,000</strong></td></tr>
+                                <tr><td>Each additional house in a same-day set, wooded</td><td><strong>$1,500</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-            <div class="price-table-wrap">
-                <table class="price-table">
-                    <caption>Full package, per house</caption>
-                    <thead>
-                        <tr><th>Scenario</th><th>Total</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Cleared lot</td><td><strong>$2,000</strong></td></tr>
-                        <tr><td>Cleared lot, with free first mission</td><td><strong>$1,600</strong></td></tr>
-                        <tr><td>Wooded lot (LiDAR grading)</td><td><strong>$3,000</strong></td></tr>
-                        <tr><td>Wooded lot, with free photo or video mission</td><td><strong>$2,600</strong></td></tr>
-                        <tr><td>Each additional house in a same-day set, cleared</td><td><strong>$1,000</strong></td></tr>
-                        <tr><td>Each additional house in a same-day set, wooded</td><td><strong>$1,500</strong></td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+        </details>
 
         <p class="included-note">Prices shown are before applicable Texas sales tax on aerial video and imagery deliverables; invoices itemize each flight stage separately.</p>
 
@@ -515,93 +507,91 @@
     </div>
 </section>
 
-<!-- ── HOW IT WORKS ── -->
-<section style="border-top:1px solid var(--border-color);">
+<!-- ── SCHEDULING, WORKFLOW & SERVICE AREA (TABBED) ── -->
+<section style="border-top:1px solid var(--border-color);" data-tab-group>
     <div class="section-inner">
         <div class="section-header">
-            <h2>How It Works</h2>
-            <p>From request to files in your hands.</p>
+            <h2>Scheduling, Process &amp; Service Area</h2>
+            <p>Plain booking and rain rules, plus how each mission runs—no travel fee within ~1 hour of Spring &amp; Huntsville.</p>
         </div>
-        <div class="steps-grid">
-            <div class="step-card">
-                <div class="step-num">1</div>
-                <h3>Request your free mission</h3>
-                <p>Send the address or drop a pin.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">2</div>
-                <h3>Book with 24 hours' notice</h3>
-                <p>If we aren't already booked, we'll be there.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">3</div>
-                <h3>We fly it</h3>
-                <p>RTK positioning, no ground targets.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">4</div>
-                <h3>Files in 2 business days</h3>
-                <p>2D map, 3D model, DEM and DSM.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">5</div>
-                <h3>Continue, or don't</h3>
-                <p>Add the rest of the package or single flights as the build progresses.</p>
-            </div>
+        <div class="corvus-section-tabs" role="tablist" aria-label="Scheduling and workflow">
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-hb-policy" aria-controls="hb-policy-panel" aria-selected="true">Booking &amp; Rain Policy</button>
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-hb-steps" aria-controls="hb-steps-panel" aria-selected="false">5-Step Workflow</button>
         </div>
-    </div>
-</section>
 
-<!-- ── SCHEDULING, WEATHER & SERVICE AREA ── -->
-<section style="border-top:1px solid var(--border-color);">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>Scheduling &amp; Weather</h2>
-            <p>Plain rules, so you can plan around them.</p>
-        </div>
-        <div class="policy-grid">
-            <div class="policy-card">
-                <h3>Booking</h3>
-                <ul>
-                    <li>Book with <strong>24 hours' notice</strong>.</li>
-                    <li>If we aren't already booked, we'll be there.</li>
-                    <li>Pour days can be tight, so book early.</li>
-                </ul>
-            </div>
-            <div class="policy-card">
-                <h3>Rain</h3>
-                <ul>
-                    <li>We can't fly in the rain.</li>
-                    <li>Cancel or reschedule with 24 hours' notice at <strong>no charge</strong>.</li>
-                    <li>If we arrive on site and can't fly because of rain, a <strong>$150 trip fee</strong> applies.</li>
-                    <li>We'll tell you when we see rain coming, but the schedule is yours.</li>
-                </ul>
+        <div id="hb-policy-panel" role="tabpanel" aria-labelledby="tab-hb-policy">
+            <div class="policy-grid">
+                <div class="policy-card">
+                    <h3>Booking</h3>
+                    <ul>
+                        <li>Book with <strong>24 hours' notice</strong>.</li>
+                        <li>If we aren't already booked, we'll be there.</li>
+                        <li>Pour days can be tight, so book early.</li>
+                    </ul>
+                </div>
+                <div class="policy-card">
+                    <h3>Rain</h3>
+                    <ul>
+                        <li>We can't fly in the rain.</li>
+                        <li>Cancel or reschedule with 24 hours' notice at <strong>no charge</strong>.</li>
+                        <li>If we arrive on site and can't fly because of rain, a <strong>$150 trip fee</strong> applies.</li>
+                        <li>We'll tell you when we see rain coming, but the schedule is yours.</li>
+                    </ul>
+                </div>
             </div>
         </div>
-    </div>
-</section>
 
-<section class="area-section">
-    <div class="section-inner">
-        <div class="area-inner">
-            <h2>Where We Work</h2>
-            <p><strong style="color:var(--text-main);">No travel fee</strong> within about an hour's drive of Spring and Huntsville, Texas, including:</p>
-            <div class="area-chips">
-                <span class="city-chip">Harris</span>
-                <span class="city-chip">Montgomery</span>
-                <span class="city-chip">Walker</span>
-                <span class="city-chip">San Jacinto</span>
-                <span class="city-chip">Waller</span>
-                <span class="city-chip">Grimes</span>
-                <span class="city-chip">Madison</span>
-                <span class="city-chip">Liberty</span>
-                <span class="city-chip">Fort Bend</span>
-                <span class="city-chip">Trinity</span>
-                <span class="city-chip">Polk</span>
-                <span class="city-chip">Leon</span>
+        <div id="hb-steps-panel" role="tabpanel" aria-labelledby="tab-hb-steps" hidden>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h3>Request your free mission</h3>
+                    <p>Send the address or drop a pin.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h3>Book with 24 hours' notice</h3>
+                    <p>If we aren't already booked, we'll be there.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h3>We fly it</h3>
+                    <p>RTK positioning, no ground targets.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <h3>Files in 2 business days</h3>
+                    <p>2D map, 3D model, DEM and DSM.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">5</div>
+                    <h3>Continue, or don't</h3>
+                    <p>Add the rest of the package or single flights as the build progresses.</p>
+                </div>
             </div>
-            <p>We also serve East &amp; Central Texas and Western Louisiana. A travel fee applies outside the no-fee area. Ask us for a quote.</p>
         </div>
+
+        <details class="corvus-detail-toggle">
+            <summary>View 12 no-travel-fee counties around Spring &amp; Huntsville, TX</summary>
+            <div class="corvus-detail-body">
+                <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:12px;"><strong style="color:var(--text-main);">No travel fee</strong> within about an hour's drive of Spring and Huntsville, Texas:</p>
+                <div class="area-chips" style="justify-content:flex-start;margin-bottom:12px;">
+                    <span class="city-chip">Harris</span>
+                    <span class="city-chip">Montgomery</span>
+                    <span class="city-chip">Walker</span>
+                    <span class="city-chip">San Jacinto</span>
+                    <span class="city-chip">Waller</span>
+                    <span class="city-chip">Grimes</span>
+                    <span class="city-chip">Madison</span>
+                    <span class="city-chip">Liberty</span>
+                    <span class="city-chip">Fort Bend</span>
+                    <span class="city-chip">Trinity</span>
+                    <span class="city-chip">Polk</span>
+                    <span class="city-chip">Leon</span>
+                </div>
+                <p style="color:var(--text-muted);font-size:0.86rem;margin:0;">We also serve East &amp; Central Texas and Western Louisiana. A travel fee applies outside the no-fee area. Ask us for a quote.</p>
+            </div>
+        </details>
     </div>
 </section>
 

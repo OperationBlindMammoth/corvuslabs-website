@@ -122,6 +122,24 @@
     });
   }
 
+  var revealTarget = function (target) {
+    if (!target) return;
+    // Open any ancestor <details>
+    var det = target.closest ? target.closest("details") : null;
+    while (det) {
+      det.open = true;
+      det = det.parentElement && det.parentElement.closest ? det.parentElement.closest("details") : null;
+    }
+    // Activate any controlling tab if target is (or is inside) a tabpanel
+    var panel = target.getAttribute && target.getAttribute("role") === "tabpanel"
+      ? target
+      : (target.closest ? target.closest('[role="tabpanel"]') : null);
+    if (panel && panel.id) {
+      var tabBtn = document.querySelector('[role="tab"][aria-controls="' + panel.id + '"]');
+      if (tabBtn) tabBtn.click();
+    }
+  };
+
   // ── 2. Smooth Anchor Scrolling & Quote CTA Tracking ──
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener("click", function (e) {
@@ -139,7 +157,11 @@
       }
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: scrollBehavior() });
+        revealTarget(target);
+        var scrollNode = target.getAttribute && target.getAttribute("role") === "tabpanel" && target.closest("[data-tab-group]")
+          ? target.closest("[data-tab-group]")
+          : target;
+        scrollNode.scrollIntoView({ behavior: scrollBehavior() });
         closeMobileDrawer(false);
         if (targetId === "#contact" || targetId === "#demo") {
           window.setTimeout(function () {
@@ -1040,6 +1062,13 @@
       });
     });
   });
+
+  if (window.location.hash && window.location.hash.length > 1) {
+    try {
+      var hashTarget = document.querySelector(window.location.hash);
+      if (hashTarget) revealTarget(hashTarget);
+    } catch (err) {}
+  }
 
   // ── 5. Click-to-Play YouTube Facades ──
   document.querySelectorAll("[data-yt-facade]").forEach(function (btn) {

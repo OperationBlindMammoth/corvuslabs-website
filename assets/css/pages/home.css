@@ -362,17 +362,17 @@
 
         /* ── SERVICES GRID ── */
         .services-section {
-            padding: 100px 5%;
+            padding: 74px 5%;
         }
 
         .section-header {
             text-align: center;
-            margin-bottom: 64px;
+            margin-bottom: 38px;
         }
 
         .section-header h2 {
             font-size: clamp(1.8rem, 3vw, 2.8rem);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .section-header p {
@@ -384,17 +384,9 @@
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 24px;
+            gap: 20px;
             max-width: 1140px;
             margin: 0 auto;
-        }
-        #solutions .services-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-        @media (max-width: 720px) {
-            #solutions .services-grid {
-                grid-template-columns: 1fr;
-            }
         }
 
         .service-card {
@@ -482,7 +474,7 @@
 
         /* ── WHY CORVUS LABS ── */
         .why-section {
-            padding: 80px 5%;
+            padding: 68px 5%;
             background: linear-gradient(180deg, transparent 0%, rgba(25,33,48,0.4) 100%);
             border-top: 1px solid var(--border-color);
         }
@@ -548,7 +540,7 @@
 
         /* ── COVERAGE ── */
         .coverage-section {
-            padding: 90px 5%;
+            padding: 68px 5%;
             border-top: 1px solid var(--border-color);
             background: radial-gradient(circle at 50% 10%, rgba(0,255,136,0.04) 0%, transparent 60%);
         }

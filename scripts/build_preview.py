@@ -69,9 +69,12 @@ def rewrite_html(text: str) -> str:
         text,
     )
 
-    # 3. Inject subtle preview banner right before </body>
-    if "corvus-preview-banner" not in text and "</body>" in text:
-        text = text.replace("</body>", BANNER_HTML + "</body>", 1)
+    # 3. Inject preview banner right after </header> so it sits cleanly in document flow below the navbar
+    if "corvus-preview-banner" not in text:
+        if "</header>" in text:
+            text = text.replace("</header>", "</header>" + BANNER_HTML, 1)
+        elif "</body>" in text:
+            text = text.replace("</body>", BANNER_HTML + "</body>", 1)
     return text
 
 

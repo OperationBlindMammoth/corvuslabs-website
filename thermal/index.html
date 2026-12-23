@@ -253,162 +253,170 @@
     </div>
 </div>
 
-<!-- SERVICES -->
-<section id="services">
+<!-- SERVICES & EQUIPMENT (TABBED) -->
+<section id="services" data-tab-group>
     <div class="section-inner">
         <div class="section-header">
-            <h2>What We Inspect</h2>
-            <p>Every finding gets a measured temperature and a GPS location in a report your maintenance team can act on.</p>
+            <h2>What We Inspect &amp; What You Receive</h2>
+            <p>Every finding gets a measured temperature and GPS location—reviewed in-house by a Level 1 Certified Thermographer.</p>
         </div>
-        <div class="grid-2">
-            <div class="service-card">
-                <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M367.69-180v-224.62h224.62V-180H367.69Zm60-60h104.62v-104.62H427.69V-240ZM96.08-455.39 60-503.23 480-820l166.92 125.46V-780h97.69v159.39l155.77 117.38-36.07 47.84-384.31-289-383.92 289ZM480-292.31Z"/></svg></div>
-                <h3>Commercial Roof Moisture Scans</h3>
-                <p>Locate wet insulation under flat membrane roofs (TPO, EPDM, modified bitumen) without core cuts or scaffolding.</p>
-                <ul>
-                    <li>We schedule flights 1–2 hours after sunset for best contrast</li>
-                    <li>GPS-located anomaly map as PDF + GeoTIFF</li>
-                    <li>Findings paired with visual photos for repair scopes and claims</li>
-                </ul>
+        <div class="corvus-section-tabs" role="tablist" aria-label="Thermal inspection details">
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-thermal-apps" aria-controls="thermal-apps-panel" aria-selected="true">What We Inspect (4)</button>
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-thermal-equip" aria-controls="thermal-equip-panel" aria-selected="false">Camera &amp; Deliverables</button>
+        </div>
+
+        <div id="thermal-apps-panel" role="tabpanel" aria-labelledby="tab-thermal-apps">
+            <div class="grid-2">
+                <div class="service-card">
+                    <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M367.69-180v-224.62h224.62V-180H367.69Zm60-60h104.62v-104.62H427.69V-240ZM96.08-455.39 60-503.23 480-820l166.92 125.46V-780h97.69v159.39l155.77 117.38-36.07 47.84-384.31-289-383.92 289ZM480-292.31Z"/></svg></div>
+                    <h3>Commercial Roof Moisture Scans</h3>
+                    <p>Locate wet insulation under flat membrane roofs (TPO, EPDM, modified bitumen) without core cuts or scaffolding.</p>
+                    <ul>
+                        <li>We schedule flights 1–2 hours after sunset for best contrast</li>
+                        <li>GPS-located anomaly map as PDF + GeoTIFF</li>
+                        <li>Findings paired with visual photos for repair scopes and claims</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m104.23-100.77 71.93-359.61h607.3l71.92 359.61H104.23ZM133.85-800v-60h114.23v60H133.85ZM178-160.77h272V-250H195.92L178-160.77Zm64.69-428.15-42.77-41.77 80.77-80.77 42.77 41.77-80.77 80.77ZM208.08-310H450v-90.38H226L208.08-310Zm143.88-422.35q-52.73-52.73-52.73-128.03h60q0 50.38 35.19 85.57 35.2 35.2 85.58 35.2 50.38 0 85.58-35.2 35.19-35.19 35.19-85.57h60q0 75.3-52.73 128.03-52.73 52.73-128.04 52.73t-128.04-52.73ZM480-860.38Zm-30 344.23v-114.23h60v114.23h-60Zm60 355.38h271.62L763.69-250H510v89.23ZM510-310h241.54l-17.92-90.38H510V-310Zm208.08-278.54-80.54-81.15 41.77-41.77 81.54 80.15-42.77 42.77ZM711.92-800v-60h114.23v60H711.92Z"/></svg></div>
+                    <h3>Solar Hot-Spot Inspections</h3>
+                    <p>Cell-level hot spots, bypass-diode failures and soiling patterns across arrays.</p>
+                    <ul>
+                        <li>Individual cell temperature differentials</li>
+                        <li>Flown under high irradiance, typically 10am–2pm</li>
+                        <li>Numbered findings with exact panel locations</li>
+                        <li>Compatible with IEC 62446-3 inspection standards</li>
+                    </ul>
+                    <p style="margin-top:14px;"><a href="/solar" style="color:var(--accent);font-weight:600;text-decoration:none;">Dedicated C&amp;I &amp; utility solar inspections &rarr;</a></p>
+                </div>
+                <div class="service-card">
+                    <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M293.46-99.62 454.23-390 140-428.08l465-432.3h62.31l-162.7 290.77L820-531.92 355-99.62h-61.54Zm167.77-183.53 224.08-204.39-275.92-32.85L498.93-677 274.69-472.23l274.92 33.38-88.38 155.7ZM480-480.38Z"/></svg></div>
+                    <h3>Electrical Infrastructure Inspection</h3>
+                    <p>Hot connections, overloaded breakers and failing components in switchgear, transformers and distribution equipment.</p>
+                    <ul>
+                        <li>Flown under normal operating load</li>
+                        <li>Flags hot connections before failure or fire risk</li>
+                        <li>Severity classification (NETA standards)</li>
+                        <li>Substations, distribution panels, MV equipment</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M637.31-322.69q64.61-64.62 64.61-157.31t-64.61-157.31Q572.69-701.92 480-701.92t-157.31 64.61Q258.08-572.69 258.08-480t64.61 157.31q64.62 64.61 157.31 64.61t157.31-64.61Zm-216.96-6.85q-28.35-11.84-51.5-32.77h222.3q-23.15 20.93-51.5 32.77-28.34 11.85-59.65 11.85t-59.65-11.85Zm-79.89-68.15q-8.38-15.16-13.77-31.31-5.38-16.15-7.38-33.31h321.38q-2 17.16-7.38 33.31-5.39 16.15-14.16 31.31H340.46Zm-21.15-100q2-17.16 7.38-33.31 5.39-16.15 14.16-31.31h278.69q8.38 15.16 13.77 31.31 5.38 16.15 7.38 33.31H319.31Zm49.54-100q23.15-20.93 51.5-32.77 28.34-11.85 59.65-11.85t59.65 11.85q28.35 11.84 51.5 32.77h-222.3ZM212.31-140q-29.92 0-51.12-21.19Q140-182.39 140-212.31v-535.38q0-29.92 21.19-51.12Q182.39-820 212.31-820h535.38q29.92 0 51.12 21.19Q820-777.61 820-747.69v535.38q0 29.92-21.19 51.12Q777.61-140 747.69-140H212.31Zm0-60h535.38q5.39 0 8.85-3.46t3.46-8.85v-535.38q0-5.39-3.46-8.85t-8.85-3.46H212.31q-5.39 0-8.85 3.46t-3.46 8.85v535.38q0 5.39 3.46 8.85t8.85 3.46ZM200-760v560-560Z"/></svg></div>
+                    <h3>HVAC &amp; Building Envelope</h3>
+                    <p>Air leakage, missing insulation and heat loss in commercial buildings.</p>
+                    <ul>
+                        <li>Exterior and interior thermal scans</li>
+                        <li>Infiltration points and thermal bridges</li>
+                        <li>Supports ASHRAE 211 energy audits</li>
+                        <li>Before/after comparison reports available</li>
+                    </ul>
+                </div>
             </div>
-            <div class="service-card">
-                <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m104.23-100.77 71.93-359.61h607.3l71.92 359.61H104.23ZM133.85-800v-60h114.23v60H133.85ZM178-160.77h272V-250H195.92L178-160.77Zm64.69-428.15-42.77-41.77 80.77-80.77 42.77 41.77-80.77 80.77ZM208.08-310H450v-90.38H226L208.08-310Zm143.88-422.35q-52.73-52.73-52.73-128.03h60q0 50.38 35.19 85.57 35.2 35.2 85.58 35.2 50.38 0 85.58-35.2 35.19-35.19 35.19-85.57h60q0 75.3-52.73 128.03-52.73 52.73-128.04 52.73t-128.04-52.73ZM480-860.38Zm-30 344.23v-114.23h60v114.23h-60Zm60 355.38h271.62L763.69-250H510v89.23ZM510-310h241.54l-17.92-90.38H510V-310Zm208.08-278.54-80.54-81.15 41.77-41.77 81.54 80.15-42.77 42.77ZM711.92-800v-60h114.23v60H711.92Z"/></svg></div>
-                <h3>Solar Hot-Spot Inspections</h3>
-                <p>Cell-level hot spots, bypass-diode failures and soiling patterns across arrays.</p>
-                <ul>
-                    <li>Individual cell temperature differentials</li>
-                    <li>Flown under high irradiance, typically 10am–2pm</li>
-                    <li>Numbered findings with exact panel locations</li>
-                    <li>Compatible with IEC 62446-3 inspection standards</li>
-                </ul>
-                <p style="margin-top:14px;"><a href="/solar" style="color:var(--accent);font-weight:600;text-decoration:none;">Dedicated C&amp;I &amp; utility solar inspections &rarr;</a></p>
+        </div>
+
+        <div id="thermal-equip-panel" role="tabpanel" aria-labelledby="tab-thermal-equip" hidden>
+            <div class="equipment-grid" style="margin-top:0;">
+                <div class="equipment-card">
+                    <h3>DJI Matrice 4T Thermal Camera</h3>
+                    <div class="spec-row"><span class="spec-label">Thermal Resolution</span><span class="spec-val">640 × 512 px</span></div>
+                    <div class="spec-row"><span class="spec-label">Sensitivity (NETD)</span><span class="spec-val">&lt;0.09&deg;F</span></div>
+                    <div class="spec-row"><span class="spec-label">Temp Accuracy</span><span class="spec-val">±3.6°F or ±2%</span></div>
+                    <div class="spec-row"><span class="spec-label">Temp Range</span><span class="spec-val">−4°F to 1,022°F</span></div>
+                    <div class="spec-row"><span class="spec-label">Output Format</span><span class="spec-val">Radiometric JPEG (R-JPEG)</span></div>
+                </div>
+                <div class="equipment-card">
+                    <h3>What You Receive</h3>
+                    <div class="spec-row"><span class="spec-label">Analysis</span><span class="spec-val">Level 1 Certified Thermographer (Cody Chandler)</span></div>
+                    <div class="spec-row"><span class="spec-label">Raw Imagery</span><span class="spec-val">Full radiometric JPEGs</span></div>
+                    <div class="spec-row"><span class="spec-label">Thermal Orthomosaic</span><span class="spec-val">GeoTIFF, georeferenced</span></div>
+                    <div class="spec-row"><span class="spec-label">Findings Report</span><span class="spec-val">Annotated PDF with GPS locations</span></div>
+                    <div class="spec-row"><span class="spec-label">Temperature Export</span><span class="spec-val">CSV per finding</span></div>
+                    <div class="spec-row"><span class="spec-label">Pricing</span><span class="spec-val">Starting at $750 (within 100 mi)</span></div>
+                    <div class="spec-row"><span class="spec-label">Turnaround</span><span class="spec-val">Typically 24–48 hr</span></div>
+                    <div class="spec-row"><span class="spec-label">Sample Report</span><span class="spec-val">On request</span></div>
+                </div>
             </div>
-            <div class="service-card">
-                <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M293.46-99.62 454.23-390 140-428.08l465-432.3h62.31l-162.7 290.77L820-531.92 355-99.62h-61.54Zm167.77-183.53 224.08-204.39-275.92-32.85L498.93-677 274.69-472.23l274.92 33.38-88.38 155.7ZM480-480.38Z"/></svg></div>
-                <h3>Electrical Infrastructure Inspection</h3>
-                <p>Hot connections, overloaded breakers and failing components in switchgear, transformers and distribution equipment.</p>
-                <ul>
-                    <li>Flown under normal operating load</li>
-                    <li>Flags hot connections before failure or fire risk</li>
-                    <li>Severity classification (NETA standards)</li>
-                    <li>Substations, distribution panels, MV equipment</li>
-                </ul>
-            </div>
-            <div class="service-card">
-                <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M637.31-322.69q64.61-64.62 64.61-157.31t-64.61-157.31Q572.69-701.92 480-701.92t-157.31 64.61Q258.08-572.69 258.08-480t64.61 157.31q64.62 64.61 157.31 64.61t157.31-64.61Zm-216.96-6.85q-28.35-11.84-51.5-32.77h222.3q-23.15 20.93-51.5 32.77-28.34 11.85-59.65 11.85t-59.65-11.85Zm-79.89-68.15q-8.38-15.16-13.77-31.31-5.38-16.15-7.38-33.31h321.38q-2 17.16-7.38 33.31-5.39 16.15-14.16 31.31H340.46Zm-21.15-100q2-17.16 7.38-33.31 5.39-16.15 14.16-31.31h278.69q8.38 15.16 13.77 31.31 5.38 16.15 7.38 33.31H319.31Zm49.54-100q23.15-20.93 51.5-32.77 28.34-11.85 59.65-11.85t59.65 11.85q28.35 11.84 51.5 32.77h-222.3ZM212.31-140q-29.92 0-51.12-21.19Q140-182.39 140-212.31v-535.38q0-29.92 21.19-51.12Q182.39-820 212.31-820h535.38q29.92 0 51.12 21.19Q820-777.61 820-747.69v535.38q0 29.92-21.19 51.12Q777.61-140 747.69-140H212.31Zm0-60h535.38q5.39 0 8.85-3.46t3.46-8.85v-535.38q0-5.39-3.46-8.85t-8.85-3.46H212.31q-5.39 0-8.85 3.46t-3.46 8.85v535.38q0 5.39 3.46 8.85t8.85 3.46ZM200-760v560-560Z"/></svg></div>
-                <h3>HVAC &amp; Building Envelope</h3>
-                <p>Air leakage, missing insulation and heat loss in commercial buildings.</p>
-                <ul>
-                    <li>Exterior and interior thermal scans</li>
-                    <li>Infiltration points and thermal bridges</li>
-                    <li>Supports ASHRAE 211 energy audits</li>
-                    <li>Before/after comparison reports available</li>
-                </ul>
-            </div>
+            <p class="equipment-note">Contract calls for a specific or NDAA-compliant aircraft? We can substitute hardware if necessary.</p>
         </div>
     </div>
 </section>
 
-<!-- EQUIPMENT -->
-<section class="equipment-section">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>Equipment and Deliverables</h2>
-            <p>A radiometric sensor stores a measured temperature for every pixel, so each finding in the report carries an actual value, not just a color.</p>
-        </div>
-        <div class="equipment-grid">
-            <div class="equipment-card">
-                <h3>DJI Matrice 4T Thermal Camera</h3>
-                <div class="spec-row"><span class="spec-label">Thermal Resolution</span><span class="spec-val">640 × 512 px</span></div>
-                <div class="spec-row"><span class="spec-label">Sensitivity (NETD)</span><span class="spec-val">&lt;0.09&deg;F</span></div>
-                <div class="spec-row"><span class="spec-label">Temp Accuracy</span><span class="spec-val">±3.6°F or ±2%</span></div>
-                <div class="spec-row"><span class="spec-label">Temp Range</span><span class="spec-val">−4°F to 1,022°F</span></div>
-                <div class="spec-row"><span class="spec-label">Output Format</span><span class="spec-val">Radiometric JPEG (R-JPEG)</span></div>
-            </div>
-            <div class="equipment-card">
-                <h3>What You Receive</h3>
-                <div class="spec-row"><span class="spec-label">Analysis</span><span class="spec-val">Level 1 Certified Thermographer (Cody Chandler)</span></div>
-                <div class="spec-row"><span class="spec-label">Raw Imagery</span><span class="spec-val">Full radiometric JPEGs</span></div>
-                <div class="spec-row"><span class="spec-label">Thermal Orthomosaic</span><span class="spec-val">GeoTIFF, georeferenced</span></div>
-                <div class="spec-row"><span class="spec-label">Findings Report</span><span class="spec-val">Annotated PDF with GPS locations</span></div>
-                <div class="spec-row"><span class="spec-label">Temperature Export</span><span class="spec-val">CSV per finding</span></div>
-                <div class="spec-row"><span class="spec-label">Pricing</span><span class="spec-val">Starting at $750 (within 100 mi)</span></div>
-                <div class="spec-row"><span class="spec-label">Turnaround</span><span class="spec-val">Typically 24–48 hr</span></div>
-                <div class="spec-row"><span class="spec-label">Sample Report</span><span class="spec-val">On request</span></div>
-            </div>
-        </div>
-        <p class="equipment-note">Contract calls for a specific or NDAA-compliant aircraft? We can substitute hardware if necessary.</p>
-    </div>
-</section>
-
-<!-- SAMPLE FINDINGS -->
-<section id="sample" style="border-top: 1px solid var(--border-color);">
+<!-- SAMPLE FINDINGS (TABBED) -->
+<section id="sample" style="border-top: 1px solid var(--border-color);" data-tab-group>
     <div class="section-inner">
         <div class="section-header">
             <h2>Sample Findings: Visual and Thermal</h2>
-            <p>Two findings from a completed roof inspection, each shown as a visual photo and the matching thermal frame. Click an image to enlarge.</p>
+            <p>Two findings from a completed roof inspection, each shown as a visual photo and matching thermal frame. Click an image to enlarge.</p>
         </div>
-        <div class="deliverable-showcase-grid">
-            <div class="deliverable-card">
-                <button type="button" class="deliverable-media-btn"
-                    data-lightbox-src="/assets/img/thermal-vents-rgb.webp"
-                    data-lightbox-alt="Visual photo of a cluster of roof vents with a white mastic patch, taken after sunset"
-                    data-lightbox-title="Sample 1: roof vents, visual photo"
-                    data-lightbox-caption="Visual photo of the vent cluster, taken after sunset. Sample from a completed project.">
-                    <img src="/assets/img/thermal-vents-rgb.webp" alt="Visual photo of a cluster of roof vents with a white mastic patch, taken after sunset" width="1600" height="1200" loading="lazy" decoding="async">
-                    <span class="deliverable-zoom-hint">Enlarge</span>
-                </button>
-                <div class="deliverable-body">
-                    <span class="deliverable-meta">Sample 1 &bull; Visual</span>
-                    <h3>Patched vent cluster</h3>
-                    <p>Visual photo of the roof vents and white mastic patch, taken after sunset.</p>
+        <div class="corvus-section-tabs" role="tablist" aria-label="Sample thermal roof findings">
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-thermal-s1" aria-controls="panel-thermal-s1" aria-selected="true">Sample 1: Patched Vent Cluster</button>
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-thermal-s2" aria-controls="panel-thermal-s2" aria-selected="false">Sample 2: Roof Scupper Ponding</button>
+        </div>
+        <div id="panel-thermal-s1" role="tabpanel" aria-labelledby="tab-thermal-s1">
+            <div class="deliverable-showcase-grid" style="margin-top:0;">
+                <div class="deliverable-card">
+                    <button type="button" class="deliverable-media-btn"
+                        data-lightbox-src="/assets/img/thermal-vents-rgb.webp"
+                        data-lightbox-alt="Visual photo of a cluster of roof vents with a white mastic patch, taken after sunset"
+                        data-lightbox-title="Sample 1: roof vents, visual photo"
+                        data-lightbox-caption="Visual photo of the vent cluster, taken after sunset. Sample from a completed project.">
+                        <img src="/assets/img/thermal-vents-rgb.webp" alt="Visual photo of a cluster of roof vents with a white mastic patch, taken after sunset" width="1600" height="1200" loading="lazy" decoding="async">
+                        <span class="deliverable-zoom-hint">Enlarge</span>
+                    </button>
+                    <div class="deliverable-body">
+                        <span class="deliverable-meta">Sample 1 &bull; Visual</span>
+                        <h3>Patched vent cluster</h3>
+                        <p>Visual photo of the roof vents and white mastic patch, taken after sunset.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="deliverable-card">
-                <button type="button" class="deliverable-media-btn"
-                    data-lightbox-src="/assets/img/roof-thermal-bay-f.webp"
-                    data-lightbox-alt="Calibrated thermal frame of roof vents and mastic patch, 54°F to 62°F"
-                    data-lightbox-title="Sample 1: roof vents, thermal frame"
-                    data-lightbox-caption="Roof median 54.3°F, captured at 9:07 PM. Warmth over the mastic patch is partly moisture risk and partly heat from two running exhaust fans. Sample from a completed project.">
-                    <img src="/assets/img/roof-thermal-bay-f.webp" alt="Calibrated thermal frame of roof vents and mastic patch, 54°F to 62°F" width="1742" height="1067" loading="lazy" decoding="async">
-                    <span class="deliverable-zoom-hint">Enlarge</span>
-                </button>
-                <div class="deliverable-body">
-                    <span class="deliverable-meta">Sample 1 &bull; Thermal &bull; roof median 54.3°F</span>
-                    <h3>Warmth around the patch and vents</h3>
-                    <p>Warmth over the patch reflects both moisture risk and heat from two running exhaust fans. The report flags it for probing around the curbs to set cut lines.</p>
+                <div class="deliverable-card">
+                    <button type="button" class="deliverable-media-btn"
+                        data-lightbox-src="/assets/img/roof-thermal-bay-f.webp"
+                        data-lightbox-alt="Calibrated thermal frame of roof vents and mastic patch, 54°F to 62°F"
+                        data-lightbox-title="Sample 1: roof vents, thermal frame"
+                        data-lightbox-caption="Roof median 54.3°F, captured at 9:07 PM. Warmth over the mastic patch is partly moisture risk and partly heat from two running exhaust fans. Sample from a completed project.">
+                        <img src="/assets/img/roof-thermal-bay-f.webp" alt="Calibrated thermal frame of roof vents and mastic patch, 54°F to 62°F" width="1742" height="1067" loading="lazy" decoding="async">
+                        <span class="deliverable-zoom-hint">Enlarge</span>
+                    </button>
+                    <div class="deliverable-body">
+                        <span class="deliverable-meta">Sample 1 &bull; Thermal &bull; roof median 54.3°F</span>
+                        <h3>Warmth around the patch and vents</h3>
+                        <p>Warmth over the patch reflects both moisture risk and heat from two running exhaust fans. The report flags it for probing around the curbs to set cut lines.</p>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="deliverable-showcase-grid">
-            <div class="deliverable-card">
-                <button type="button" class="deliverable-media-btn"
-                    data-lightbox-src="/assets/img/thermal-scupper-rgb.webp"
-                    data-lightbox-alt="Visual photo of a roof scupper and parapet corner with a dark standing-water stain"
-                    data-lightbox-title="Sample 2: roof scupper, visual photo"
-                    data-lightbox-caption="Visual photo of the scupper corner with a chronic standing-water stain. Sample from a completed project.">
-                    <img src="/assets/img/thermal-scupper-rgb.webp" alt="Visual photo of a roof scupper and parapet corner with a dark standing-water stain" width="1600" height="1200" loading="lazy" decoding="async">
-                    <span class="deliverable-zoom-hint">Enlarge</span>
-                </button>
-                <div class="deliverable-body">
-                    <span class="deliverable-meta">Sample 2 &bull; Visual</span>
-                    <h3>Scupper corner</h3>
-                    <p>Visual photo of the scupper and parapet corner, taken after dark.</p>
+        <div id="panel-thermal-s2" role="tabpanel" aria-labelledby="tab-thermal-s2" hidden>
+            <div class="deliverable-showcase-grid" style="margin-top:0;">
+                <div class="deliverable-card">
+                    <button type="button" class="deliverable-media-btn"
+                        data-lightbox-src="/assets/img/thermal-scupper-rgb.webp"
+                        data-lightbox-alt="Visual photo of a roof scupper and parapet corner with a dark standing-water stain"
+                        data-lightbox-title="Sample 2: roof scupper, visual photo"
+                        data-lightbox-caption="Visual photo of the scupper corner with a chronic standing-water stain. Sample from a completed project.">
+                        <img src="/assets/img/thermal-scupper-rgb.webp" alt="Visual photo of a roof scupper and parapet corner with a dark standing-water stain" width="1600" height="1200" loading="lazy" decoding="async">
+                        <span class="deliverable-zoom-hint">Enlarge</span>
+                    </button>
+                    <div class="deliverable-body">
+                        <span class="deliverable-meta">Sample 2 &bull; Visual</span>
+                        <h3>Scupper corner</h3>
+                        <p>Visual photo of the scupper and parapet corner, taken after dark.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="deliverable-card">
-                <button type="button" class="deliverable-media-btn"
-                    data-lightbox-src="/assets/img/thermal-scupper.webp"
-                    data-lightbox-alt="Calibrated thermal frame of a roof scupper corner, 53°F to 60°F"
-                    data-lightbox-title="Sample 2: roof scupper, thermal frame"
-                    data-lightbox-caption="Roof median 54.2°F, captured at 8:30 PM. Chronic standing water at the scupper; some warmth comes from the adjacent parapet wall. Sample from a completed project.">
-                    <img src="/assets/img/thermal-scupper.webp" alt="Calibrated thermal frame of a roof scupper corner, 53°F to 60°F" width="1638" height="1202" loading="lazy" decoding="async">
-                    <span class="deliverable-zoom-hint">Enlarge</span>
-                </button>
-                <div class="deliverable-body">
-                    <span class="deliverable-meta">Sample 2 &bull; Thermal &bull; roof median 54.2°F</span>
-                    <h3>Ponding at the scupper</h3>
-                    <p>Chronic standing water at the scupper shows as a cool, distinct zone. Some of the warmth nearby comes from the parapet wall, which the report notes so it is not read as moisture.</p>
+                <div class="deliverable-card">
+                    <button type="button" class="deliverable-media-btn"
+                        data-lightbox-src="/assets/img/thermal-scupper.webp"
+                        data-lightbox-alt="Calibrated thermal frame of a roof scupper corner, 53°F to 60°F"
+                        data-lightbox-title="Sample 2: roof scupper, thermal frame"
+                        data-lightbox-caption="Roof median 54.2°F, captured at 8:30 PM. Chronic standing water at the scupper; some warmth comes from the adjacent parapet wall. Sample from a completed project.">
+                        <img src="/assets/img/thermal-scupper.webp" alt="Calibrated thermal frame of a roof scupper corner, 53°F to 60°F" width="1638" height="1202" loading="lazy" decoding="async">
+                        <span class="deliverable-zoom-hint">Enlarge</span>
+                    </button>
+                    <div class="deliverable-body">
+                        <span class="deliverable-meta">Sample 2 &bull; Thermal &bull; roof median 54.2°F</span>
+                        <h3>Ponding at the scupper</h3>
+                        <p>Chronic standing water at the scupper shows as a cool, distinct zone. Some of the warmth nearby comes from the parapet wall, which the report notes so it is not read as moisture.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -421,27 +429,32 @@
             <div class="coverage-text">
                 <h2>Service Area</h2>
                 <p>Flight crews in Spring (North Houston) and Huntsville, TX, serving Greater Houston, East &amp; Central Texas, and Western Louisiana. Mobilization is quoted per project.</p>
-                <p class="chip-label">Greater Houston &amp; East Texas</p>
-                <div class="coverage-cities">
-                    <span class="city-chip">Houston</span>
-                    <span class="city-chip">Spring</span>
-                    <span class="city-chip">The Woodlands</span>
-                    <span class="city-chip">Conroe</span>
-                <span class="city-chip">Huntsville</span>
-                    <span class="city-chip">Beaumont</span>
-                    <span class="city-chip">Lufkin</span>
-                    <span class="city-chip">Bryan-College Station</span>
-                </div>
-                <p class="chip-label">Central, North Texas &amp; Western Louisiana</p>
-                <div class="coverage-cities">
-                    <span class="city-chip">Austin</span>
-                    <span class="city-chip">San Antonio</span>
-                    <span class="city-chip">Waco</span>
-                    <span class="city-chip">Tyler</span>
-                    <span class="city-chip">Dallas-Fort Worth</span>
-                    <span class="city-chip">Corpus Christi</span>
-                    <span class="city-chip">Lake Charles, LA</span>
-                </div>
+                <details class="corvus-detail-toggle">
+                    <summary>View all 15 cities covered across Texas &amp; Western Louisiana</summary>
+                    <div class="corvus-detail-body">
+                        <p class="chip-label" style="margin-top:0;">Greater Houston &amp; East Texas</p>
+                        <div class="coverage-cities">
+                            <span class="city-chip">Houston</span>
+                            <span class="city-chip">Spring</span>
+                            <span class="city-chip">The Woodlands</span>
+                            <span class="city-chip">Conroe</span>
+                            <span class="city-chip">Huntsville</span>
+                            <span class="city-chip">Beaumont</span>
+                            <span class="city-chip">Lufkin</span>
+                            <span class="city-chip">Bryan-College Station</span>
+                        </div>
+                        <p class="chip-label">Central, North Texas &amp; Western Louisiana</p>
+                        <div class="coverage-cities">
+                            <span class="city-chip">Austin</span>
+                            <span class="city-chip">San Antonio</span>
+                            <span class="city-chip">Waco</span>
+                            <span class="city-chip">Tyler</span>
+                            <span class="city-chip">Dallas-Fort Worth</span>
+                            <span class="city-chip">Corpus Christi</span>
+                            <span class="city-chip">Lake Charles, LA</span>
+                        </div>
+                    </div>
+                </details>
             </div>
         </div>
     </div>

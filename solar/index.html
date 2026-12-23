@@ -251,87 +251,88 @@
     </div>
 </div>
 
-<!-- SERVICES -->
-<section id="services">
+<!-- SERVICES & EQUIPMENT (TABBED) -->
+<section id="services" data-tab-group>
     <div class="section-inner">
         <div class="section-header">
-            <h2>Solar Thermal Inspection Applications</h2>
-            <p>Actionable, GPS-tagged thermal findings built for EPC commissioning teams, asset managers and O&amp;M technicians.</p>
+            <h2>Solar Thermal Applications &amp; Standards</h2>
+            <p>GPS-tagged radiometric findings built for EPC commissioning teams, asset managers and O&amp;M technicians under IEC TS 62446-3.</p>
         </div>
-        <div class="grid-2">
-            <div class="service-card">
-                <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg></div>
-                <h3>Commissioning &amp; End-of-Warranty</h3>
-                <p>Baseline thermal checks before EPC handoff or 2-year warranty expiration so defects are documented on time.</p>
-                <ul>
-                    <li>Factory cell defects and cracked glass</li>
-                    <li>Dead strings and reversed polarity</li>
-                    <li>Combiner box and inverter anomalies</li>
-                </ul>
-            </div>
-            <div class="service-card">
-                <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m104.23-100.77 71.93-359.61h607.3l71.92 359.61H104.23ZM133.85-800v-60h114.23v60H133.85ZM178-160.77h272V-250H195.92L178-160.77Zm64.69-428.15-42.77-41.77 80.77-80.77 42.77 41.77-80.77 80.77ZM208.08-310H450v-90.38H226L208.08-310Zm143.88-422.35q-52.73-52.73-52.73-128.03h60q0 50.38 35.19 85.57 35.2 35.2 85.58 35.2 50.38 0 85.58-35.2 35.19-35.19 35.19-85.57h60q0 75.3-52.73 128.03-52.73 52.73-128.04 52.73t-128.04-52.73ZM480-860.38Zm-30 344.23v-114.23h60v114.23h-60Zm60 355.38h271.62L763.69-250H510v89.23ZM510-310h241.54l-17.92-90.38H510V-310Zm208.08-278.54-80.54-81.15 41.77-41.77 81.54 80.15-42.77 42.77ZM711.92-800v-60h114.23v60H711.92Z"/></svg></div>
-                <h3>Annual Preventive O&amp;M</h3>
-                <p>Scheduled sweeps for commercial rooftops, ground-mount C&amp;I arrays and utility blocks to protect output and safety.</p>
-                <ul>
-                    <li>Cell hot spots, bypass diodes and junction boxes</li>
-                    <li>Soiling patterns and tracker alignment issues</li>
-                    <li>MV electrical, transformer and BESS thermal</li>
-                </ul>
-            </div>
-            <div class="service-card">
-                <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Z"/></svg></div>
-                <h3>Post-Hail &amp; Severe Weather Claims</h3>
-                <p>Rapid mobilization across Brazoria, Fort Bend, Wharton, Matagorda and Greater Houston after hail or wind events.</p>
-                <ul>
-                    <li>Paired radiometric thermal + 48 MP visual frames</li>
-                    <li>GPS-tagged damage inventory for insurance adjusters</li>
-                    <li>Targeted re-scans after module replacement</li>
-                </ul>
-            </div>
-            <div class="service-card">
-                <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M260-160q-91 0-155.5-63T40-377q0-78 47-139t123-78q25-92 100-149t170-57q117 0 198.5 81.5T760-520q69 8 114.5 59.5T920-340q0 75-52.5 127.5T740-160H260Z"/></svg></div>
-                <h3>Subcontracted Capture &amp; Portal-Ready Data</h3>
-                <p>Local capture support for O&amp;M firms and asset owners running third-party analytics platforms.</p>
-                <ul>
-                    <li>Native 640×512 R-JPEG format, Raptor Maps-ready</li>
-                    <li>Flown under clear-sky midday sun and wind under 17 mph</li>
-                    <li>Raw data handoff or turnkey Level 1 PDF + CSV + GeoTIFF</li>
-                </ul>
-            </div>
+        <div class="corvus-section-tabs" role="tablist" aria-label="Solar thermal inspection details">
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-solar-apps" aria-controls="solar-apps-panel" aria-selected="true">Inspection Applications (4)</button>
+            <button type="button" class="corvus-tab-btn" role="tab" id="tab-solar-equip" aria-controls="equipment" aria-selected="false">Equipment &amp; Deliverables</button>
         </div>
-    </div>
-</section>
 
-<!-- EQUIPMENT & DELIVERABLES -->
-<section class="equipment-section" id="equipment">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>Equipment &amp; Deliverables</h2>
-            <p>Every radiometric pixel stores a measured temperature, allowing emissivity adjustment and quantitative defect classification under IEC TS 62446-3.</p>
-        </div>
-        <div class="equipment-grid">
-            <div class="equipment-card">
-                <h3>Radiometric Capture Hardware (DJI Matrice 4T)</h3>
-                <div class="spec-row"><span class="spec-label">Thermal Resolution</span><span class="spec-val">640 × 512 px</span></div>
-                <div class="spec-row"><span class="spec-label">Sensitivity (NETD)</span><span class="spec-val">&lt;0.09&deg;F</span></div>
-                <div class="spec-row"><span class="spec-label">Temp Accuracy</span><span class="spec-val">&plusmn;3.6&deg;F or &plusmn;2%</span></div>
-                <div class="spec-row"><span class="spec-label">Temp Range</span><span class="spec-val">&minus;4&deg;F to 1,022&deg;F</span></div>
-                <div class="spec-row"><span class="spec-label">Visual Cameras</span><span class="spec-val">48 MP Wide + 7× Optical Zoom</span></div>
-                <div class="spec-row"><span class="spec-label">Output Format</span><span class="spec-val">Radiometric JPEG (R-JPEG)</span></div>
+        <div id="solar-apps-panel" role="tabpanel" aria-labelledby="tab-solar-apps">
+            <div class="grid-2">
+                <div class="service-card">
+                    <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg></div>
+                    <h3>Commissioning &amp; End-of-Warranty</h3>
+                    <p>Baseline thermal checks before EPC handoff or 2-year warranty expiration so defects are documented on time.</p>
+                    <ul>
+                        <li>Factory cell defects and cracked glass</li>
+                        <li>Dead strings and reversed polarity</li>
+                        <li>Combiner box and inverter anomalies</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m104.23-100.77 71.93-359.61h607.3l71.92 359.61H104.23ZM133.85-800v-60h114.23v60H133.85ZM178-160.77h272V-250H195.92L178-160.77Zm64.69-428.15-42.77-41.77 80.77-80.77 42.77 41.77-80.77 80.77ZM208.08-310H450v-90.38H226L208.08-310Zm143.88-422.35q-52.73-52.73-52.73-128.03h60q0 50.38 35.19 85.57 35.2 35.2 85.58 35.2 50.38 0 85.58-35.2 35.19-35.19 35.19-85.57h60q0 75.3-52.73 128.03-52.73 52.73-128.04 52.73t-128.04-52.73ZM480-860.38Zm-30 344.23v-114.23h60v114.23h-60Zm60 355.38h271.62L763.69-250H510v89.23ZM510-310h241.54l-17.92-90.38H510V-310Zm208.08-278.54-80.54-81.15 41.77-41.77 81.54 80.15-42.77 42.77ZM711.92-800v-60h114.23v60H711.92Z"/></svg></div>
+                    <h3>Annual Preventive O&amp;M</h3>
+                    <p>Scheduled sweeps for commercial rooftops, ground-mount C&amp;I arrays and utility blocks to protect output and safety.</p>
+                    <ul>
+                        <li>Cell hot spots, bypass diodes and junction boxes</li>
+                        <li>Soiling patterns and tracker alignment issues</li>
+                        <li>MV electrical, transformer and BESS thermal</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Z"/></svg></div>
+                    <h3>Post-Hail &amp; Severe Weather Claims</h3>
+                    <p>Rapid mobilization across Brazoria, Fort Bend, Wharton, Matagorda and Greater Houston after hail or wind events.</p>
+                    <ul>
+                        <li>Paired radiometric thermal + 48 MP visual frames</li>
+                        <li>GPS-tagged damage inventory for insurance adjusters</li>
+                        <li>Targeted re-scans after module replacement</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="card-icon"><svg class="md-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M260-160q-91 0-155.5-63T40-377q0-78 47-139t123-78q25-92 100-149t170-57q117 0 198.5 81.5T760-520q69 8 114.5 59.5T920-340q0 75-52.5 127.5T740-160H260Z"/></svg></div>
+                    <h3>Subcontracted Capture &amp; Portal-Ready Data</h3>
+                    <p>Local capture support for O&amp;M firms and asset owners running third-party analytics platforms.</p>
+                    <ul>
+                        <li>Native 640×512 R-JPEG format, Raptor Maps-ready</li>
+                        <li>Flown under clear-sky midday sun and wind under 17 mph</li>
+                        <li>Raw data handoff or turnkey Level 1 PDF + CSV + GeoTIFF</li>
+                    </ul>
+                </div>
             </div>
-            <div class="equipment-card">
-                <h3>What You Receive</h3>
-                <div class="spec-row"><span class="spec-label">Analysis</span><span class="spec-val">Level 1 Certified Thermographer (Cody Chandler)</span></div>
-                <div class="spec-row"><span class="spec-label">Findings Report</span><span class="spec-val">Annotated PDF with GPS &amp; temp deltas</span></div>
-                <div class="spec-row"><span class="spec-label">Data Export</span><span class="spec-val">Per-finding CSV + Thermal GeoTIFF</span></div>
-                <div class="spec-row"><span class="spec-label">Raw Imagery</span><span class="spec-val">Full R-JPEG set (Raptor Maps-ready)</span></div>
-                <div class="spec-row"><span class="spec-label">Commercial Pricing</span><span class="spec-val">Starting at $750 (C&amp;I within 100 mi)</span></div>
-                <div class="spec-row"><span class="spec-label">Utility Pricing</span><span class="spec-val">Quoted per MW or targeted block</span></div>
-                <div class="spec-row"><span class="spec-label">Turnaround</span><span class="spec-val">Typically 24–48 hr</span></div>
-            </div>
         </div>
-        <p class="equipment-note">Contract calls for a specific or NDAA-compliant aircraft? We can substitute hardware if necessary. Want to see our thermal reporting style? View completed radiometric findings on our <a href="/thermal#sample">Thermal Inspection page</a>, or ask for a sample report with your quote.</p>
+
+        <div id="equipment" role="tabpanel" aria-labelledby="tab-solar-equip" hidden>
+            <div class="equipment-grid" style="margin-top:0;">
+                <div class="equipment-card">
+                    <h3>Radiometric Capture Hardware (DJI Matrice 4T)</h3>
+                    <div class="spec-row"><span class="spec-label">Thermal Resolution</span><span class="spec-val">640 × 512 px</span></div>
+                    <div class="spec-row"><span class="spec-label">Sensitivity (NETD)</span><span class="spec-val">&lt;0.09&deg;F</span></div>
+                    <div class="spec-row"><span class="spec-label">Temp Accuracy</span><span class="spec-val">&plusmn;3.6&deg;F or &plusmn;2%</span></div>
+                    <div class="spec-row"><span class="spec-label">Temp Range</span><span class="spec-val">&minus;4&deg;F to 1,022&deg;F</span></div>
+                    <div class="spec-row"><span class="spec-label">Visual Cameras</span><span class="spec-val">48 MP Wide + 7× Optical Zoom</span></div>
+                    <div class="spec-row"><span class="spec-label">Output Format</span><span class="spec-val">Radiometric JPEG (R-JPEG)</span></div>
+                </div>
+                <div class="equipment-card">
+                    <h3>What You Receive</h3>
+                    <div class="spec-row"><span class="spec-label">Analysis</span><span class="spec-val">Level 1 Certified Thermographer (Cody Chandler)</span></div>
+                    <div class="spec-row"><span class="spec-label">Findings Report</span><span class="spec-val">Annotated PDF with GPS &amp; temp deltas</span></div>
+                    <div class="spec-row"><span class="spec-label">Data Export</span><span class="spec-val">Per-finding CSV + Thermal GeoTIFF</span></div>
+                    <div class="spec-row"><span class="spec-label">Raw Imagery</span><span class="spec-val">Full R-JPEG set (Raptor Maps-ready)</span></div>
+                    <div class="spec-row"><span class="spec-label">Commercial Pricing</span><span class="spec-val">Starting at $750 (C&amp;I within 100 mi)</span></div>
+                    <div class="spec-row"><span class="spec-label">Utility Pricing</span><span class="spec-val">Quoted per MW or targeted block</span></div>
+                    <div class="spec-row"><span class="spec-label">Turnaround</span><span class="spec-val">Typically 24–48 hr</span></div>
+                </div>
+            </div>
+            <p class="equipment-note">Contract calls for a specific or NDAA-compliant aircraft? We can substitute hardware if necessary. Want to see our thermal reporting style? View completed radiometric findings on our <a href="/thermal#sample">Thermal Inspection page</a>, or ask for a sample report with your quote.</p>
+        </div>
+
         <p class="visual-disclaimer">Note: Invoicing separates specialized single-client diagnostic thermography reports from any separately requested standalone visual orthomosaic or photo packages.</p>
     </div>
 </section>
@@ -343,27 +344,32 @@
             <div class="coverage-text">
                 <h2>Service Area</h2>
                 <p>Flight crews in Spring (North Houston) and Huntsville, TX — <strong>no travel fee within 100 miles</strong>, covering Greater Houston, Brazoria, Fort Bend and most of Wharton County. Beyond 100 miles, mobilization is quoted clearly up front.</p>
-                <p class="chip-label">Gulf Coast Solar Corridor</p>
-                <div class="coverage-cities">
-                    <span class="city-chip">Brazoria County</span>
-                    <span class="city-chip">Angleton</span>
-                    <span class="city-chip">Damon</span>
-                    <span class="city-chip">Fort Bend County</span>
-                    <span class="city-chip">Needville</span>
-                    <span class="city-chip">Wharton County</span>
-                    <span class="city-chip">Matagorda County</span>
-                    <span class="city-chip">Greater Houston</span>
-                </div>
-                <p class="chip-label">Central, East Texas &amp; Western Louisiana</p>
-                <div class="coverage-cities">
-                    <span class="city-chip">Austin</span>
-                    <span class="city-chip">San Antonio</span>
-                    <span class="city-chip">Bryan-College Station</span>
-                    <span class="city-chip">Waco</span>
-                    <span class="city-chip">Beaumont</span>
-                    <span class="city-chip">Corpus Christi</span>
-                    <span class="city-chip">Lake Charles, LA</span>
-                </div>
+                <details class="corvus-detail-toggle">
+                    <summary>View 15 covered Gulf Coast &amp; Texas solar areas</summary>
+                    <div class="corvus-detail-body">
+                        <p class="chip-label" style="margin-top:0;">Gulf Coast Solar Corridor</p>
+                        <div class="coverage-cities">
+                            <span class="city-chip">Brazoria County</span>
+                            <span class="city-chip">Angleton</span>
+                            <span class="city-chip">Damon</span>
+                            <span class="city-chip">Fort Bend County</span>
+                            <span class="city-chip">Needville</span>
+                            <span class="city-chip">Wharton County</span>
+                            <span class="city-chip">Matagorda County</span>
+                            <span class="city-chip">Greater Houston</span>
+                        </div>
+                        <p class="chip-label">Central, East Texas &amp; Western Louisiana</p>
+                        <div class="coverage-cities">
+                            <span class="city-chip">Austin</span>
+                            <span class="city-chip">San Antonio</span>
+                            <span class="city-chip">Bryan-College Station</span>
+                            <span class="city-chip">Waco</span>
+                            <span class="city-chip">Beaumont</span>
+                            <span class="city-chip">Corpus Christi</span>
+                            <span class="city-chip">Lake Charles, LA</span>
+                        </div>
+                    </div>
+                </details>
             </div>
             <div class="corridor-card">
                 <h3>Right-Sized for Gulf Coast Solar</h3>

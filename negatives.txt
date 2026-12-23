@@ -18,6 +18,34 @@ cheap drone
 lost dog
 pet recovery
 deer recovery
+horse
+horses
+cattle
+cow
+cows
+livestock
+animal
+animals
+wildlife
+deer
+dog
+dogs
+cat
+cats
+pet
+pets
+hog
+hogs
+stray
+"lost horse"
+"lost pet"
+"lost animal"
+"lost cat"
+"lost cow"
+"lost cattle"
+"find my dog"
+"find my horse"
+"find my pet"
 hunting drone
 drone fishing
 sonar
@@ -216,7 +244,7 @@ certification
 software
 app
 tree removal
-tree service
+"tree service"
 tree trimming
 tree care
 arborist

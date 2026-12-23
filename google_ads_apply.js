@@ -1,6 +1,6 @@
 /**
  * Corvus Labs LLC (corvuslabs.org) - Google Ads GitHub Bridge & Applier (Step 2 of 2)
- * Last Updated: 2026-12-22 5:45 PM CST
+ * Last Updated: 2026-12-22 6:15 PM CST
  *
  * SCHEDULE IN GOOGLE ADS: Daily at ~7:00 PM
  *
@@ -64,13 +64,13 @@ const AD_GROUP_CONFIGS = {
       "Detect Roof Moisture & Leaks",
       "Level 1 Certified Analysis",
       "Level 1 Thermal Roof Scans",
-      "Radiometric FLIR Drone Scans",
+      "Commercial Roofs & Solar Only",
       "Houston Thermal Drone Scans",
       "FAA Part 107 Certified"
     ],
     descriptions: [
       "Level 1 certified radiometric thermal imaging for roof moisture, heat loss & electrical.",
-      "Calibrated aerial infrared imaging across Greater Houston & SE Texas. Request a quote."
+      "Commercial flat roofs, solar & electrical only. No residential, pets or animal searches."
     ]
   },
   "Solar Thermal Inspection": {

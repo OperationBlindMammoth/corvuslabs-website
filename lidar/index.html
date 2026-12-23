@@ -351,11 +351,14 @@
                             </div>
 
                             <div class="lidar-calc-step">
-                                <label class="lidar-calc-toggle" for="lidarCalcDifficult">
+                                <label class="lidar-calc-toggle" id="lidarCrossHatchLabel" for="lidarCalcDifficult">
                                     <input type="checkbox" id="lidarCalcDifficult">
                                     <span>
-                                        <strong>Dense pine/hardwood canopy or steep relief (&gt;25 ft grade change / bulkhead)</strong>
-                                        <small>Included at all acreages in Scope B; adds +$400 minimum cross-hatch flight allowance in Scope A (confirmed during boundary review).</small>
+                                        <span class="lidar-calc-toggle-head">
+                                            <strong>Optional Add-On: Orthogonal Double-Grid Cross-Hatch Pass</strong>
+                                            <span class="lidar-addon-pill" id="calcCrossHatchBadge">+$400 on Scope A</span>
+                                        </span>
+                                        <small>Flies a second perpendicular pass so laser pulses reach ground gaps from two angles. Recommended for heavy pine/hardwood canopy, thick brush understory, steep relief (&gt;25 ft grade change), creek ravines, or vertical faces like bulkheads and retaining walls. Included at no extra charge in Scope B; +$400 (+$400 min. over 25 ac, confirmed during boundary review) on Scope A.</small>
                                     </span>
                                 </label>
                             </div>
@@ -376,7 +379,7 @@
                                 <strong id="calcBaseVal">$3,250</strong>
                             </div>
                             <div class="lidar-calc-line" id="calcTerrainRow" hidden>
-                                <span id="calcTerrainLabel">Cross-hatch canopy/steep-relief allowance:</span>
+                                <span id="calcTerrainLabel">Optional cross-hatch flight pass:</span>
                                 <strong id="calcTerrainVal">+$400</strong>
                             </div>
                             <div class="lidar-calc-line">
@@ -394,13 +397,18 @@
                                 <strong>Scheduling Retainer:</strong> <span id="calcRetainerVal">$1,625 (50% non-refundable scheduling retainer)</span> to book LiDAR payload rental; remaining 50% due upon QA report &amp; preview PDF maps prior to releasing final LAZ/DXF/DTM files.
                             </div>
 
-                            <div class="lidar-calc-deliverables-title">Included Deliverables</div>
+                            <div class="lidar-calc-deliverables-title">Deliverables Checklist</div>
                             <ul id="calcDeliverablesList" class="lidar-calc-deliverables">
                                 <li>ASPRS-classified point cloud (.LAZ)</li>
                                 <li>1-ft bare-earth DTM &amp; DSM (GeoTIFF)</li>
                                 <li>1-ft Civil 3D contours (.DXF) &amp; GIS package (GPKG/SHP)</li>
                                 <li>PDF terrain &amp; elevation map sheet (Tex. Occ. Code Ch. 1071)</li>
                                 <li>Static GNSS + NOAA CORS control &amp; vertical checkpoint QA report</li>
+                                <li class="is-excluded"><span class="sr-only">Not included: </span>Orthogonal double-grid cross-hatch pass (2-angle canopy &amp; terrain penetration)</li>
+                                <li class="is-excluded"><span class="sr-only">Not included: </span>Vertical datum matching (e.g., NGVD29 / NAVD88 lake or project datum)</li>
+                                <li class="is-excluded"><span class="sr-only">Not included: </span>Visible feature breaklines (bulkheads, culverts, retaining walls, roads)</li>
+                                <li class="is-excluded"><span class="sr-only">Not included: </span>Open + under-canopy RTK checkpoints &amp; wooden reference hubs</li>
+                                <li class="is-excluded"><span class="sr-only">Not included: </span>Raw GNSS/PPK audit folder &amp; Surveyor-Ready Handoff Package</li>
                             </ul>
 
                             <button type="button" id="calcApplyToFormBtn" class="btn-primary lidar-calc-cta">Send Estimate to Quote Form &darr;</button>

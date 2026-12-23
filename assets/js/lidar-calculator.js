@@ -5,18 +5,24 @@
 (function () {
     "use strict";
 
+    var ALL_DELIVERABLES = [
+        { text: "ASPRS-classified point cloud (.LAZ)", tier: "core" },
+        { text: "1-ft bare-earth DTM & DSM (GeoTIFF)", tier: "core" },
+        { text: "1-ft Civil 3D contours (.DXF) & GIS package (GPKG/SHP)", tier: "core" },
+        { text: "PDF terrain & elevation map sheet (Tex. Occ. Code Ch. 1071)", tier: "core" },
+        { text: "Static GNSS + NOAA CORS control & vertical checkpoint QA report", tier: "core" },
+        { text: "Orthogonal double-grid cross-hatch pass (2-angle canopy & terrain penetration)", tier: "crosshatch" },
+        { text: "Vertical datum matching (e.g., NGVD29 / NAVD88 lake or project datum)", tier: "engineering" },
+        { text: "Visible feature breaklines (bulkheads, culverts, retaining walls, roads)", tier: "engineering" },
+        { text: "Open + under-canopy RTK checkpoints & wooden reference hubs", tier: "engineering" },
+        { text: "Raw GNSS/PPK audit folder & Surveyor-Ready Handoff Package", tier: "engineering" }
+    ];
+
     var SCOPE_DATA = {
         standard: {
             label: "Scope A: Standard Bare-Earth Terrain",
             shortLabel: "Standard Bare-Earth Terrain",
             tierSummary: "1–25 ac: $3,250 flat · 26–100 ac: +$35/ac · 101–500 ac: +$15/ac",
-            deliverables: [
-                "ASPRS-classified point cloud (.LAZ)",
-                "1-ft bare-earth DTM & DSM (GeoTIFF)",
-                "1-ft Civil 3D contours (.DXF) & GIS package (GPKG/SHP)",
-                "PDF terrain & elevation map sheet (Tex. Occ. Code Ch. 1071)",
-                "Static GNSS + NOAA CORS control & vertical checkpoint QA report"
-            ],
             formDeliverables: [
                 "Classified Point Cloud (.LAS / .LAZ)",
                 "Bare-Earth Digital Terrain Model (DTM GeoTIFF)",
@@ -27,14 +33,6 @@
             label: "Scope B: Engineering & Surveyor-Ready Handoff",
             shortLabel: "Engineering & Surveyor-Ready Handoff",
             tierSummary: "1–5 ac: $3,250 flat · 6–50 ac: +$50/ac · 51–500 ac: +$25/ac",
-            deliverables: [
-                "Everything in Scope A (LAZ, 1-ft GeoTIFF DTM, 1-ft Civil 3D DXF, GIS, PDF)",
-                "Slow orthogonal double-grid cross-hatch pass for dense canopy penetration",
-                "Vertical datum matching (e.g., NGVD29 / NAVD88 lake or project datum)",
-                "Visible feature breaklines (bulkheads, culverts, retaining walls, roads)",
-                "Open + under-canopy RTK checkpoints & wooden reference hubs",
-                "Raw GNSS/PPK audit folder & Surveyor-Ready Handoff Package"
-            ],
             formDeliverables: [
                 "Classified Point Cloud (.LAS / .LAZ)",
                 "Bare-Earth Digital Terrain Model (DTM GeoTIFF)",
@@ -73,8 +71,8 @@
                 if (difficultSite) {
                     terrainFee = 400;
                     terrainNote = acres <= 25
-                        ? "Cross-hatch canopy/steep-relief allowance (+$400)"
-                        : "Cross-hatch allowance (+$400 minimum; confirmed during boundary review)";
+                        ? "Optional cross-hatch flight pass (+$400)"
+                        : "Optional cross-hatch pass (+$400 min.; confirmed on boundary review)";
                 }
             } else {
                 if (acres <= 5) {
@@ -84,10 +82,8 @@
                 } else {
                     baseFee = 5500 + (acres - 50) * 25;
                 }
-                if (difficultSite) {
-                    terrainFee = 0;
-                    terrainNote = "Included in Scope B cross-hatch workflow";
-                }
+                terrainFee = 0;
+                terrainNote = "Orthogonal cross-hatch flight pass";
             }
         }
 
@@ -120,6 +116,8 @@
         var acresInput = document.getElementById("lidarCalcAcres");
         var milesInput = document.getElementById("lidarCalcMiles");
         var difficultCheck = document.getElementById("lidarCalcDifficult");
+        var crossHatchLabel = document.getElementById("lidarCrossHatchLabel");
+        var crossHatchBadge = document.getElementById("calcCrossHatchBadge");
 
         var elScopeBadge = document.getElementById("calcScopeBadge");
         var elTierNote = document.getElementById("calcTierNote");
@@ -137,6 +135,7 @@
         var applyFeedback = document.getElementById("calcApplyFeedback");
 
         var currentScope = "standard";
+        var userCrossHatch = false;
         var lastResult = null;
 
         function render() {
@@ -144,9 +143,21 @@
             if (!Number.isFinite(acres) || acres <= 0) acres = 1;
             var miles = parseFloat(milesInput.value);
             if (!Number.isFinite(miles) || miles < 0) miles = 0;
-            var difficult = !!(difficultCheck && difficultCheck.checked);
+            var isEngineering = currentScope === "engineering";
 
-            var res = calculateEstimate(currentScope, acres, difficult, miles);
+            if (difficultCheck) {
+                difficultCheck.checked = isEngineering ? true : userCrossHatch;
+                difficultCheck.disabled = isEngineering;
+            }
+            if (crossHatchLabel) {
+                crossHatchLabel.classList.toggle("is-included", isEngineering);
+            }
+            if (crossHatchBadge) {
+                crossHatchBadge.textContent = isEngineering ? "Included in Scope B" : "+$400 on Scope A";
+            }
+
+            var hasCrossHatch = isEngineering || userCrossHatch;
+            var res = calculateEstimate(currentScope, acres, hasCrossHatch, miles);
             lastResult = res;
             var meta = SCOPE_DATA[currentScope];
 
@@ -175,10 +186,10 @@
                 if (elBaseRowVal) elBaseRowVal.textContent = formatCurrency(res.baseFee);
 
                 if (elTerrainRow) {
-                    if (res.difficultSite) {
+                    if (!isEngineering && res.difficultSite) {
                         elTerrainRow.hidden = false;
                         if (elTerrainLabel) elTerrainLabel.textContent = res.terrainNote + ":";
-                        if (elTerrainVal) elTerrainVal.textContent = res.terrainFee > 0 ? "+" + formatCurrency(res.terrainFee) : "Included";
+                        if (elTerrainVal) elTerrainVal.textContent = "+" + formatCurrency(res.terrainFee);
                     } else {
                         elTerrainRow.hidden = true;
                     }
@@ -205,9 +216,19 @@
 
             if (elDeliverables) {
                 elDeliverables.innerHTML = "";
-                meta.deliverables.forEach(function (item) {
+                ALL_DELIVERABLES.forEach(function (item) {
+                    var included = item.tier === "core"
+                        || (item.tier === "crosshatch" && hasCrossHatch)
+                        || (item.tier === "engineering" && isEngineering);
                     var li = document.createElement("li");
-                    li.textContent = item;
+                    if (!included) {
+                        li.className = "is-excluded";
+                        var sr = document.createElement("span");
+                        sr.className = "sr-only";
+                        sr.textContent = "Not included: ";
+                        li.appendChild(sr);
+                    }
+                    li.appendChild(document.createTextNode(item.text));
                     elDeliverables.appendChild(li);
                 });
             }
@@ -223,7 +244,14 @@
         [acresInput, milesInput].forEach(function (el) {
             if (el) el.addEventListener("input", render);
         });
-        if (difficultCheck) difficultCheck.addEventListener("change", render);
+        if (difficultCheck) {
+            difficultCheck.addEventListener("change", function () {
+                if (currentScope === "standard") {
+                    userCrossHatch = Boolean(difficultCheck.checked);
+                }
+                render();
+            });
+        }
 
         root.querySelectorAll("[data-calc-preset]").forEach(function (btn) {
             btn.addEventListener("click", function () {
@@ -268,7 +296,7 @@
                         "[LiDAR Calculator Estimate]",
                         "Scope: " + meta.label,
                         "Acres: " + lastResult.acres,
-                        "Dense canopy / >25 ft relief: " + (lastResult.difficultSite ? "Yes" : "No"),
+                        "Orthogonal cross-hatch pass: " + (lastResult.scope === "engineering" ? "Included (Scope B)" : (lastResult.difficultSite ? "Yes (Optional Add-On)" : "No")),
                         "Approx. distance from Huntsville/Spring: " + Math.round(lastResult.miles) + " mi",
                         "Estimated Total: " + (lastResult.isCustom ? "Custom Enterprise Quote (>500 ac)" : formatCurrency(lastResult.total)),
                         lastResult.isCustom ? "" : ("50% Scheduling Retainer: " + formatCurrency(lastResult.retainer))
